@@ -4,23 +4,23 @@ This folder contains the Arduino ESP32 firmware and documentation for the Smart 
 
 ## Proposed Nodes
 
-### Node 13 — To Be Confirmed
-- **Node Name:** To be confirmed
-- **Sensor:** To be confirmed
-- **Data Collected:** To be confirmed
-- **Purpose:** To be confirmed
+### Node 13 — Kerby
+- **Node Name:** Restroom Temperature Monitoring
+- **Sensor:** DHT22 Temperature and Humidity Sensor
+- **Data Collected:** Temperature (°C)
+- **Purpose:** Monitors temperature changes inside the restroom and identifies periods when the temperature becomes unusually high. The          readings can help assess environmental conditions and ventilation.
 
-### Node 14 — To Be Confirmed
-- **Node Name:** To be confirmed
-- **Sensor:** To be confirmed
-- **Data Collected:** To be confirmed
-- **Purpose:** To be confirmed
+### Node 14 —  Karle
+- **Node Name:** Restroom Humidity Monitoring
+- **Sensor:** DHT22 Temperature and Humidity Sensor
+- **Data Collected:** Relative Humidity (%)
+- **Purpose:** Monitors humidity levels inside the restroom and identifies periods when humidity becomes unusually high. The readings can       help assess ventilation and maintenance conditions.
 
-### Node 15 — To Be Confirmed
-- **Node Name:** To be confirmed
-- **Sensor:** To be confirmed
-- **Data Collected:** To be confirmed
-- **Purpose:** To be confirmed
+### Node 15 — Vincent
+- **Node Name:** Restroom Air Quality Monitoring
+- **Sensor:** MQ-135 Gas Sensor
+- **Data Collected:** Raw analog sensor readings
+- **Purpose:** Monitors changes in gas-sensing readings and identifies unusual values that may indicate a need for better ventilation or further inspection.
 
 ## Overall Objective
 
