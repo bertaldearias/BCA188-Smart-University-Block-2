@@ -38,7 +38,7 @@ Detect a door that is stuck or held open too long, and count door cycles as a we
 
 **Node Name:** CCS Elevator Cabin Climate Node
 
-**Sensor:** DHT22 or SHT31
+**Sensor:** DHT11
 
 **Data Collected:**
 - Cabin temperature and humidity
