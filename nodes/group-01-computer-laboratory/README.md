@@ -6,7 +6,7 @@ The **Smart Laboratory Monitoring System** is an IoT-based project designed to m
 
 The system aims to help maintain a comfortable and organized laboratory environment by identifying conditions that may affect students' concentration, comfort, and laboratory activities.
 
-** Project Objectives**
+**Project Objectives**
 
 - Monitor the laboratory's temperature and humidity.
 - Detect movement and periods of inactivity inside the laboratory.
@@ -14,7 +14,7 @@ The system aims to help maintain a comfortable and organized laboratory environm
 - Collect and display real-time sensor readings.
 - Provide useful information about the overall condition of the laboratory.
 
-** System Components and Nodes**
+**System Components and Nodes**
 
  ### Node 1 – Thermal Environment Monitor
 
