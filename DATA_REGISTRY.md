@@ -44,9 +44,9 @@ Data uniqueness is based on the combination of the measured quantity and the exa
 | n11 | Martin | HC-SR501 PIR | Motion Detection Status | CCS 4th Floor Left Wing Open Study Area - Seat A (Proposed) | Detect nearby movement to support occupancy monitoring | TBD | Binary | On change or 60 s |
 | n12 | Cobrado | DHT22 | Air Temperature | CCS 4th Floor Left Wing Open Study Area | Monitor study area temperature | TBD | °C | On change or 60 s |
 | n12 | Cobrado | DHT22 | Relative Humidity | CCS 4th Floor Left Wing Open Study Area | Monitor study area humidity | TBD | %RH | On change or 60 s |
-| n13 | Labor | TBD | TBD | Smart Restroom (Exact Location TBD) | TBD | TBD | TBD | TBD |
-| n14 | TBD | TBD | TBD | Smart Restroom (Exact Location TBD) | TBD | TBD | TBD | TBD |
-| n15 | TBD | TBD | TBD | Smart Restroom (Exact Location TBD) | TBD | TBD | TBD | TBD |
+| n13 | Kerby | DHT22 | Air Temperature | Smart Restroom (Exact Location TBD) | Monitor restroom temperature and identify periods of unusually high temperature | TBD | °C | On change or 60 s |
+| n14 | Karle | DHT22 | Relative Humidity | Smart Restroom (Exact Location TBD) | Monitor restroom humidity and identify periods of unusually high humidity | TBD | %RH | On change or 60 s |
+| n15 | Vincent | MQ-135 | Raw Analog Gas Sensor Reading | Smart Restroom (Exact Location TBD) | Monitor gas-sensing readings and identify unusual values that may need better ventilation or inspection | TBD | Raw analog value | On change or 60 s |
 | n16 | Arias | BH1750 | Outdoor Light Intensity | CCS Outdoor Area A (Proposed) | Monitor changes in outdoor brightness | TBD | lux | On change or 60 s |
 | n17 | William | YL-83 | Rain Sensor Wet/Dry Status | CCS Outdoor Rain Station A (Proposed) | Detect moisture that may indicate rainfall | TBD | Binary | On change or 60 s |
 | n18 | Nashema | SHT31 | Outdoor Air Temperature | CCS Outdoor Area A (Proposed) | Monitor outdoor air temperature | TBD | °C | On change or 60 s |
