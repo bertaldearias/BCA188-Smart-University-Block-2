@@ -8,7 +8,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 ## Nodes
 
-### Node 16 — Maju
+### Node 16 — LOMO
 
 **Node:** Classroom Temperature and Humidity Monitoring
 
@@ -21,7 +21,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 **Purpose:** To monitor classroom temperature and humidity changes and identify conditions that may affect students' thermal comfort.
 
-### Node 17 — Ivan
+### Node 17 — HAYAHAY
 
 **Node:** Classroom Noise and Lighting Monitoring
 
@@ -37,7 +37,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 **Purpose:** To monitor classroom noise and lighting conditions to identify possible distractions and inadequate lighting that may affect the learning environment.
 
-### Node 18 — Kate
+### Node 18 — PANSOY
 
 **Node:** Classroom Air Quality Monitoring
 
