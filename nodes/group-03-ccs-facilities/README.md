@@ -8,7 +8,7 @@ This folder contains the Arduino ESP32 firmware and documentation for the Smart 
 
 ## Proposed Nodes
 
-### Node 7 — Estores
+### Node 7 — ESTORES
 
 **Node Name:** CCS Elevator Ride Monitor
 
@@ -21,7 +21,7 @@ This folder contains the Arduino ESP32 firmware and documentation for the Smart 
 
 Show how heavily the elevator is used and give early hints of wear, such as rough or shaky rides.
 
-### Node 8 - Antonio
+### Node 8 - ANTONIO
 
 **Node Name:** CCS Elevator Door Monitor
 
@@ -32,9 +32,9 @@ Show how heavily the elevator is used and give early hints of wear, such as roug
 
 **Purpose:**
 
-Detect a door that is stuck or held open too long, and count door cycles as a wear indicator
+Detect a door that is stuck or held open too long, and count door cycles as a wear indicator.
 
-### Node 9 - Guinoo
+### Node 9 - GUINOO
 
 **Node Name:** CCS Elevator Cabin Climate Node
 
