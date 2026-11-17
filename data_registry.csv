@@ -1,4 +1,8 @@
 Node,Owner,Sensor,Quantity,Subject or Location,Purpose,Topic,Unit,Interval
+n01,Reuyan,DHT22,Air temperature,CCS Embedded Laboratory,Monitor laboratory temperature,TBD,C,On change or 60 s
+n01,Reuyan,DHT22,Relative humidity,CCS Embedded Laboratory,Monitor laboratory humidity,TBD,%RH,On change or 60 s
+n02,Enad,HC-SR501 PIR,Motion detection status,CCS Embedded Laboratory,Detect movement and possible periods of inactivity,TBD,binary,On change or 60 s
+n03,Redelosa,MAX4466,Relative sound level,CCS Embedded Laboratory,Monitor ambient noise conditions,TBD,relative level,On change or 60 s
 n10,Gallarde,MAX4466,Relative sound level,CCS 4th Floor Left Wing Open Study Area,Monitor ambient noise and identify quiet or noisy periods,TBD,relative level,On change or 60 s
 n11,Martin,HC-SR04 and HC-SR501,Seat occupancy status,CCS 4th Floor Left Wing Open Study Area Seat A,Monitor seat availability,TBD,binary,On change or 60 s
 n11,Martin,HC-SR501,Motion detection status,CCS 4th Floor Left Wing Open Study Area Seat A,Detect nearby movement to support occupancy analysis,TBD,binary,On change or 60 s
