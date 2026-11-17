@@ -8,11 +8,11 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 ## Nodes
 
-### Node 4 — LOMO
+### Node 04 — LOMO
 
 **Node:** Classroom Temperature and Humidity Monitoring
 
-**Sensor:** SHT31 Temperature and Humidity Sensor
+**Sensor:** DHT22 Temperature and Humidity Sensor
 
 **Data Collected:**
 
@@ -21,7 +21,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 **Purpose:** To monitor classroom temperature and humidity changes and identify conditions that may affect students' thermal comfort.
 
-### Node 5 — HAYAHAY
+### Node 05 — HAYAHAY
 
 **Node:** Classroom Noise and Lighting Monitoring
 
@@ -37,7 +37,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 **Purpose:** To monitor classroom noise and lighting conditions to identify possible distractions and inadequate lighting that may affect the learning environment.
 
-### Node 6 — PANSOY
+### Node 06 — PANSOY
 
 **Node:** Classroom Air Quality Monitoring
 
