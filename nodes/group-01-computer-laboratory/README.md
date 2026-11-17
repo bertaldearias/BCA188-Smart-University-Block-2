@@ -16,7 +16,7 @@ The system aims to help maintain a comfortable and organized laboratory environm
 
 ** System Components and Nodes**
 
- Node 1 – Thermal Environment Monitor
+ ### Node 1 – Thermal Environment Monitor
 
 **Sensor:** DHT22 Temperature and Humidity Sensor
 
