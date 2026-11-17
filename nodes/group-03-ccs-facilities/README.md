@@ -1,27 +1,54 @@
-# Group 3 — Smart CCS Facilities
+# Group 3 - Smart CCS Facilities
 
 This folder contains the Arduino ESP32 firmware and documentation for the Smart CCS Facilities subsystem.
 
+## Subsystem Overview
+
+
+
 ## Proposed Nodes
 
-- n07 — To be confirmed
-- n08 — To be confirmed
-- n09 — To be confirmed
+### Node 7 — Estores
 
-## Subsystem Objective
+**Node Name:** CCS Elevator Ride Monitor
 
-To develop an IoT-based monitoring subsystem that collects real-time data on selected facilities within the College of Computer Studies, helping support facility monitoring, maintenance, and resource management.
+**Sensor:** MPU6050 accelerometer/gyroscope
 
-## Responsibilities
+**Data Collected:**
+- Trip count (number of rides) and ride vibration level
 
-- Develop and program three assigned ESP32 nodes using Arduino IDE.
-- Collect unique sensor measurements based on the approved data registry.
-- Publish sensor readings to the authorized MQTT topics.
-- Coordinate with the Integration Team to ensure successful data transmission.
-- Test and document each node's functionality.
+**Purpose:**
 
-## Notes
+Show how heavily the elevator is used and give early hints of wear, such as rough or shaky rides.
 
-Specific sensors, monitoring locations, and data measurements will be added once the group's proposal is finalized and approved.
+### Node 8 - Antonio
 
-Each member is responsible for developing and testing their assigned ESP32 node.
+**Node Name:** CCS Elevator Door Monitor
+
+**Sensor:** Magnetic reed switch with magnet
+
+**Data Collected:**
+- Door open/closed state and open duration
+
+**Purpose:**
+
+Detect a door that is stuck or held open too long, and count door cycles as a wear indicator
+
+### Node 9 - Guinoo
+
+**Node Name:** CCS Elevator Cabin Climate Node
+
+**Sensor:** DHT22 or SHT31
+
+**Data Collected:**
+- Cabin temperature and humidity
+
+**Purpose:**
+
+Check that the cabin stays comfortable and safe for riders, and spot heat or moisture problems. 
+
+## Overall Objective
+
+
+
+
