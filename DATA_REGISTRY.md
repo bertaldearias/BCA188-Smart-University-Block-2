@@ -44,7 +44,7 @@ Data uniqueness is based on the combination of the measured quantity and the exa
 | n11 | Martin | HC-SR501 PIR | Motion Detection Status | CCS 4th Floor Left Wing Open Study Area - Seat A (Proposed) | Detect nearby movement to support occupancy monitoring | TBD | Binary | On change or 60 s |
 | n12 | Cobrado | DHT22 | Air Temperature | CCS 4th Floor Left Wing Open Study Area | Monitor study area temperature | TBD | °C | On change or 60 s |
 | n12 | Cobrado | DHT22 | Relative Humidity | CCS 4th Floor Left Wing Open Study Area | Monitor study area humidity | TBD | %RH | On change or 60 s |
-| n13 | TBD | TBD | TBD | Smart Restroom (Exact Location TBD) | TBD | TBD | TBD | TBD |
+| n13 | Labor | TBD | TBD | Smart Restroom (Exact Location TBD) | TBD | TBD | TBD | TBD |
 | n14 | TBD | TBD | TBD | Smart Restroom (Exact Location TBD) | TBD | TBD | TBD | TBD |
 | n15 | TBD | TBD | TBD | Smart Restroom (Exact Location TBD) | TBD | TBD | TBD | TBD |
 | n16 | Arias | BH1750 | Outdoor Light Intensity | CCS Outdoor Area A (Proposed) | Monitor changes in outdoor brightness | TBD | lux | On change or 60 s |
