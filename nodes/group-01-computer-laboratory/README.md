@@ -16,7 +16,7 @@ The system aims to help maintain a comfortable and organized laboratory environm
 
 **System Components and Nodes**
 
- ### Node 1 – Thermal Environment Monitor
+ ### Node 1 – Thermal Environment Monitor -Reuyan
 
 **Sensor:** DHT22 Temperature and Humidity Sensor
 
@@ -35,7 +35,7 @@ To monitor the temperature and humidity inside the laboratory and identify condi
 - Temperature fluctuations
 - Changes in humidity
 
-### Node 2 – Laboratory Activity Detector
+### Node 2 – Laboratory Activity Detector - Enad
 
 **Sensor:** HC-SR501 PIR Motion Sensor
 
@@ -54,7 +54,7 @@ To detect movement inside the laboratory and monitor activity during scheduled l
 - Unexpected activity during scheduled inactive periods
 - Possible laboratory inactivity
 
-### Node 3 – Acoustic Environment Monitor
+### Node 3 – Acoustic Environment Monitor- Redelosa
 
 **Sensor:** MAX4466 Microphone Amplifier Sound Sensor
 
