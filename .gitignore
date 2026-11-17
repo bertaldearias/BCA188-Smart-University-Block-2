@@ -1,0 +1,22 @@
+# Wi-Fi and MQTT credentials
+secrets.h
+**/secrets.h
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build outputs
+build/
+dist/
+node_modules/
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
