@@ -41,7 +41,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 **Node:** Classroom Air Quality Monitoring
 
-**Sensor:** SCD40 CO₂ Sensor
+**Sensor:** MH-Z19B CO₂ Sensor
 
 **Data Collected:**
 
