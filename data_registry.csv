@@ -1,0 +1,5 @@
+Node,Owner,Sensor,Quantity,Subject or Location,Purpose,Topic,Unit,Interval
+n16,Arias,BH1750,Light intensity,CCS Outdoor Area A,Monitor changes in outdoor brightness,TBD,lux,On change or 60 s
+n17,William,YL-83,Wet/dry status,CCS Outdoor Rain Station A,Detect possible rainfall,TBD,binary,On change or 60 s
+n18,Nashema,SHT31,Air temperature,CCS Outdoor Area A,Monitor outdoor temperature changes,TBD,C,On change or 60 s
+n18,Nashema,SHT31,Relative humidity,CCS Outdoor Area A,Monitor outdoor humidity changes,TBD,%RH,On change or 60 s
