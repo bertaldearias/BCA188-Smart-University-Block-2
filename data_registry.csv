@@ -7,7 +7,7 @@ n04,Lomo,DHT22,Air temperature,Classroom,Monitor classroom temperature to identi
 n04,Lomo,DHT22,Relative humidity,Classroom,Monitor classroom humidity to identify conditions that affect thermal comfort,TBD,%RH,On change or 60 s
 n05,Hayahay,Sound Level Sensor,Sound level,Classroom,Monitor classroom noise to identify possible distractions,TBD,dB,On change or 60 s
 n05,Hayahay,BH1750,Light intensity,Classroom,Monitor classroom lighting to identify inadequate lighting,TBD,lux,On change or 60 s
-n06,Pansoy,SCD40,CO2 concentration,Classroom,Monitor classroom CO2 levels to identify ventilation concerns,TBD,ppm,On change or 60 s
+n06,Pansoy,MH-Z19B,CO2 concentration,Classroom,Monitor classroom CO2 levels to identify ventilation concerns,TBD,ppm,On change or 60 s
 n10,Gallarde,MAX4466,Relative sound level,CCS 4th Floor Left Wing Open Study Area,Monitor ambient noise and identify quiet or noisy periods,TBD,relative level,On change or 60 s
 n11,Martin,HC-SR04 and HC-SR501,Seat occupancy status,CCS 4th Floor Left Wing Open Study Area Seat A,Monitor seat availability,TBD,binary,On change or 60 s
 n11,Martin,HC-SR501,Motion detection status,CCS 4th Floor Left Wing Open Study Area Seat A,Detect nearby movement to support occupancy analysis,TBD,binary,On change or 60 s
