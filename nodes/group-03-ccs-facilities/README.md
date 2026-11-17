@@ -50,5 +50,16 @@ Check that the cabin stays comfortable and safe for riders, and spot heat or moi
 ## Overall Objective
 
 
+## Responsibilities
 
+- Develop and program three assigned ESP32 nodes using Arduino IDE.
+- Collect unique sensor measurements based on the approved data registry.
+- Publish sensor readings to the authorized MQTT topics.
+- Coordinate with the Integration Team to ensure successful data transmission.
+- Test and document each node's functionality.
 
+## Notes
+
+Specific sensors, monitoring locations, and data measurements will be added once the group's proposal is finalized and approved.
+
+Each member is responsible for developing and testing their assigned ESP32 node.
