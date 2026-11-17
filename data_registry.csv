@@ -5,6 +5,6 @@ n11,Martin,HC-SR501,Motion detection status,CCS 4th Floor Left Wing Open Study A
 n12,Cobrado,DHT22,Air temperature,CCS 4th Floor Left Wing Open Study Area,Monitor environmental temperature,TBD,C,On change or 60 s
 n12,Cobrado,DHT22,Relative humidity,CCS 4th Floor Left Wing Open Study Area,Monitor environmental humidity,TBD,%RH,On change or 60 s
 n16,Arias,BH1750,Light intensity,CCS Outdoor Area A,Monitor changes in outdoor brightness,TBD,lux,On change or 60 s
-n17,William,YL-83,Wet/dry status,CCS Outdoor Area A,Detect possible rainfall,TBD,binary,On change or 60 s
-n18,Nashema,SHT31,Air temperature,CCS Outdoor Area A,Monitor outdoor temperature changes,TBD,C,On change or 60 s
-n18,Nashema,SHT31,Relative humidity,CCS Outdoor Area A,Monitor outdoor humidity changes,TBD,%RH,On change or 60 s
+n17,Canete,YL-83,Wet/dry status,CCS Outdoor Area A,Detect possible rainfall,TBD,binary,On change or 60 s
+n18,Macasero,SHT31,Air temperature,CCS Outdoor Area A,Monitor outdoor temperature changes,TBD,C,On change or 60 s
+n18,Macasero,SHT31,Relative humidity,CCS Outdoor Area A,Monitor outdoor humidity changes,TBD,%RH,On change or 60 s
