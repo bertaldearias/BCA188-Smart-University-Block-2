@@ -32,18 +32,6 @@ Data uniqueness is based on the combination of the measured quantity and the exa
 | n05 | Hayahay | BH1750 | Light Intensity | Classroom (Exact Room TBD) | Monitor classroom lighting conditions | TBD | lux | On change or 60 s |
 | n06 | Pansoy | SCD40 | CO2 Concentration | Classroom (Exact Room TBD) | Monitor CO2 concentration as an indicator of ventilation conditions | TBD | ppm | On change or 60 s |
 | n06 | Pansoy | MH-Z19B | CO2 Concentration | Classroom (Exact Room TBD) | Monitor CO2 concentration as an indicator of ventilation conditions | TBD | ppm | On change or 60 s |
-| n07 | Estores | MPU6050 | Elevator Trip Count | CCS Elevator (Exact Elevator TBD) | Estimate the number of elevator trips | TBD | trips | On trip completion |
-| n07 | Estores | MPU6050 | Elevator Vibration Level | CCS Elevator (Exact Elevator TBD) | Monitor ride vibration patterns | TBD | TBD | On change or 60 s |
-| n08 | Antonio | Magnetic Reed Switch | Elevator Door State | CCS Elevator Door (Exact Elevator TBD) | Monitor door open and closed status | TBD | Binary | On change or 60 s |
-| n08 | Antonio | Magnetic Reed Switch | Elevator Door Open Duration | CCS Elevator Door (Exact Elevator TBD) | Measure how long the door remains open | TBD | seconds | On door closing |
-| n08 | Antonio | Magnetic Reed Switch | Elevator Door Cycle Count | CCS Elevator Door (Exact Elevator TBD) | Estimate the number of door opening and closing cycles | TBD | cycles | On cycle completion |
-| n09 | Guinoo | DHT22 or SHT31 (TBD) | Cabin Temperature | CCS Elevator Cabin (Exact Elevator TBD) | Monitor elevator cabin temperature | TBD | °C | On change or 60 s |
-| n09 | Guinoo | DHT22 or SHT31 (TBD) | Cabin Relative Humidity | CCS Elevator Cabin (Exact Elevator TBD) | Monitor elevator cabin humidity | TBD | %RH | On change or 60 s |
-| n10 | Gallarde | MAX4466 | Relative Sound Level | CCS 4th Floor Left Wing Open Study Area | Monitor ambient noise conditions | TBD | Relative level | On change or 60 s |
-| n11 | Martin | HC-SR04 and HC-SR501 PIR | Seat Occupancy Status | CCS 4th Floor Left Wing Open Study Area - Seat A (Proposed) | Estimate whether a monitored seat is available or occupied | TBD | Binary | On change or 60 s |
-| n11 | Martin | HC-SR501 PIR | Motion Detection Status | CCS 4th Floor Left Wing Open Study Area - Seat A (Proposed) | Detect nearby movement to support occupancy monitoring | TBD | Binary | On change or 60 s |
-| n12 | Cobrado | DHT22 | Air Temperature | CCS 4th Floor Left Wing Open Study Area | Monitor study area temperature | TBD | °C | On change or 60 s |
-| n12 | Cobrado | DHT22 | Relative Humidity | CCS 4th Floor Left Wing Open Study Area | Monitor study area humidity | TBD | %RH | On change or 60 s |
 | n13 | Labor | DHT22 | Air Temperature | Smart Restroom (Exact Location TBD) | Monitor restroom temperature and identify periods of unusually high temperature | TBD | °C | On change or 60 s |
 | n14 | Taer | DHT22 | Relative Humidity | Smart Restroom (Exact Location TBD) | Monitor restroom humidity and identify periods of unusually high humidity | TBD | %RH | On change or 60 s |
 | n15 | Quitoriano | MQ-135 | Raw Analog Gas Sensor Reading | Smart Restroom (Exact Location TBD) | Monitor gas-sensing readings and identify unusual values that may need better ventilation or inspection | TBD | Raw analog value | On change or 60 s |
@@ -60,10 +48,8 @@ Data uniqueness is based on the combination of the measured quantity and the exa
 |---|---|---|---|
 | 1 | Smart Laboratory Monitoring System | n01–n03 | CCS Embedded Laboratory |
 | 2 | Smart Classroom | n04–n06 | Classroom — Exact Room TBD |
-| 3 | Smart CCS Facilities (Elevator Monitoring) | n07–n09 | CCS Elevator — Exact Elevator TBD |
-| 4 | Smart Student Study Area | n10–n12 | CCS 4th Floor, Left Wing Open Study Area |
-| 5 | Smart Restroom | n13–n15 | Exact Restroom TBD |
-| 6 | Smart Campus Weather Monitoring System | n16–n18 | Selected CCS Outdoor Area — Exact Location TBD |
+| 3 | Smart Restroom | n13–n15 | Exact Restroom TBD |
+| 4 | Smart Campus Weather Monitoring System | n16–n18 | Selected CCS Outdoor Area — Exact Location TBD |
 
 ---
 
@@ -106,30 +92,13 @@ All measurements must be checked for duplication within Block 2 and against Bloc
 - Node n06 proposes both SCD40 and MH-Z19B for CO2 concentration.
 - Using both sensors for the same measurement and location may violate the Unique Data Rule. The final selection or a separately approved comparison must be confirmed.
 
-### Group 3 — Smart CCS Facilities
-
-- The exact elevator must be identified.
-- Elevator trip count and vibration measurements require testing and validation.
-- Door duration and cycle count are derived from door state changes.
-- The vibration measurement unit must be specified.
-- Node n09 must select either DHT22 or SHT31.
-- Sensor installation requires authorization from campus facilities management.
-- Monitoring must not interfere with elevator safety or operation.
-
-### Group 4 — Smart Student Study Area
-
-- The confirmed general location is the CCS 4th Floor Left Wing Open Study Area.
-- The exact monitored seat must be identified.
-- Noise classifications must be based on defined thresholds.
-- Unattended-seat status is an estimate, not proof that a student has abandoned a seat.
-
-### Group 5 — Smart Restroom
+### Group 3 — Smart Restroom
 
 - Node owners, sensors, measurements, and exact locations are pending submission.
 - Sensor selection and placement must respect restroom users' privacy.
 - No images, voice recordings, or personally identifiable information should be collected.
 
-### Group 6 — Smart Campus Weather Monitoring
+### Group 4 — Smart Campus Weather Monitoring
 
 - The exact outdoor monitoring location must be confirmed.
 - BH1750 measures light intensity, not exact weather conditions.
