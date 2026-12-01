@@ -10,7 +10,7 @@ It uses three ESP32 nodes equipped with environmental sensors to collect real-ti
 
 ## Proposed Nodes
 
-### Node 16 — Arias
+### Node 04
 
 **Node Name:** Outdoor Light Intensity Monitor
 
@@ -23,20 +23,7 @@ It uses three ESP32 nodes equipped with environmental sensors to collect real-ti
 
 To measure outdoor ambient light intensity and monitor changes in brightness throughout the day, providing information about sunlight and shaded conditions in the selected monitoring area.
 
-### Node 17 — William
-
-**Node Name:** Rain Detection Monitor
-
-**Sensor:** YL-83 Rain Sensor
-
-**Data Collected:**
-- Rain sensor wet/dry status
-
-**Purpose:**
-
-To detect moisture on the rain sensor plate and identify possible rainfall conditions within the selected outdoor monitoring area.
-
-### Node 18 — Nashema
+### Node 04 
 
 **Node Name:** Outdoor Temperature and Humidity Monitor
 
