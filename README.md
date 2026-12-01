@@ -21,7 +21,7 @@ The project aims to provide useful real-time information, support campus monitor
 
 ## 2. Proposed Subsystems and Campus Problems
 
-### Group 1 — Smart Laboratory Monitoring System
+### Group A — Smart Laboratory Monitoring System
 
 **Location:** CCS Embedded Laboratory
 
@@ -31,26 +31,13 @@ The project aims to provide useful real-time information, support campus monitor
 
 **Sensors:**
 - DHT22 — Temperature and relative humidity
-- HC-SR501 PIR — Movement detection
 - MAX4466 — Relative sound level
 
 **Beneficiaries:** Students, instructors, and laboratory personnel.
 
-### Group 2 — Smart Classroom
+### Group B — Smart Classroom
 
-**Location:** To be confirmed
-
-**Problem:** To be confirmed based on the group's proposal.
-
-**Proposed Solution:** To be confirmed.
-
-**Sensors:** To be confirmed.
-
-**Beneficiaries:** To be confirmed.
-
-### Group 3 — Smart CCS Facilities
-
-**Location:** To be confirmed
+**Location:** CCS 3D Classroom
 
 **Problem:** To be confirmed based on the group's proposal.
 
@@ -60,22 +47,8 @@ The project aims to provide useful real-time information, support campus monitor
 
 **Beneficiaries:** To be confirmed.
 
-### Group 4 — Smart Student Study Area
 
-**Location:** CCS 4th Floor, Left Wing — Open Study Area
-
-**Problem:** Students may have difficulty identifying available seats and determining whether environmental conditions are suitable for studying.
-
-**Proposed Solution:** Monitor seat availability, ambient noise, temperature, and humidity to provide students with real-time information about the study area.
-
-**Sensors:**
-- MAX4466 — Relative sound level
-- HC-SR04 and HC-SR501 PIR — Estimated seat occupancy and movement
-- DHT22 — Temperature and relative humidity
-
-**Beneficiaries:** Students using the CCS open study area.
-
-### Group 5 — Smart Restroom
+### Group C — Smart Restroom
 
 **Location:** To be confirmed
 
@@ -87,7 +60,7 @@ The project aims to provide useful real-time information, support campus monitor
 
 **Beneficiaries:** Students, university personnel, and maintenance staff.
 
-### Group 6 — Smart Campus Weather Monitoring System
+### Group D — Smart Campus Weather Monitoring System
 
 **Location:** Selected outdoor area near CCS (exact location to be confirmed)
 
@@ -111,17 +84,15 @@ The project aims to provide useful real-time information, support campus monitor
                    18 ESP32 Nodes
                          |
           +--------------+--------------+
-          |              |              |
-       Group 1        Group 2        Group 3
-       n01–n03        n04–n06        n07–n09
-          |              |              |
+          |                             |
+       Group A                       Group B
+         n01                           n02
+          |                             |
           +--------------+--------------+
-                         |
-          +--------------+--------------+
-          |              |              |
-       Group 4        Group 5        Group 6
-       n10–n12        n13–n15        n16–n18
-          |              |              |
+          |                             |
+       Group C                       Group D
+         n03                           n04
+          |                             |
           +--------------+--------------+
                          |
                          v
@@ -153,26 +124,19 @@ Block 1 and Block 2 use separate credentials and restricted MQTT topic trees.
 
 ## 4. Proposed ESP32 Node List
 
-| Node ID | Owner | Monitoring Function | Sensor |
-|---|---|---|---|
-| n01 | Reuyan | Laboratory Temperature and Humidity | DHT22 |
-| n02 | Enad | Laboratory Activity Detection | HC-SR501 PIR |
-| n03 | Redelosa | Laboratory Noise Monitoring | MAX4466 |
-| n04 | TBD | Smart Classroom Node 1 | TBD |
-| n05 | TBD | Smart Classroom Node 2 | TBD |
-| n06 | TBD | Smart Classroom Node 3 | TBD |
-| n07 | TBD | Smart CCS Facilities Node 1 | TBD |
-| n08 | TBD | Smart CCS Facilities Node 2 | TBD |
-| n09 | TBD | Smart CCS Facilities Node 3 | TBD |
-| n10 | Gallarde | Study Area Noise Monitoring | MAX4466 |
-| n11 | Martin | Study Area Seat Availability | HC-SR04 and HC-SR501 |
-| n12 | Cobrado | Study Area Temperature and Humidity | DHT22 |
-| n13 | TBD | Smart Restroom Node 1 | TBD |
-| n14 | TBD | Smart Restroom Node 2 | TBD |
-| n15 | TBD | Smart Restroom Node 3 | TBD |
-| n16 | Arias | Outdoor Light Intensity Monitoring | BH1750 |
-| n17 | William | Rain Detection Monitoring | YL-83 |
-| n18 | Nashema | Outdoor Temperature and Humidity | SHT31 |
+| Node | Sensor | Purpose |
+|---|---|---|
+| n01 | DHT22 | Monitor laboratory temperature |
+| n01 | DHT22 | Monitor laboratory humidity |
+| n01 | MAX4466 | Monitor ambient noise conditions |
+| n02 | DHT11 | Monitor classroom humidity and thermal comfort |
+| n02 | SCD40 | Monitor CO2 concentration as an indicator of ventilation conditions |
+| n02 | MQ-2 | Monitor flammable gases and carbon monoxide |
+| n03 | DHT22 | Monitor restroom temperature and identify periods of unusually high temperature |
+| n03 | DHT22 | Monitor restroom humidity and identify periods of unusually high humidity |
+| n04 | BH1750 | Monitor changes in outdoor brightness |
+| n04 | SHT31 | Monitor outdoor air temperature |
+| n04 | SHT31 | Monitor outdoor relative humidity |
 
 Each node may contribute multiple measurements to the data registry.
 
