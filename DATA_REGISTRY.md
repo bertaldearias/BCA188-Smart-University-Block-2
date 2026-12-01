@@ -22,7 +22,7 @@ Data uniqueness is based on the combination of the measured quantity and the exa
 ## 2. Proposed Data Registry
 
 | Node | Sensor | Parameter | Subject / Location | Purpose | MQTT Topic | Unit | Interval |
-|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|
 | n01 | DHT22 | Air Temperature | CCS Embedded Laboratory | Monitor laboratory temperature | TBD | °C | On change or 60 s |
 | n01 | DHT22 | Relative Humidity | CCS Embedded Laboratory | Monitor laboratory humidity | TBD | %RH | On change or 60 s |
 | n01 | MAX4466 | Relative Sound Level | CCS Embedded Laboratory | Monitor ambient noise conditions | TBD | Relative level | On change or 60 s |
