@@ -8,7 +8,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 ## Nodes
 
-### Node 04 — LOMO
+### Node 02 
 
 **Node:** Classroom Temperature and Humidity Monitoring
 
@@ -21,7 +21,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 **Purpose:** To monitor classroom temperature and humidity changes and identify conditions that may affect students' thermal comfort.
 
-### Node 05 — HAYAHAY
+### Node 02
 
 **Node:** Classroom Noise and Lighting Monitoring
 
@@ -36,18 +36,6 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 * Lighting intensity (lux)
 
 **Purpose:** To monitor classroom noise and lighting conditions to identify possible distractions and inadequate lighting that may affect the learning environment.
-
-### Node 06 — PANSOY
-
-**Node:** Classroom Air Quality Monitoring
-
-**Sensor:** MH-Z19B CO₂ Sensor
-
-**Data Collected:**
-
-* CO₂ concentration (ppm)
-
-**Purpose:** To monitor classroom CO₂ levels and identify possible ventilation concerns that may affect indoor air quality.
 
 ## Additional Responsibility: System Integration
 
