@@ -16,7 +16,7 @@ The system aims to help maintain a comfortable and organized laboratory environm
 
 **System Components and Nodes**
 
- ### Node 1 – Thermal Environment Monitor -Reuyan
+ ### Node 01 – Thermal Environment Monitor 
 
 **Sensor:** DHT22 Temperature and Humidity Sensor
 
@@ -35,26 +35,7 @@ To monitor the temperature and humidity inside the laboratory and identify condi
 - Temperature fluctuations
 - Changes in humidity
 
-### Node 2 – Laboratory Activity Detector - Enad
-
-**Sensor:** HC-SR501 PIR Motion Sensor
-
-**Data Collected:**
-- Motion detection status
-- Activity timestamps
-- Periods with detected or undetected movement
-
-**Purpose:**
-
-To detect movement inside the laboratory and monitor activity during scheduled laboratory sessions.
-
-**Conditions Monitored:**
-- Movement inside the laboratory
-- Extended periods without detected movement
-- Unexpected activity during scheduled inactive periods
-- Possible laboratory inactivity
-
-### Node 3 – Acoustic Environment Monitor- Redelosa
+### Node 02 – Acoustic Environment Monitor- Redelosa
 
 **Sensor:** MAX4466 Microphone Amplifier Sound Sensor
 
@@ -78,7 +59,6 @@ To monitor noise conditions inside the laboratory and identify periods when exce
 | Parameter | Sensor | Main Function |
 |---|---|---|
 | Temperature and Humidity | DHT22 | Monitors indoor environmental conditions |
-| Movement and Activity | HC-SR501 PIR | Detects movement and inactivity |
 | Noise Level | MAX4466 | Monitors surrounding sound conditions |
 
 ## Expected System Output
@@ -96,7 +76,6 @@ To design and develop an IoT-based Smart Laboratory Monitoring System capable of
 ## Sensor Limitations
 
 - **DHT22:** Measures ambient temperature and humidity but does not directly measure equipment temperature.
-- **HC-SR501 PIR:** Detects movement but cannot determine the exact number or identity of people inside the laboratory.
 - **MAX4466:** Provides relative sound readings and requires calibration for accurate decibel measurements. It cannot identify the source of the noise.
 
 ## Project Scope
