@@ -1,0 +1,12 @@
+# Private credentials
+secrets.h
+
+# Arduino temporary/build files
+build/
+*.elf
+*.bin
+*.hex
+
+# IDE files
+.vscode/
+.idea/
