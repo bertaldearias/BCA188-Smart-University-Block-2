@@ -11,11 +11,11 @@
 
 This document contains the proposed data registry for the Smart CCS IoT Monitoring System.
 
-The project consists of six subsystems with three ESP32 nodes each, for a total of 18 proposed ESP32 nodes.
+The project consists of four subsystems with one ESP32 node each, for a total of 4 proposed ESP32 nodes.
 
-Each registry entry identifies the node owner, sensor, measured quantity, monitoring location, purpose, MQTT topic, measurement unit, and publishing interval.
+Each registry entry identifies the node, sensor, parameter, monitoring location, purpose, MQTT topic, measurement unit, and publishing interval.
 
-Data uniqueness is based on the combination of the measured quantity and the exact subject or monitoring location.
+Data uniqueness is based on the combination of the parameter and the exact subject or monitoring location.
 
 ---
 
@@ -41,10 +41,10 @@ Data uniqueness is based on the combination of the measured quantity and the exa
 
 | Group | Subsystem | Assigned Nodes | Monitoring Location |
 |---|---|---|---|
-| 1 | Smart Laboratory Monitoring System | n01–n03 | CCS Embedded Laboratory |
-| 2 | Smart Classroom | n04–n06 | Classroom — Exact Room TBD |
-| 3 | Smart Restroom | n13–n15 | Exact Restroom TBD |
-| 4 | Smart Campus Weather Monitoring System | n16–n18 | Selected CCS Outdoor Area — Exact Location TBD |
+| 1 | Smart Laboratory Monitoring System | n01 | CCS Embedded Laboratory |
+| 2 | Smart Classroom | n02 | CCS 3D Classroom |
+| 3 | Smart Restroom | n03 | CCS Men's Restroom |
+| 4 | Smart Campus Weather Monitoring System | n04 | CCS Third Floor Hallway |
 
 ---
 
@@ -62,8 +62,8 @@ Different nodes may use the same sensor model when monitoring different location
 For example:
 
 - n01 measures humidity in the CCS Embedded Laboratory.
-- n12 measures humidity in the CCS 4th Floor Left Wing Open Study Area.
-- n18 measures outdoor humidity at the proposed weather monitoring location.
+- n02 measures humidity in the CCS 3D Classroom.
+- n04 measures outdoor humidity at the proposed weather monitoring location.
 
 These represent different monitoring subjects or locations.
 
@@ -73,31 +73,27 @@ All measurements must be checked for duplication within Block 2 and against Bloc
 
 ## 5. Important Clarifications
 
-### Group 1 — Smart Laboratory Monitoring
+### Group A — Smart Laboratory Monitoring
 
-- The confirmed monitoring location is the CCS Embedded Laboratory.
 - Environmental condition classification is derived from temperature and humidity measurements.
 - Activity timestamps may be included as metadata.
 - Noise classifications may be derived from relative sound readings.
 
-### Group 2 — Smart Classroom
+### Group B — Smart Classroom
 
-- The exact classroom location must be confirmed.
 - The sound sensor model and measurement unit must be confirmed.
-- Node n06 proposes both SCD40 and MH-Z19B for CO2 concentration.
+- Node n02 proposes both SCD40 and MQ-2 for CO2 concentration.
 - Using both sensors for the same measurement and location may violate the Unique Data Rule. The final selection or a separately approved comparison must be confirmed.
 
-### Group 3 — Smart Restroom
+### Group C — Smart Restroom
 
 - Node owners, sensors, measurements, and exact locations are pending submission.
 - Sensor selection and placement must respect restroom users' privacy.
 - No images, voice recordings, or personally identifiable information should be collected.
 
-### Group 4 — Smart Campus Weather Monitoring
+### Group D — Smart Campus Weather Monitoring
 
-- The exact outdoor monitoring location must be confirmed.
 - BH1750 measures light intensity, not exact weather conditions.
-- YL-83 detects moisture but does not measure rainfall amount.
 - SHT31 measures temperature and relative humidity at its installation location.
 - Outdoor electronics must be protected from rain and environmental exposure.
 
@@ -107,8 +103,8 @@ All measurements must be checked for duplication within Block 2 and against Bloc
 
 The project uses the instructor-managed MQTT broker.
 
-**MQTT TCP Port:** 1883  
-**Dashboard WebSocket Port:** 9001
+**MQTT TCP Port:** 8443  
+**Dashboard WebSocket Port:** `TBD`
 
 The MQTT broker address, Block 2 username, password, and approved topic format are provided separately by the instructor.
 
@@ -124,33 +120,14 @@ The proposed publishing intervals are shown in the registry.
 
 Nodes are expected to publish meaningful changes and provide an update or heartbeat at least once every 60 seconds, following the instructor's requirements.
 
-Event-based quantities, such as trip counts and door cycles, may publish when their values change, while still following the required heartbeat behavior.
-
 Final publishing intervals will be confirmed during implementation and testing.
 
 ---
 
-## 8. Pending Items Before Registry Freeze
+## 8. Registry Status
 
-- [ ] Confirm the exact monitoring classroom for Group 2.
-- [ ] Confirm Node n05's sound sensor model and unit.
-- [ ] Resolve Node n06's duplicate CO2 measurement proposal.
-- [ ] Confirm the exact elevator monitored by Group 3.
-- [ ] Confirm the vibration measurement unit for Node n07.
-- [ ] Confirm the final temperature/humidity sensor for Node n09.
-- [ ] Confirm the monitored seat designation for Node n11.
-- [ ] Collect complete Node n13–n15 details from Group 5.
-- [ ] Confirm the outdoor sensor locations for Group 6.
-- [ ] Assign approved MQTT topics to every registered data point.
-- [ ] Check data uniqueness with Block 1.
-- [ ] Obtain instructor approval for the finalized registry.
+**Current Status:** Draft 
 
----
-
-## 9. Registry Status
-
-**Current Status:** Draft — Pending Completion and Approval
-
-**Registry Freeze:** November 24, 2026
+**Registry Freeze:** December 01, 2026
 
 This document will be updated as the proposed sensors, locations, data measurements, and MQTT topics are finalized.
