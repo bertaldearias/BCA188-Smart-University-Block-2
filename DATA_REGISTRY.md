@@ -25,20 +25,14 @@ Data uniqueness is based on the combination of the measured quantity and the exa
 |---|---|---|---|---|---|---|---|---|
 | n01 | Reuyan | DHT22 | Air Temperature | CCS Embedded Laboratory | Monitor laboratory temperature | TBD | °C | On change or 60 s |
 | n01 | Reuyan | DHT22 | Relative Humidity | CCS Embedded Laboratory | Monitor laboratory humidity | TBD | %RH | On change or 60 s |
-| n02 | Enad | HC-SR501 PIR | Motion Detection Status | CCS Embedded Laboratory | Detect movement and possible inactivity | TBD | Binary | On change or 60 s |
-| n03 | Redelosa | MAX4466 | Relative Sound Level | CCS Embedded Laboratory | Monitor ambient noise conditions | TBD | Relative level | On change or 60 s |
-| n04 | Lomo | DHT22 | Relative Humidity | Classroom (Exact Room TBD) | Monitor classroom humidity and thermal comfort | TBD | %RH | On change or 60 s |
-| n05 | Hayahay | Sound Level Sensor (Model TBD) | Sound Level | Classroom (Exact Room TBD) | Monitor noise and possible distractions | TBD | TBD | On change or 60 s |
-| n05 | Hayahay | BH1750 | Light Intensity | Classroom (Exact Room TBD) | Monitor classroom lighting conditions | TBD | lux | On change or 60 s |
-| n06 | Pansoy | SCD40 | CO2 Concentration | Classroom (Exact Room TBD) | Monitor CO2 concentration as an indicator of ventilation conditions | TBD | ppm | On change or 60 s |
-| n06 | Pansoy | MH-Z19B | CO2 Concentration | Classroom (Exact Room TBD) | Monitor CO2 concentration as an indicator of ventilation conditions | TBD | ppm | On change or 60 s |
-| n13 | Labor | DHT22 | Air Temperature | Smart Restroom (Exact Location TBD) | Monitor restroom temperature and identify periods of unusually high temperature | TBD | °C | On change or 60 s |
-| n14 | Taer | DHT22 | Relative Humidity | Smart Restroom (Exact Location TBD) | Monitor restroom humidity and identify periods of unusually high humidity | TBD | %RH | On change or 60 s |
-| n15 | Quitoriano | MQ-135 | Raw Analog Gas Sensor Reading | Smart Restroom (Exact Location TBD) | Monitor gas-sensing readings and identify unusual values that may need better ventilation or inspection | TBD | Raw analog value | On change or 60 s |
-| n16 | Arias | BH1750 | Outdoor Light Intensity | CCS Outdoor Area A (Proposed) | Monitor changes in outdoor brightness | TBD | lux | On change or 60 s |
-| n17 | William | YL-83 | Rain Sensor Wet/Dry Status | CCS Outdoor Rain Station A (Proposed) | Detect moisture that may indicate rainfall | TBD | Binary | On change or 60 s |
-| n18 | Nashema | SHT31 | Outdoor Air Temperature | CCS Outdoor Area A (Proposed) | Monitor outdoor air temperature | TBD | °C | On change or 60 s |
-| n18 | Nashema | SHT31 | Outdoor Relative Humidity | CCS Outdoor Area A (Proposed) | Monitor outdoor relative humidity | TBD | %RH | On change or 60 s |
+| n01 | Redelosa | MAX4466 | Relative Sound Level | CCS Embedded Laboratory | Monitor ambient noise conditions | TBD | Relative level | On change or 60 s |
+| n02 | Lomo | DHT11 | Relative Humidity | Classroom (Exact Room TBD) | Monitor classroom humidity and thermal comfort | TBD | %RH | On change or 60 s |
+| n02 | Pansoy | SCD40 | CO2 Concentration | Classroom (Exact Room TBD) | Monitor CO2 concentration as an indicator of ventilation conditions | TBD | ppm | On change or 60 s |
+| n03 | Labor | DHT22 | Air Temperature | Smart Restroom (Exact Location TBD) | Monitor restroom temperature and identify periods of unusually high temperature | TBD | °C | On change or 60 s |
+| n03 | Taer | DHT22 | Relative Humidity | Smart Restroom (Exact Location TBD) | Monitor restroom humidity and identify periods of unusually high humidity | TBD | %RH | On change or 60 s |
+| n04 | Arias | BH1750 | Outdoor Light Intensity | CCS Outdoor Area A (Proposed) | Monitor changes in outdoor brightness | TBD | lux | On change or 60 s |
+| n04 | Nashema | SHT31 | Outdoor Air Temperature | CCS Outdoor Area A (Proposed) | Monitor outdoor air temperature | TBD | °C | On change or 60 s |
+| n04 | Nashema | SHT31 | Outdoor Relative Humidity | CCS Outdoor Area A (Proposed) | Monitor outdoor relative humidity | TBD | %RH | On change or 60 s |
 
 ---
 
