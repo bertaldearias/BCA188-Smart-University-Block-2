@@ -41,10 +41,10 @@ Data uniqueness is based on the combination of the parameter and the exact subje
 
 | Group | Subsystem | Assigned Nodes | Monitoring Location |
 |---|---|---|---|
-| 1 | Smart Laboratory Monitoring System | n01 | CCS Embedded Laboratory |
-| 2 | Smart Classroom | n02 | CCS 3D Classroom |
-| 3 | Smart Restroom | n03 | CCS Men's Restroom |
-| 4 | Smart Campus Weather Monitoring System | n04 | CCS Third Floor Hallway |
+| A | Smart Laboratory Monitoring System | n01 | CCS Embedded Laboratory |
+| B | Smart Classroom | n02 | CCS 3D Classroom |
+| C | Smart Restroom | n03 | CCS Men's Restroom |
+| D | Smart Campus Weather Monitoring System | n04 | CCS Third Floor Hallway |
 
 ---
 
