@@ -28,12 +28,10 @@ Testing covers the ESP32 sensor nodes, MQTT communication, centralized dashboard
 
 | Group | Subsystem | Testing Status |
 |---|---|---|
-| 1 | Smart Laboratory Monitoring | Pending |
-| 2 | Smart Classroom | Pending |
-| 3 | Smart CCS Facilities | Pending |
-| 4 | Smart Student Study Area | Pending |
-| 5 | Smart Restroom | Pending |
-| 6 | Smart Campus Weather Monitoring | Pending |
+| A | Smart Laboratory Monitoring | Pending |
+| B | Smart Classroom | Pending |
+| C | Smart Restroom | Pending |
+| D | Smart Campus Weather Monitoring | Pending |
 
 ## 4. Bugs and Fixes
 
