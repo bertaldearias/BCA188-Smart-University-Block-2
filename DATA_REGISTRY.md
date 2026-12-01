@@ -3,7 +3,7 @@
 **Project:** Smart University System — Smart CCS  
 **Institution:** Mindanao State University – Iligan Institute of Technology  
 **Block:** 2  
-**Status:** Draft — Pending Final Verification and Approval
+**Status:** Draft 
 
 ---
 
