@@ -28,7 +28,7 @@ Data uniqueness is based on the combination of the parameter and the exact subje
 | n01 | MAX4466 | Relative Sound Level | CCS Embedded Laboratory | Monitor ambient noise conditions | `bca188/blockb/test/n01/sound_level` | Relative level | On change or 60 s |
 | n02 | DHT11 | Relative Humidity | CCS 3D Classroom | Monitor classroom humidity and thermal comfort | `bca188/blockb/test/n02/humidity` | %RH | On change or 60 s |
 | n02 | SCD40 | CO2 Concentration | CCS 3D Classroom | Monitor CO2 concentration as an indicator of ventilation conditions | `bca188/blockb/test/n02/concentration` | ppm | On change or 60 s |
-| n02 | MQ-2 | Gas Detection | CCS 3D Classroom | Monitor flammable gases and carbon monoxide | `bca188/blockb/test/n02/gas` | TBD | On change or 60 s |
+| n02 | MQ-2 | Gas Detection | CCS 3D Classroom | Monitor flammable gases and carbon monoxide | `bca188/blockb/test/n02/gas` | ppm | On change or 60 s |
 | n03 | DHT22 | Air Temperature | CCS Men's Restroom | Monitor restroom temperature and identify periods of unusually high temperature | `bca188/blockb/test/n03/temperature` | °C | On change or 60 s |
 | n03 | DHT22 | Relative Humidity | CCS Men's Restroom | Monitor restroom humidity and identify periods of unusually high humidity | `bca188/blockb/test/n03/humidity` | %RH | On change or 60 s |
 | n04 | BH1750 | Outdoor Light Intensity | CCS Third Floor Hallway | Monitor changes in outdoor brightness | `bca188/blockb/test/n04/light` | lux | On change or 60 s |
