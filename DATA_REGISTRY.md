@@ -21,18 +21,19 @@ Data uniqueness is based on the combination of the measured quantity and the exa
 
 ## 2. Proposed Data Registry
 
-| Node | Owner | Sensor | Quantity | Subject / Location | Purpose | MQTT Topic | Unit | Interval |
-|---|---|---|---|---|---|---|---|---|
-| n01 | Reuyan | DHT22 | Air Temperature | CCS Embedded Laboratory | Monitor laboratory temperature | TBD | °C | On change or 60 s |
-| n01 | Reuyan | DHT22 | Relative Humidity | CCS Embedded Laboratory | Monitor laboratory humidity | TBD | %RH | On change or 60 s |
-| n01 | Redelosa | MAX4466 | Relative Sound Level | CCS Embedded Laboratory | Monitor ambient noise conditions | TBD | Relative level | On change or 60 s |
-| n02 | Lomo | DHT11 | Relative Humidity | Classroom (Exact Room TBD) | Monitor classroom humidity and thermal comfort | TBD | %RH | On change or 60 s |
-| n02 | Pansoy | SCD40 | CO2 Concentration | Classroom (Exact Room TBD) | Monitor CO2 concentration as an indicator of ventilation conditions | TBD | ppm | On change or 60 s |
-| n03 | Labor | DHT22 | Air Temperature | Smart Restroom (Exact Location TBD) | Monitor restroom temperature and identify periods of unusually high temperature | TBD | °C | On change or 60 s |
-| n03 | Taer | DHT22 | Relative Humidity | Smart Restroom (Exact Location TBD) | Monitor restroom humidity and identify periods of unusually high humidity | TBD | %RH | On change or 60 s |
-| n04 | Arias | BH1750 | Outdoor Light Intensity | CCS Outdoor Area A (Proposed) | Monitor changes in outdoor brightness | TBD | lux | On change or 60 s |
-| n04 | Nashema | SHT31 | Outdoor Air Temperature | CCS Outdoor Area A (Proposed) | Monitor outdoor air temperature | TBD | °C | On change or 60 s |
-| n04 | Nashema | SHT31 | Outdoor Relative Humidity | CCS Outdoor Area A (Proposed) | Monitor outdoor relative humidity | TBD | %RH | On change or 60 s |
+| Node | Sensor | Parameter | Subject / Location | Purpose | MQTT Topic | Unit | Interval |
+|---|---|---|---|---|---|---|
+| n01 | DHT22 | Air Temperature | CCS Embedded Laboratory | Monitor laboratory temperature | TBD | °C | On change or 60 s |
+| n01 | DHT22 | Relative Humidity | CCS Embedded Laboratory | Monitor laboratory humidity | TBD | %RH | On change or 60 s |
+| n01 | MAX4466 | Relative Sound Level | CCS Embedded Laboratory | Monitor ambient noise conditions | TBD | Relative level | On change or 60 s |
+| n02 | DHT11 | Relative Humidity | CCS 3D Classroom | Monitor classroom humidity and thermal comfort | TBD | %RH | On change or 60 s |
+| n02 | SCD40 | CO2 Concentration | CCS 3D Classroom | Monitor CO2 concentration as an indicator of ventilation conditions | TBD | ppm | On change or 60 s |
+| n02 | MQ-2 | Gas Detection | CCS 3D Classroom | Monitor flammable gases and carbon monoxide | TBD | TBD | On change or 60 s |
+| n03 | DHT22 | Air Temperature | CCS Men's Restroom | Monitor restroom temperature and identify periods of unusually high temperature | TBD | °C | On change or 60 s |
+| n03 | DHT22 | Relative Humidity | CCS Men's Restroom | Monitor restroom humidity and identify periods of unusually high humidity | TBD | %RH | On change or 60 s |
+| n04 | BH1750 | Outdoor Light Intensity | CCS Third Floor Hallway | Monitor changes in outdoor brightness | TBD | lux | On change or 60 s |
+| n04 | SHT31 | Outdoor Air Temperature | CCS Third Floor Hallway | Monitor outdoor air temperature | TBD | °C | On change or 60 s |
+| n04 | SHT31 | Outdoor Relative Humidity | CCS Third Floor Hallway | Monitor outdoor relative humidity | TBD | %RH | On change or 60 s |
 
 ---
 
