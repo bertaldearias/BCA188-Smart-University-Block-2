@@ -17,7 +17,7 @@ The checklist will be reviewed and updated as the project progresses.
 | No. | Security Requirement | Yes/No | Notes |
 |---|---|---|---|
 | 1 | Wi-Fi passwords and MQTT credentials are excluded from GitHub. | Pending | Verify all committed files and history. |
-| 2 | Each ESP32 uses a unique MQTT client ID. | Pending | Check all 18 nodes. |
+| 2 | Each ESP32 uses a unique MQTT client ID. | Pending | Check all 4 nodes. |
 | 3 | Nodes publish and subscribe only to authorized Block 2 MQTT topics. | Pending | Verify topic permissions. |
 | 4 | Each ESP32 implements Wi-Fi and MQTT reconnection. | Pending | Test after disconnection. |
 | 5 | Each node publishes its online status and configures an MQTT Last Will message for offline status. | Pending | Verify broker behavior. |
