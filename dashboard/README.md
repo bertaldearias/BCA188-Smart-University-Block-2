@@ -4,16 +4,14 @@
 
 The Smart CCS Dashboard is the centralized monitoring interface for the BCA188 Block 2 Smart University System project.
 
-It will display real-time sensor readings and connection statuses from 18 ESP32 nodes across six proposed subsystems.
+It will display real-time sensor readings and connection statuses from 4 ESP32 nodes across 4 proposed subsystems.
 
 ## Supported Subsystems
 
-1. Smart Laboratory Monitoring System
+1. Smart Laboratory 
 2. Smart Classroom
-3. Smart CCS Facilities
-4. Smart Student Study Area
-5. Smart Restroom
-6. Smart Campus Weather Monitoring System
+3. Smart Restroom
+4. Smart Campus Weather 
 
 ## Planned Features
 
