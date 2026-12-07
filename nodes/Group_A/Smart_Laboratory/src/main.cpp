@@ -1,17 +1,31 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include <string.h>
 
 #include "freertos/FreeRTOS.h"
+#include "freertos/event_groups.h"
 #include "freertos/task.h"
 
 #include "driver/gpio.h"
 #include "esp_adc/adc_oneshot.h"
 
+#include "esp_event.h"
 #include "esp_log.h"
+#include "esp_mac.h"
+#include "esp_netif.h"
 #include "esp_timer.h"
 #include "esp_rom_sys.h"
 #include "esp_err.h"
+#include "esp_wifi.h"
+#include "mqtt_client.h"
+#include "nvs_flash.h"
+
+#if __has_include("mqtt_config.local.h")
+#include "mqtt_config.local.h"
+#else
+#include "mqtt_config.example.h"
+#endif
 
 #define MQ2_GPIO GPIO_NUM_34
 #define DHT22_GPIO GPIO_NUM_4
@@ -24,10 +38,156 @@
 #define TEMPERATURE_THRESHOLD 50.0f
 
 #define MONITOR_INTERVAL_MS 2000
+#define MQTT_CONNECTED_BIT BIT0
 
 static const char *TAG = "SMART_LAB";
 
 static adc_oneshot_unit_handle_t adc_handle;
+static EventGroupHandle_t mqtt_event_group;
+static esp_mqtt_client_handle_t mqtt_client;
+static char mqtt_topic[96];
+
+static void mqtt_event_handler(
+    void *handler_args,
+    esp_event_base_t base,
+    int32_t event_id,
+    void *event_data
+)
+{
+    (void)handler_args;
+    (void)base;
+    (void)event_data;
+
+    if (event_id == MQTT_EVENT_CONNECTED) {
+        xEventGroupSetBits(mqtt_event_group, MQTT_CONNECTED_BIT);
+        ESP_LOGI(TAG, "Connected to MQTT broker");
+    } else if (event_id == MQTT_EVENT_DISCONNECTED) {
+        xEventGroupClearBits(mqtt_event_group, MQTT_CONNECTED_BIT);
+        ESP_LOGW(TAG, "Disconnected from MQTT broker; reconnecting");
+    } else if (event_id == MQTT_EVENT_ERROR) {
+        ESP_LOGE(TAG, "MQTT client reported a connection error");
+    }
+}
+
+static void start_mqtt_client()
+{
+    if (mqtt_client != NULL) {
+        return;
+    }
+
+    uint8_t mac[6] = {};
+    esp_err_t err = esp_read_mac(mac, ESP_MAC_WIFI_STA);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Could not read station MAC address: %s", esp_err_to_name(err));
+        return;
+    }
+
+    snprintf(
+        mqtt_topic,
+        sizeof(mqtt_topic),
+        "%s/%02X%02X%02X%02X%02X%02X/telemetry",
+        MQTT_TOPIC_PREFIX,
+        mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]
+    );
+
+    esp_mqtt_client_config_t config = {};
+    config.broker.address.uri = MQTT_BROKER_URI;
+
+    mqtt_client = esp_mqtt_client_init(&config);
+    if (mqtt_client == NULL) {
+        ESP_LOGE(TAG, "Could not create MQTT client");
+        return;
+    }
+
+    err = esp_mqtt_client_register_event(
+        mqtt_client,
+        MQTT_EVENT_ANY,
+        mqtt_event_handler,
+        NULL
+    );
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Could not register MQTT event handler: %s", esp_err_to_name(err));
+        esp_mqtt_client_destroy(mqtt_client);
+        mqtt_client = NULL;
+        return;
+    }
+
+    err = esp_mqtt_client_start(mqtt_client);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Could not start MQTT client: %s", esp_err_to_name(err));
+        esp_mqtt_client_destroy(mqtt_client);
+        mqtt_client = NULL;
+        return;
+    }
+
+    ESP_LOGI(TAG, "Publishing telemetry to %s", mqtt_topic);
+}
+
+static void wifi_event_handler(
+    void *handler_args,
+    esp_event_base_t event_base,
+    int32_t event_id,
+    void *event_data
+)
+{
+    (void)handler_args;
+
+    if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_DISCONNECTED) {
+        ESP_LOGW(TAG, "Wi-Fi disconnected; reconnecting");
+        esp_err_t err = esp_wifi_connect();
+        if (err != ESP_OK) {
+            ESP_LOGE(TAG, "Could not reconnect to Wi-Fi: %s", esp_err_to_name(err));
+        }
+    } else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP) {
+        ip_event_got_ip_t *event = (ip_event_got_ip_t *)event_data;
+        ESP_LOGI(TAG, "Wi-Fi connected with IP: " IPSTR, IP2STR(&event->ip_info.ip));
+        start_mqtt_client();
+    }
+}
+
+static void start_wifi()
+{
+    if (WIFI_SSID[0] == '\0') {
+        ESP_LOGE(TAG, "Wi-Fi SSID is not configured; add it to mqtt_config.local.h");
+        return;
+    }
+
+    static_assert(sizeof(WIFI_SSID) <= 33, "Wi-Fi SSID must be at most 32 bytes");
+    static_assert(sizeof(WIFI_PASSWORD) <= 65, "Wi-Fi password must be at most 64 bytes");
+
+    ESP_ERROR_CHECK(nvs_flash_init());
+    ESP_ERROR_CHECK(esp_netif_init());
+    ESP_ERROR_CHECK(esp_event_loop_create_default());
+    esp_netif_create_default_wifi_sta();
+
+    wifi_init_config_t init_config = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(esp_wifi_init(&init_config));
+    ESP_ERROR_CHECK(
+        esp_event_handler_register(
+            WIFI_EVENT,
+            ESP_EVENT_ANY_ID,
+            wifi_event_handler,
+            NULL
+        )
+    );
+    ESP_ERROR_CHECK(
+        esp_event_handler_register(
+            IP_EVENT,
+            IP_EVENT_STA_GOT_IP,
+            wifi_event_handler,
+            NULL
+        )
+    );
+
+    wifi_config_t wifi_config = {};
+    memcpy(wifi_config.sta.ssid, WIFI_SSID, sizeof(WIFI_SSID) - 1);
+    memcpy(wifi_config.sta.password, WIFI_PASSWORD, sizeof(WIFI_PASSWORD) - 1);
+
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
+    ESP_ERROR_CHECK(esp_wifi_start());
+    ESP_ERROR_CHECK(esp_wifi_connect());
+}
 
 static void configure_outputs()
 {
@@ -181,6 +341,14 @@ extern "C" void app_main(void)
 
     ESP_LOGI(TAG, "Smart Laboratory Monitoring Started");
 
+    mqtt_event_group = xEventGroupCreate();
+    if (mqtt_event_group == NULL) {
+        ESP_LOGE(TAG, "Could not create MQTT event group");
+        return;
+    }
+
+    start_wifi();
+
     vTaskDelay(pdMS_TO_TICKS(2000));
 
     while (true) {
@@ -233,6 +401,46 @@ extern "C" void app_main(void)
         );
 
         update_alerts(alert);
+
+        if (
+            mqtt_client != NULL &&
+            (xEventGroupGetBits(mqtt_event_group) & MQTT_CONNECTED_BIT) != 0
+        ) {
+            char temperature_text[16] = "null";
+            char humidity_text[16] = "null";
+            char payload[192];
+
+            if (dht_valid) {
+                snprintf(temperature_text, sizeof(temperature_text), "%.1f", temperature);
+                snprintf(humidity_text, sizeof(humidity_text), "%.1f", humidity);
+            }
+
+            snprintf(
+                payload,
+                sizeof(payload),
+                "{\"smoke_raw\":%d,\"temperature_c\":%s,"
+                "\"humidity_pct\":%s,\"smoke_alert\":%s,"
+                "\"high_temperature_alert\":%s,\"alert\":%s}",
+                smoke_value,
+                temperature_text,
+                humidity_text,
+                smoke_alert ? "true" : "false",
+                temperature_alert ? "true" : "false",
+                alert ? "true" : "false"
+            );
+
+            int message_id = esp_mqtt_client_publish(
+                mqtt_client,
+                mqtt_topic,
+                payload,
+                0,
+                1,
+                0
+            );
+            if (message_id < 0) {
+                ESP_LOGE(TAG, "Could not publish telemetry");
+            }
+        }
 
         vTaskDelay(
             pdMS_TO_TICKS(MONITOR_INTERVAL_MS)
