@@ -23,7 +23,7 @@ Data uniqueness is based on the combination of the parameter and the exact subje
 
 | Node | Sensor | Parameter | Subject / Location | Purpose | MQTT Topic | Unit | Interval |
 |---|---|---|---|---|---|---|---|
-| n01 | MQ-2 | Smoke and Combustible Gas Level | CCS Embedded Laboratory | Monitor laboratory temperature | `bca188/blockb/test/n01/gas` | ADC value | On change or 60 s |
+| n01 | MQ-2 | Smoke and Combustible Gas Level | CCS Embedded Laboratory | Monitor smoke and combustible gas levels to detect potential fire-related hazards | `bca188/blockb/test/n01/gas` | ADC value | On change or 60 s |
 | n01 | DHT22 | Temperature and Humidity | CCS Embedded Laboratory | Monitor laboratory temperature and humidity | `bca188/blockb/test/n01/environment` | °C, %RH | On change or 60 s |
 | n02 | DHT11 | Relative Humidity | CCS 3D Classroom | Monitor classroom humidity and thermal comfort | `bca188/blockb/test/n02/humidity` | %RH | On change or 60 s |
 | n02 | SCD40 | CO2 Concentration | CCS 3D Classroom | Monitor CO2 concentration as an indicator of ventilation conditions | `bca188/blockb/test/n02/concentration` | ppm | On change or 60 s |
