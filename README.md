@@ -126,9 +126,8 @@ Block 1 and Block 2 use separate credentials and restricted MQTT topic trees.
 
 | Node | Sensor | Purpose |
 |---|---|---|
-| n01 | DHT22 | Monitor laboratory temperature |
-| n01 | DHT22 | Monitor laboratory humidity |
-| n01 | MAX4466 | Monitor ambient noise conditions |
+| n01 | MQ-2 | Monitor smoke and combustible gas levels to detect potential fire-related hazards |
+| n01 | DHT22 | Monitor laboratory temperature and humidity |
 | n02 | DHT11 | Monitor classroom humidity and thermal comfort |
 | n02 | SCD40 | Monitor CO2 concentration as an indicator of ventilation conditions |
 | n02 | MQ-2 | Monitor flammable gases and carbon monoxide |
