@@ -12,7 +12,7 @@
 // 1. MQTT BROKER CONFIGURATION
 // ==========================================
 
-const char* MQTT_SERVER = "parcival.tali9482ee.ts.net";
+const char* MQTT_SERVER = "parcival.tail9482ee.ts.net";
 const int MQTT_PORT = 8443;
 
 // ==========================================
@@ -385,3 +385,4 @@ void loop() {
   }
 
 }
+
