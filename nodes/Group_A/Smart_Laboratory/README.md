@@ -127,15 +127,14 @@ certified fire detection and protection equipment.
 ## MQTT Setup
 
 The firmware publishes sensor readings and alert states as JSON over
-MQTT. To configure Wi-Fi, copy
-`include/mqtt_config.example.h` to `include/mqtt_config.local.h` and set
-`WIFI_SSID` and `WIFI_PASSWORD`. The local file is ignored by Git so
-network credentials are not committed.
+MQTT. It reads `include/secrets.h` when present; otherwise, copy
+`include/mqtt_config.example.h` to `include/mqtt_config.local.h`. Set
+`WIFI_SSID`, `WIFI_PASSWORD`, `MQTT_BROKER_URI`, `MQTT_USERNAME`, and
+`MQTT_PASSWORD` in the local config. These files are ignored by Git so
+credentials are not committed.
 
-The default broker is the public Mosquitto test broker at
-`test.mosquitto.org:1883`. It is unauthenticated and unencrypted; use it
-only for testing and do not publish sensitive data. Change
-`MQTT_BROKER_URI` in the local config to use another broker. Telemetry is
-published every two seconds to
-`smart-lab/<device-mac>/telemetry` (with the configured topic prefix),
-and can be inspected with an MQTT subscriber on that topic.
+Use an `mqtts://` URI for TLS connections; the client validates the
+broker certificate against the ESP-IDF certificate bundle. The example
+uses the unauthenticated, unencrypted public Mosquitto test broker, which
+is for testing only. Telemetry is published every two seconds to
+`<topic-prefix>/<device-mac>/telemetry`.

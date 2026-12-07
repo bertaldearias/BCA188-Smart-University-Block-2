@@ -18,10 +18,13 @@
 #include "esp_rom_sys.h"
 #include "esp_err.h"
 #include "esp_wifi.h"
+#include "esp_crt_bundle.h"
 #include "mqtt_client.h"
 #include "nvs_flash.h"
 
-#if __has_include("mqtt_config.local.h")
+#if __has_include("secrets.h")
+#include "secrets.h"
+#elif __has_include("mqtt_config.local.h")
 #include "mqtt_config.local.h"
 #else
 #include "mqtt_config.example.h"
@@ -92,6 +95,14 @@ static void start_mqtt_client()
 
     esp_mqtt_client_config_t config = {};
     config.broker.address.uri = MQTT_BROKER_URI;
+    config.broker.verification.crt_bundle_attach = esp_crt_bundle_attach;
+
+    if (MQTT_USERNAME[0] != '\0') {
+        config.credentials.username = MQTT_USERNAME;
+    }
+    if (MQTT_PASSWORD[0] != '\0') {
+        config.credentials.authentication.password = MQTT_PASSWORD;
+    }
 
     mqtt_client = esp_mqtt_client_init(&config);
     if (mqtt_client == NULL) {
@@ -148,7 +159,7 @@ static void wifi_event_handler(
 static void start_wifi()
 {
     if (WIFI_SSID[0] == '\0') {
-        ESP_LOGE(TAG, "Wi-Fi SSID is not configured; add it to mqtt_config.local.h");
+        ESP_LOGE(TAG, "Wi-Fi SSID is not configured; set it in secrets.h or mqtt_config.local.h");
         return;
     }
 
@@ -336,9 +347,13 @@ static void update_alerts(bool alert)
 
 extern "C" void app_main(void)
 {
-    configure_outputs();
-    configure_mq2();
+    ESP_LOGI(TAG, "Application entered");
 
+    configure_outputs();
+    ESP_LOGI(TAG, "Outputs configured");
+
+    configure_mq2();
+    ESP_LOGI(TAG, "MQ-2 ADC configured");
     ESP_LOGI(TAG, "Smart Laboratory Monitoring Started");
 
     mqtt_event_group = xEventGroupCreate();
