@@ -15,7 +15,7 @@
 
 Smart CCS is an IoT-based Smart University System project that aims to monitor selected environmental and facility conditions within the College of Computer Studies at MSU-IIT.
 
-The system integrates 18 proposed ESP32 nodes across six subsystems. These nodes will collect unique sensor measurements and transmit data through the instructor-managed MQTT broker to a centralized Smart CCS dashboard.
+The system integrates 4 proposed ESP32 nodes across 4 subsystems. These nodes will collect unique sensor measurements and transmit data through the instructor-managed MQTT broker to a centralized Smart CCS dashboard.
 
 The project aims to provide useful real-time information, support campus monitoring, and assist students and university personnel in making informed decisions.
 
