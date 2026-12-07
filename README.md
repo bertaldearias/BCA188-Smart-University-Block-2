@@ -21,17 +21,17 @@ The project aims to provide useful real-time information, support campus monitor
 
 ## 2. Proposed Subsystems and Campus Problems
 
-### Group A — Smart Laboratory Monitoring System
+### Group A — Smart Laboratory 
 
 **Location:** CCS Embedded Laboratory
 
-**Problem:** Laboratory users may experience uncomfortable temperatures, changing humidity, excessive noise, or periods of activity that are difficult to monitor continuously.
+**Problem:** Potential fire-related hazards and changing environmental conditions in the laboratory may go unnoticed without continuous monitoring.
 
-**Proposed Solution:** Develop an IoT-based laboratory monitoring system that provides real-time information about temperature, humidity, motion detection, and ambient noise.
+**Proposed Solution:** Develop an IoT-based laboratory monitoring system that detects smoke and combustible gases while monitoring temperature and humidity in real time. 
 
 **Sensors:**
+- MQ-2 — Smoke and combustible gas detection
 - DHT22 — Temperature and relative humidity
-- MAX4466 — Relative sound level
 
 **Beneficiaries:** Students, instructors, and laboratory personnel.
 
@@ -60,7 +60,7 @@ The project aims to provide useful real-time information, support campus monitor
 
 **Beneficiaries:** Students, university personnel, and maintenance staff.
 
-### Group D — Smart Campus Weather Monitoring System
+### Group D — Smart Campus Weather 
 
 **Location:** Selected outdoor area near CCS (exact location to be confirmed)
 
