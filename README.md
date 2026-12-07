@@ -15,23 +15,23 @@
 
 Smart CCS is an IoT-based Smart University System project that aims to monitor selected environmental and facility conditions within the College of Computer Studies at MSU-IIT.
 
-The system integrates 18 proposed ESP32 nodes across six subsystems. These nodes will collect unique sensor measurements and transmit data through the instructor-managed MQTT broker to a centralized Smart CCS dashboard.
+The system integrates 4 proposed ESP32 nodes across 4 subsystems. These nodes will collect unique sensor measurements and transmit data through the instructor-managed MQTT broker to a centralized Smart CCS dashboard.
 
 The project aims to provide useful real-time information, support campus monitoring, and assist students and university personnel in making informed decisions.
 
 ## 2. Proposed Subsystems and Campus Problems
 
-### Group A — Smart Laboratory Monitoring System
+### Group A — Smart Laboratory 
 
 **Location:** CCS Embedded Laboratory
 
-**Problem:** Laboratory users may experience uncomfortable temperatures, changing humidity, excessive noise, or periods of activity that are difficult to monitor continuously.
+**Problem:** Potential fire-related hazards and changing environmental conditions in the laboratory may go unnoticed without continuous monitoring.
 
-**Proposed Solution:** Develop an IoT-based laboratory monitoring system that provides real-time information about temperature, humidity, motion detection, and ambient noise.
+**Proposed Solution:** Develop an IoT-based laboratory monitoring system that detects smoke and combustible gases while monitoring temperature and humidity in real time. 
 
 **Sensors:**
+- MQ-2 — Smoke and combustible gas detection
 - DHT22 — Temperature and relative humidity
-- MAX4466 — Relative sound level
 
 **Beneficiaries:** Students, instructors, and laboratory personnel.
 
@@ -60,7 +60,7 @@ The project aims to provide useful real-time information, support campus monitor
 
 **Beneficiaries:** Students, university personnel, and maintenance staff.
 
-### Group D — Smart Campus Weather Monitoring System
+### Group D — Smart Campus Weather 
 
 **Location:** Selected outdoor area near CCS (exact location to be confirmed)
 
@@ -126,9 +126,8 @@ Block 1 and Block 2 use separate credentials and restricted MQTT topic trees.
 
 | Node | Sensor | Purpose |
 |---|---|---|
-| n01 | DHT22 | Monitor laboratory temperature |
-| n01 | DHT22 | Monitor laboratory humidity |
-| n01 | MAX4466 | Monitor ambient noise conditions |
+| n01 | MQ-2 | Monitor smoke and combustible gas levels to detect potential fire-related hazards |
+| n01 | DHT22 | Monitor laboratory temperature and humidity |
 | n02 | DHT11 | Monitor classroom humidity and thermal comfort |
 | n02 | SCD40 | Monitor CO2 concentration as an indicator of ventilation conditions |
 | n02 | MQ-2 | Monitor flammable gases and carbon monoxide |
