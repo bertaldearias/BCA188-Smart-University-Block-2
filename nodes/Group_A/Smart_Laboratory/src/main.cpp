@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -12,7 +13,6 @@
 
 #include "esp_event.h"
 #include "esp_log.h"
-#include "esp_mac.h"
 #include "esp_netif.h"
 #include "esp_timer.h"
 #include "esp_rom_sys.h"
@@ -31,7 +31,7 @@
 #endif
 
 #define MQ2_GPIO GPIO_NUM_34
-#define DHT22_GPIO GPIO_NUM_4
+#define DHT11_GPIO GPIO_NUM_4
 
 #define BUZZER_GPIO GPIO_NUM_25
 #define RED_LED_GPIO GPIO_NUM_26
@@ -48,7 +48,10 @@ static const char *TAG = "SMART_LAB";
 static adc_oneshot_unit_handle_t adc_handle;
 static EventGroupHandle_t mqtt_event_group;
 static esp_mqtt_client_handle_t mqtt_client;
-static char mqtt_topic[96];
+
+static char temperature_topic[128];
+static char humidity_topic[128];
+static char smoke_topic[128];
 
 static void mqtt_event_handler(
     void *handler_args,
@@ -78,19 +81,25 @@ static void start_mqtt_client()
         return;
     }
 
-    uint8_t mac[6] = {};
-    esp_err_t err = esp_read_mac(mac, ESP_MAC_WIFI_STA);
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG, "Could not read station MAC address: %s", esp_err_to_name(err));
-        return;
-    }
+    snprintf(
+        temperature_topic,
+        sizeof(temperature_topic),
+        "%s/test/n01/temperature",
+        MQTT_TOPIC_PREFIX
+    );
 
     snprintf(
-        mqtt_topic,
-        sizeof(mqtt_topic),
-        "%s/%02X%02X%02X%02X%02X%02X/telemetry",
-        MQTT_TOPIC_PREFIX,
-        mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]
+        humidity_topic,
+        sizeof(humidity_topic),
+        "%s/test/n01/humidity",
+        MQTT_TOPIC_PREFIX
+    );
+
+    snprintf(
+        smoke_topic,
+        sizeof(smoke_topic),
+        "%s/test/n01/smoke",
+        MQTT_TOPIC_PREFIX
     );
 
     esp_mqtt_client_config_t config = {};
@@ -100,22 +109,25 @@ static void start_mqtt_client()
     if (MQTT_USERNAME[0] != '\0') {
         config.credentials.username = MQTT_USERNAME;
     }
+
     if (MQTT_PASSWORD[0] != '\0') {
         config.credentials.authentication.password = MQTT_PASSWORD;
     }
 
     mqtt_client = esp_mqtt_client_init(&config);
+
     if (mqtt_client == NULL) {
         ESP_LOGE(TAG, "Could not create MQTT client");
         return;
     }
 
-    err = esp_mqtt_client_register_event(
+    esp_err_t err = esp_mqtt_client_register_event(
         mqtt_client,
         MQTT_EVENT_ANY,
         mqtt_event_handler,
         NULL
     );
+
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Could not register MQTT event handler: %s", esp_err_to_name(err));
         esp_mqtt_client_destroy(mqtt_client);
@@ -124,6 +136,7 @@ static void start_mqtt_client()
     }
 
     err = esp_mqtt_client_start(mqtt_client);
+
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Could not start MQTT client: %s", esp_err_to_name(err));
         esp_mqtt_client_destroy(mqtt_client);
@@ -131,7 +144,9 @@ static void start_mqtt_client()
         return;
     }
 
-    ESP_LOGI(TAG, "Publishing telemetry to %s", mqtt_topic);
+    ESP_LOGI(TAG, "Node 1 temperature topic: %s", temperature_topic);
+    ESP_LOGI(TAG, "Node 1 humidity topic: %s", humidity_topic);
+    ESP_LOGI(TAG, "Node 1 smoke topic: %s", smoke_topic);
 }
 
 static void wifi_event_handler(
@@ -145,13 +160,17 @@ static void wifi_event_handler(
 
     if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_DISCONNECTED) {
         ESP_LOGW(TAG, "Wi-Fi disconnected; reconnecting");
+
         esp_err_t err = esp_wifi_connect();
+
         if (err != ESP_OK) {
             ESP_LOGE(TAG, "Could not reconnect to Wi-Fi: %s", esp_err_to_name(err));
         }
     } else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP) {
         ip_event_got_ip_t *event = (ip_event_got_ip_t *)event_data;
+
         ESP_LOGI(TAG, "Wi-Fi connected with IP: " IPSTR, IP2STR(&event->ip_info.ip));
+
         start_mqtt_client();
     }
 }
@@ -159,7 +178,7 @@ static void wifi_event_handler(
 static void start_wifi()
 {
     if (WIFI_SSID[0] == '\0') {
-        ESP_LOGE(TAG, "Wi-Fi SSID is not configured; set it in secrets.h or mqtt_config.local.h");
+        ESP_LOGE(TAG, "Wi-Fi SSID is not configured");
         return;
     }
 
@@ -169,10 +188,12 @@ static void start_wifi()
     ESP_ERROR_CHECK(nvs_flash_init());
     ESP_ERROR_CHECK(esp_netif_init());
     ESP_ERROR_CHECK(esp_event_loop_create_default());
+
     esp_netif_create_default_wifi_sta();
 
     wifi_init_config_t init_config = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&init_config));
+
     ESP_ERROR_CHECK(
         esp_event_handler_register(
             WIFI_EVENT,
@@ -181,6 +202,7 @@ static void start_wifi()
             NULL
         )
     );
+
     ESP_ERROR_CHECK(
         esp_event_handler_register(
             IP_EVENT,
@@ -191,6 +213,7 @@ static void start_wifi()
     );
 
     wifi_config_t wifi_config = {};
+
     memcpy(wifi_config.sta.ssid, WIFI_SSID, sizeof(WIFI_SSID) - 1);
     memcpy(wifi_config.sta.password, WIFI_PASSWORD, sizeof(WIFI_PASSWORD) - 1);
 
@@ -224,7 +247,6 @@ static void configure_outputs()
 static void configure_mq2()
 {
     adc_oneshot_unit_init_cfg_t unit_config = {};
-
     unit_config.unit_id = ADC_UNIT_1;
 
     ESP_ERROR_CHECK(
@@ -232,7 +254,6 @@ static void configure_mq2()
     );
 
     adc_oneshot_chan_cfg_t channel_config = {};
-
     channel_config.atten = ADC_ATTEN_DB_12;
     channel_config.bitwidth = ADC_BITWIDTH_DEFAULT;
 
@@ -270,7 +291,7 @@ static bool wait_for_level(int level, int timeout_us)
 {
     int64_t start = esp_timer_get_time();
 
-    while (gpio_get_level(DHT22_GPIO) != level) {
+    while (gpio_get_level(DHT11_GPIO) != level) {
         if ((esp_timer_get_time() - start) > timeout_us) {
             return false;
         }
@@ -279,19 +300,19 @@ static bool wait_for_level(int level, int timeout_us)
     return true;
 }
 
-static bool read_dht22(float *temperature, float *humidity)
+static bool read_dht11(float *temperature, float *humidity)
 {
     uint8_t data[5] = {};
 
-    gpio_set_direction(DHT22_GPIO, GPIO_MODE_OUTPUT_OD);
-    gpio_set_level(DHT22_GPIO, 0);
+    gpio_set_direction(DHT11_GPIO, GPIO_MODE_OUTPUT_OD);
+    gpio_set_level(DHT11_GPIO, 0);
 
-    vTaskDelay(pdMS_TO_TICKS(2));
+    esp_rom_delay_us(20000);
 
-    gpio_set_level(DHT22_GPIO, 1);
+    gpio_set_level(DHT11_GPIO, 1);
     esp_rom_delay_us(30);
 
-    gpio_set_direction(DHT22_GPIO, GPIO_MODE_INPUT);
+    gpio_set_direction(DHT11_GPIO, GPIO_MODE_INPUT);
 
     if (!wait_for_level(0, 120)) return false;
     if (!wait_for_level(1, 120)) return false;
@@ -314,25 +335,21 @@ static bool read_dht22(float *temperature, float *humidity)
     }
 
     uint8_t checksum =
-        data[0] + data[1] + data[2] + data[3];
+        (data[0] + data[1] + data[2] + data[3]) & 0xFF;
 
     if (checksum != data[4]) {
         return false;
     }
 
-    uint16_t humidity_raw =
-        ((uint16_t)data[0] << 8) | data[1];
+    *humidity = data[0] + (data[1] / 10.0f);
+    *temperature = data[2] + (data[3] / 10.0f);
 
-    uint16_t temperature_raw =
-        ((uint16_t)data[2] << 8) | data[3];
+    if (data[2] & 0x80) {
+        *temperature = -*temperature;
+    }
 
-    *humidity = humidity_raw / 10.0f;
-
-    if (temperature_raw & 0x8000) {
-        *temperature =
-            -(temperature_raw & 0x7FFF) / 10.0f;
-    } else {
-        *temperature = temperature_raw / 10.0f;
+    if (*humidity > 100.0f || *temperature < -20.0f || *temperature > 60.0f) {
+        return false;
     }
 
     return true;
@@ -345,6 +362,80 @@ static void update_alerts(bool alert)
     gpio_set_level(GREEN_LED_GPIO, alert ? 0 : 1);
 }
 
+static void publish_node1_data(
+    int smoke_value,
+    bool smoke_alert,
+    bool dht_valid,
+    float temperature,
+    float humidity
+)
+{
+    if (mqtt_client == NULL) {
+        return;
+    }
+
+    if ((xEventGroupGetBits(mqtt_event_group) & MQTT_CONNECTED_BIT) == 0) {
+        return;
+    }
+
+    char value[16];
+
+    if (dht_valid) {
+        snprintf(value, sizeof(value), "%.1f", temperature);
+
+        int temperature_id = esp_mqtt_client_publish(
+            mqtt_client,
+            temperature_topic,
+            value,
+            0,
+            1,
+            0
+        );
+
+        if (temperature_id < 0) {
+            ESP_LOGE(TAG, "Temperature publish failed");
+        } else {
+            ESP_LOGI(TAG, "Published Node 1 temperature: %s", value);
+        }
+
+        snprintf(value, sizeof(value), "%.1f", humidity);
+
+        int humidity_id = esp_mqtt_client_publish(
+            mqtt_client,
+            humidity_topic,
+            value,
+            0,
+            1,
+            0
+        );
+
+        if (humidity_id < 0) {
+            ESP_LOGE(TAG, "Humidity publish failed");
+        } else {
+            ESP_LOGI(TAG, "Published Node 1 humidity: %s", value);
+        }
+    } else {
+        ESP_LOGW(TAG, "DHT11 invalid; temperature and humidity not published");
+    }
+
+    const char *smoke_value_text = smoke_alert ? "true" : "false";
+
+    int smoke_id = esp_mqtt_client_publish(
+        mqtt_client,
+        smoke_topic,
+        smoke_value_text,
+        0,
+        1,
+        0
+    );
+
+    if (smoke_id < 0) {
+        ESP_LOGE(TAG, "Smoke status publish failed");
+    } else {
+        ESP_LOGI(TAG, "Published Node 1 smoke status: %s", smoke_value_text);
+    }
+}
+
 extern "C" void app_main(void)
 {
     ESP_LOGI(TAG, "Application entered");
@@ -354,9 +445,11 @@ extern "C" void app_main(void)
 
     configure_mq2();
     ESP_LOGI(TAG, "MQ-2 ADC configured");
+
     ESP_LOGI(TAG, "Smart Laboratory Monitoring Started");
 
     mqtt_event_group = xEventGroupCreate();
+
     if (mqtt_event_group == NULL) {
         ESP_LOGE(TAG, "Could not create MQTT event group");
         return;
@@ -372,18 +465,15 @@ extern "C" void app_main(void)
         float temperature = 0;
         float humidity = 0;
 
-        bool dht_valid =
-            read_dht22(&temperature, &humidity);
+        bool dht_valid = read_dht11(&temperature, &humidity);
 
-        bool smoke_alert =
-            smoke_value >= MQ2_THRESHOLD;
+        bool smoke_alert = smoke_value >= MQ2_THRESHOLD;
 
         bool temperature_alert =
             dht_valid &&
             temperature >= TEMPERATURE_THRESHOLD;
 
-        bool alert =
-            smoke_alert || temperature_alert;
+        bool alert = smoke_alert || temperature_alert;
 
         ESP_LOGI(
             TAG,
@@ -394,12 +484,12 @@ extern "C" void app_main(void)
         if (dht_valid) {
             ESP_LOGI(
                 TAG,
-                "Temperature: %.1f C | Humidity: %.1f%%",
+                "DHT11 Temperature: %.1f C | Humidity: %.1f%%",
                 temperature,
                 humidity
             );
         } else {
-            ESP_LOGW(TAG, "DHT22 reading failed");
+            ESP_LOGW(TAG, "DHT11 reading failed");
         }
 
         ESP_LOGI(
@@ -417,48 +507,14 @@ extern "C" void app_main(void)
 
         update_alerts(alert);
 
-        if (
-            mqtt_client != NULL &&
-            (xEventGroupGetBits(mqtt_event_group) & MQTT_CONNECTED_BIT) != 0
-        ) {
-            char temperature_text[16] = "null";
-            char humidity_text[16] = "null";
-            char payload[192];
-
-            if (dht_valid) {
-                snprintf(temperature_text, sizeof(temperature_text), "%.1f", temperature);
-                snprintf(humidity_text, sizeof(humidity_text), "%.1f", humidity);
-            }
-
-            snprintf(
-                payload,
-                sizeof(payload),
-                "{\"smoke_raw\":%d,\"temperature_c\":%s,"
-                "\"humidity_pct\":%s,\"smoke_alert\":%s,"
-                "\"high_temperature_alert\":%s,\"alert\":%s}",
-                smoke_value,
-                temperature_text,
-                humidity_text,
-                smoke_alert ? "true" : "false",
-                temperature_alert ? "true" : "false",
-                alert ? "true" : "false"
-            );
-
-            int message_id = esp_mqtt_client_publish(
-                mqtt_client,
-                mqtt_topic,
-                payload,
-                0,
-                1,
-                0
-            );
-            if (message_id < 0) {
-                ESP_LOGE(TAG, "Could not publish telemetry");
-            }
-        }
-
-        vTaskDelay(
-            pdMS_TO_TICKS(MONITOR_INTERVAL_MS)
+        publish_node1_data(
+            smoke_value,
+            smoke_alert,
+            dht_valid,
+            temperature,
+            humidity
         );
+
+        vTaskDelay(pdMS_TO_TICKS(MONITOR_INTERVAL_MS));
     }
 }
