@@ -1,104 +1,183 @@
-# Group 6 — Smart Campus Weather Monitoring System
 
-This folder contains the ESP32 Arduino firmware and documentation for the Smart Campus Weather Monitoring System.
+# Group D — Smart Campus Weather Monitoring System
+
+This folder contains the ESP32 firmware and documentation for the Smart Campus Weather Monitoring System.
 
 ## Subsystem Overview
 
-The Smart Campus Weather Monitoring System is an IoT-based subsystem designed to monitor selected outdoor environmental conditions within the MSU-IIT College of Computer Studies campus area.
+The Smart Campus Weather Monitoring System is an IoT-based subsystem designed to monitor environmental conditions within the MSU-IIT College of Computer Studies (CCS), specifically at the CCS 3rd Floor Hallway.
 
-It uses three ESP32 nodes equipped with environmental sensors to collect real-time data and transmit readings through the instructor-managed MQTT broker to the centralized Smart CCS dashboard.
+The system uses one ESP32 node equipped with two environmental sensors: the SHT31 Temperature and Humidity Sensor and the BH1750 Light Intensity Sensor.
 
-## Proposed Nodes
+The collected readings are transmitted through the instructor-managed MQTT broker to the centralized Smart CCS dashboard, where real-time sensor measurements and corresponding environmental indications are displayed.
+
+## Implemented Node
 
 ### Node 04
 
-**Node Name:** Outdoor Light Intensity Monitor
+**Node Name:** CCS 3rd Floor Hallway Environmental Monitor
 
-**Sensor:** BH1750 Light Intensity Sensor
+**Microcontroller:** ESP32
 
-**Data Collected:**
-- Outdoor light intensity (lux)
+**Installation Location:** CCS 3rd Floor Hallway, MSU-IIT
 
-**Purpose:**
-
-To measure outdoor ambient light intensity and monitor changes in brightness throughout the day, providing information about sunlight and shaded conditions in the selected monitoring area.
-
-### Node 04 
-
-**Node Name:** Outdoor Temperature and Humidity Monitor
-
-**Sensor:** SHT31 Temperature and Humidity Sensor
+**Sensors:**
+- SHT31 Temperature and Humidity Sensor
+- BH1750 Light Intensity Sensor
 
 **Data Collected:**
-- Outdoor air temperature (°C)
-- Outdoor relative humidity (%RH)
+
+**SHT31:**
+- Air temperature (°C)
+- Relative humidity (%RH)
+
+**BH1750:**
+- Light intensity (lux)
+
+## Sensor Functions and Purpose
+
+### 1. SHT31 — Temperature and Humidity Monitoring
+
+The SHT31 monitors the air temperature and relative humidity at the CCS 3rd Floor Hallway.
+
+**Temperature Purpose:**
+- Determine how warm or hot the hallway environment is.
+- Monitor temperature changes throughout the day.
+- Help identify possible increases in hallway temperature associated with sunlight exposure.
+- Provide temperature-based environmental indications on the dashboard.
+
+**Proposed Temperature Threshold:**
+- Below 30°C — Normal Temperature
+- 30°C and above — Igang / Hot Environment
+
+**Humidity Purpose:**
+- Monitor changes in the hallway's relative humidity.
+- Identify high-humidity conditions.
+- Provide possible rain-related indications based on configured humidity thresholds.
+
+**Proposed Humidity Thresholds:**
+- Below 80% RH — Normal Humidity
+- 80–89% RH — High Humidity
+- 90–99% RH — Possible Rain
+- 100% RH — Very High Humidity / Rain Likely
+
+Note: Humidity readings alone cannot confirm rainfall. These classifications are environmental indications and not actual rain detection.
+
+### 2. BH1750 — Light Intensity Monitoring
+
+The BH1750 measures the amount of ambient light reaching the CCS 3rd Floor Hallway in lux.
 
 **Purpose:**
+- Monitor changes in hallway brightness.
+- Determine whether the hallway is receiving strong daylight.
+- Provide an indication of possible direct sunlight exposure.
+- Help interpret the relationship between light intensity and temperature.
 
-To monitor outdoor air temperature and relative humidity, providing real-time information about environmental conditions and their changes throughout the day.
+**Proposed Light Intensity Threshold:**
+- Below 12,000 lux — Normal / Bright Surroundings
+- 12,000 lux and above — Strong Daylight / Possible Sunlight Exposure
 
-## Overall Objective
+The initial threshold is based on actual observed readings:
 
-To design and develop an IoT-based Smart Campus Weather Monitoring System that collects and displays real-time outdoor environmental data, including light intensity, rain detection status, air temperature, and relative humidity.
+- Around 9,000+ lux — Bright surroundings, but the hallway has not yet been directly exposed to sunlight.
+- Around 15,000+ lux — Stronger light intensity when sunlight reaches the hallway.
 
-The subsystem aims to provide accessible environmental information that supports campus awareness, outdoor activity planning, and observation of local weather conditions.
+The BH1750 measures brightness, not heat. Temperature changes are monitored separately by the SHT31.
+
+## Combined Environmental Indications
+
+The system uses readings from both sensors to provide a better understanding of the environmental conditions at the CCS 3rd Floor Hallway.
+
+Examples of dashboard indications:
+
+- High light intensity with normal temperature — Bright surroundings.
+- High light intensity with elevated temperature — Possible sunlight exposure with increased hallway temperature.
+- Humidity between 80–89% RH — High humidity.
+- Humidity between 90–99% RH — Possible rain-related condition.
+- Humidity reaching 100% RH — Very high humidity / rain likely.
+
+These indications are intended to help users understand environmental changes in the monitored hallway.
 
 ## System Architecture
 
 ```text
-Node 16 — ESP32 + BH1750
-          |
-Node 17 — ESP32 + YL-83
-          |
-Node 18 — ESP32 + SHT31
-          |
-          v
-  Wi-Fi Connection
-          |
-          v
- Instructor MQTT Broker
-          |
-          v
-Smart CCS Central Dashboard
-          |
-          v
- Real-Time Weather Readings
+             Node 04 — ESP32
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+       SHT31                BH1750
+          |                   |
+     Temperature          Light Intensity
+      Humidity                (lux)
+          |                   |
+          +---------+---------+
+                    |
+                    v
+             Wi-Fi Connection
+                    |
+                    v
+          Instructor MQTT Broker
+                    |
+                    v
+         Smart CCS Central Dashboard
+                    |
+                    v
+          Real-Time Sensor Readings
+                    |
+                    v
+          Environmental Indications
+       (Temperature, Humidity, and
+        Possible Sunlight Exposure)
 ```
 
-Each node will publish its readings to the authorized Block 2 MQTT topics.
+Node 04 publishes its sensor readings to the authorized Group D MQTT topics according to the approved project data registry.
 
 ## Responsibilities
 
-- Develop and program three ESP32 nodes using Arduino IDE.
-- Collect environmental measurements according to the approved data registry.
+- Develop and program Node 04 using the ESP32 and Arduino IDE.
+- Integrate the SHT31 and BH1750 sensors into one ESP32 node.
+- Collect temperature, humidity, and light intensity measurements.
+- Implement the agreed threshold-based environmental indications.
 - Publish sensor readings using the required MQTT data format.
 - Implement node connection status and reconnection handling.
-- Coordinate with the Integration Team to ensure successful dashboard integration.
+- Coordinate with the Integration Team for successful dashboard integration.
 - Test sensor readings and document the results.
 
 ## Sensor Installation Considerations
 
-- Install the BH1750 where it can measure outdoor ambient light without unnecessary obstruction.
-- Position the YL-83 sensing plate where rainfall can reach it, while protecting its electronics.
-- Place the SHT31 in a shaded, ventilated, weather-protected sensor enclosure to reduce direct sunlight and moisture exposure.
-- Protect ESP32 boards, wiring, and power connections from rain and other outdoor hazards.
-- Obtain permission before installing sensors in the selected campus area.
+The Node 04 monitoring system is intended to be installed at the CCS 3rd Floor Hallway, MSU-IIT.
+
+- Position the BH1750 where it can measure ambient light and possible sunlight exposure in the hallway.
+- Place the SHT31 in a shaded and ventilated position to measure surrounding air temperature and humidity.
+- Ensure both sensors represent the environmental conditions of the selected hallway area.
+- Protect the ESP32 board, sensors, and wiring from moisture and other environmental hazards.
+- Avoid placing the sensors near artificial heat sources that may affect readings.
+- Obtain permission before installing the node in the selected campus area.
 
 ## Limitations
 
-- The BH1750 measures light intensity and cannot independently determine exact weather conditions.
-- The YL-83 detects moisture on its plate, which may indicate rain but does not measure rainfall amount.
-- The SHT31 measures local temperature and humidity at its installation location.
-- The subsystem is intended for educational monitoring and is not a substitute for an official meteorological weather station.
+- The BH1750 measures light intensity and cannot independently confirm direct sunlight exposure or temperature.
+- The SHT31 measures local air temperature and relative humidity at its installation location.
+- High humidity may indicate moisture-rich air but does not automatically mean rainfall.
+- The system uses threshold-based environmental indications and does not provide official weather forecasts.
+- Sensor readings may vary depending on installation location, environmental conditions, and sensor calibration.
+- A separate rain sensor is required to confirm actual rainfall.
 
 ## Data Registry
 
-Proposed measurements are recorded in the repository's [data_registry.csv](../../data_registry.csv).
+Sensor measurements, MQTT topic assignments, and related configurations are documented in the repository's [DATA_REGISTRY.md](../../DATA_REGISTRY.md).
 
-Final sensor locations, MQTT topics, and measurement intervals will be confirmed before deployment.
+Node 04 follows the approved data registry and integration requirements.
+
+Final MQTT topics, measurement intervals, and sensor configurations will follow the approved project specifications.
 
 ## Development Status
 
-**Status:** Proposed — Pending Implementation and Testing
+**Status:** Implemented — Pending Final Testing and Validation
 
-The three nodes are currently proposed and will be implemented and validated according to the BCA188 project schedule.
+Node 04 integrates the SHT31 and BH1750 sensors into a single ESP32 node.
+
+The system collects temperature, humidity, and light intensity readings and provides threshold-based environmental indications for display on the Smart CCS Central Dashboard.
+
+The proposed thresholds will be validated through actual sensor testing and calibration before final deployment.
