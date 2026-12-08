@@ -35,18 +35,23 @@ The project aims to provide useful real-time information, support campus monitor
 
 **Beneficiaries:** Students, instructors, and laboratory personnel.
 
-### Group B — Smart Classroom
+# Group B — Smart Classroom
 
 **Location:** CCS 3D Classroom
 
-**Problem:** To be confirmed based on the group's proposal.
+## Problem
+The classroom environment may affect students' comfort, concentration, and learning experience. However, environmental conditions such as temperature, humidity, air quality, carbon dioxide concentration, and noise levels may not be consistently monitored.
 
-**Proposed Solution:** To be confirmed.
+## Proposed Solution
+Develop an IoT-based Smart Classroom Monitoring System using ESP32 and environmental sensors to monitor classroom conditions. The system will collect sensor readings, display environmental data through a dashboard, and provide alerts when readings exceed predefined thresholds.
 
-**Sensors:** To be confirmed.
+## Sensors
+- DHT11 — Temperature and humidity monitoring
+- MQ-2 — Gas and smoke detection
+- SCD40 — Carbon dioxide (CO₂) monitoring
 
-**Beneficiaries:** To be confirmed.
-
+## Beneficiaries
+- Students, teachers, and school administrators
 
 ### Group C — Smart Restroom
 
