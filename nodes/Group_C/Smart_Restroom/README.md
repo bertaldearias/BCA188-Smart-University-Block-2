@@ -1,50 +1,199 @@
 # Group 5 — Smart Restroom
 
-This folder contains the Arduino ESP32 firmware and documentation for the Smart Restroom subsystem.
+This folder contains the ESP32 Arduino firmware and documentation for the Smart Restroom Monitoring System.
 
-## Proposed Nodes
+## Implemented Node
 
-### Node 13 — Kerby
-- **Node Name:** Restroom Temperature Monitoring
-- **Sensor:** DHT11 Temperature and Humidity Sensor
-- **Data Collected:** Temperature (°C)
-- **Purpose:** Monitors temperature changes inside the restroom and identifies periods when the temperature becomes unusually high. The          readings can help assess environmental conditions and ventilation.
+### Node 03
 
-### Node 14 —  Karle
-- **Node Name:** Restroom Humidity Monitoring
-- **Sensor:** DHT11 Temperature and Humidity Sensor
-- **Data Collected:** Relative Humidity (%)
-- **Purpose:** Monitors humidity levels inside the restroom and identifies periods when humidity becomes unusually high. The readings can       help assess ventilation and maintenance conditions.
+**Node Name:** Smart Restroom Environmental Monitoring System
 
-### Node 15 — Vincent
-- **Node Name:** Restroom Air Quality Monitoring
-- **Sensor:** MQ-137 Gas Sensor
-- **Data Collected:** Raw analog sensor readings
-- **Purpose:** Monitors changes in gas-sensing readings and identifies unusual values that may indicate a need for better ventilation or further inspection.
+**Microcontroller:** ESP32 DevKit V1
+
+**Installation Location:** CCS Restroom, MSU-IIT
+
+## Subsystem Overview
+
+The Smart Restroom Monitoring System is an IoT-based subsystem designed to monitor selected environmental conditions inside the comfort rooms of the MSU-IIT College of Computer Studies.
+
+It uses an ESP32-based monitoring system equipped with environmental sensors to collect real-time data and transmit readings through the instructor-managed MQTT broker to the centralized Smart CCS dashboard.
+
+The system also includes a local OLED display and warning indicators to provide immediate feedback about monitored conditions.
+
+### Monitored Environmental Parameters
+
+**Temperature**
+
+- Sensor: DHT11 Temperature and Humidity Sensor
+- Measurement: Air temperature (°C)
+
+**Relative Humidity**
+
+- Sensor: DHT11 Temperature and Humidity Sensor
+- Measurement: Relative humidity (%RH)
+
+**Gas Sensor Readings**
+
+- Sensor: MQ-137 Gas Sensor
+- Measurements:
+  - Raw analog sensor readings
+  - Sensor output voltage (V)
+
+These measurements provide information about indoor environmental conditions and changes that may require further inspection or improved ventilation.
 
 ## Overall Objective
 
-To design and develop an IoT-based Smart Restroom Monitoring System that collects and displays real-time information about selected restroom environmental and facility conditions within the College of Computer Studies.
+To design and develop an IoT-based Smart Restroom Monitoring System that collects and displays real-time environmental information, including temperature, relative humidity, and gas sensor readings, within the College of Computer Studies.
 
-The subsystem aims to support cleanliness, maintenance, and efficient facility management while protecting restroom users' privacy.
+The subsystem aims to support restroom cleanliness, maintenance, and efficient facility management while protecting the privacy and safety of restroom users.
+
+## System Architecture
+
+```text
+ESP32 DevKit V1
+       |
+       +---- DHT11 Temperature and Humidity Sensor
+       |
+       +---- MQ-137 Gas Sensor
+       |
+       +---- OLED Display
+       |
+       +---- Warning LED
+       |
+       +---- Passive Buzzer
+       |
+       v
+  Wi-Fi Connection
+       |
+       v
+Instructor MQTT Broker
+       |
+       v
+Smart CCS Central Dashboard
+       |
+       v
+Real-Time Environmental Readings
+```
+
+The ESP32 firmware uses MQTT to publish sensor readings to the authorized Block 2 topics.
+
+The prototype also integrates an OLED display, warning LED, and buzzer for local monitoring and alerts.
+
+## Data Collection and MQTT Communication
+
+- Temperature readings are published in degrees Celsius (°C).
+- Humidity readings are published as relative humidity (%RH).
+- MQ-137 readings are published as raw analog values and sensor output voltage.
+- Sensor readings are scheduled at 10-minute intervals.
+- Hourly averages are calculated using up to six readings per hour.
+- MQTT communication is used to transmit sensor data to the instructor-managed broker.
+- The ESP32 uses Wi-Fi and network time synchronization to support scheduled readings and timestamps.
+- The system includes Wi-Fi and MQTT reconnection handling.
+
+### MQTT Topics
+
+The current prototype uses the following MQTT topic structure:
+
+**Temperature**
+
+```text
+bca188/blockb/test/n03/temperature
+```
+
+**Humidity**
+
+```text
+bca188/blockb/test/n03/humidity
+```
+
+**Gas Sensor**
+
+```text
+bca188/blockb/test/n03/gas/raw
+bca188/blockb/test/n03/gas/voltage
+```
+
+**Hourly Average Topics**
+
+```text
+bca188/blockb/test/n03/temperature/average
+bca188/blockb/test/n03/humidity/average
+bca188/blockb/test/n03/gas/average
+```
+
+The MQTT topics follow the current prototype configuration. Final topic assignments will follow the approved project data registry.
+
+## Hardware Components
+
+- ESP32 DevKit V1
+- DHT11 Temperature and Humidity Sensor
+- MQ-137 Gas Sensor
+- 0.96-inch 128×64 SSD1306 OLED Display
+- Passive Buzzer
+- Warning LED
+- 2N2222 NPN Transistor
+- 1kΩ Resistors
+- 10kΩ Resistors
+- Connecting wires
+
+## Local Monitoring and Alert System
+
+The prototype includes local components that provide feedback inside the monitored area.
+
+- **OLED Display:** Displays sensor readings and monitoring information.
+- **Warning LED:** Provides a visual indication when configured alert conditions are reached.
+- **Passive Buzzer:** Provides an audible warning when configured alert conditions are reached.
+
+Alert thresholds will be configured and validated through sensor testing.
+
+## Sensor Installation Considerations
+
+- Install the DHT11 in an appropriate indoor location with sufficient airflow and protection from direct water contact.
+- Position the MQ-137 where it can sample restroom air without direct exposure to water or excessive moisture.
+- Allow the MQ-137 sufficient warm-up time before using its readings for monitoring.
+- Use a suitable power supply for the MQ-137 heater.
+- Ensure the MQ-137 analog output does not exceed the ESP32's 3.3V input limit.
+- Place the OLED display where authorized maintenance personnel can easily view it.
+- Secure the ESP32, wiring, and other electronic components inside an appropriate protective enclosure.
+- Obtain permission before installing the monitoring hardware in the selected restroom area.
+
+## Limitations
+
+- The DHT11 provides basic temperature and humidity measurements and has limited accuracy compared with more advanced environmental sensors.
+- The MQ-137 raw analog reading is not a direct ammonia concentration measurement. Calibration is required before converting sensor readings into meaningful gas concentration values.
+- MQ-137 readings may vary depending on warm-up time, environmental conditions, and sensor calibration.
+- The system monitors selected environmental conditions and does not independently determine overall restroom cleanliness.
+- The subsystem is intended for educational monitoring and is not a certified environmental safety or gas detection system.
+
+## Data Registry
+
+Monitored measurements are recorded in the repository's [data_registry.csv](../../data_registry.csv).
+
+Final sensor assignments, installation locations, MQTT topics, and measurement intervals will follow the approved project requirements.
 
 ## Responsibilities
 
-- Develop and program three ESP32 nodes using Arduino IDE.
-- Collect unique sensor measurements based on the approved data registry.
-- Publish sensor readings to authorized MQTT topics.
-- Coordinate with the Integration Team to ensure successful data transmission.
-- Test and document each node's functionality.
+- Develop and program ESP32 nodes using Arduino IDE.
+- Collect environmental measurements according to the approved data registry.
+- Publish sensor readings using the required MQTT data format.
+- Implement Wi-Fi and MQTT connection and reconnection handling.
+- Implement scheduled sensor readings and hourly average calculations.
+- Integrate local monitoring components, including the OLED display, warning LED, and buzzer.
+- Coordinate with the Integration Team to ensure successful dashboard integration.
+- Test sensor readings, verify MQTT communication, and document the results.
 
 ## Privacy and Security
 
 - Do not collect photographs, video, voice recordings, or personal information from restroom users.
 - Do not install sensors that could monitor private activities.
-- Install sensors only in approved and appropriate locations.
+- Install monitoring hardware only in approved and appropriate locations.
+- Protect MQTT credentials and Wi-Fi passwords from public exposure.
 - Follow the security, privacy, and ethical requirements of the BCA188 Final Project.
 
 ## Development Status
 
-**Status:** Proposed — Pending Final Node Details, Implementation, and Testing
+**Status:** Prototype Implementation and Testing
 
-Specific sensors, measurements, and monitoring locations will be added once the group's proposal is finalized and approved.
+The ESP32 prototype has successfully connected to Wi-Fi and the instructor-managed MQTT broker. Initial DHT11 temperature and humidity readings have also been successfully published to MQTT.
+
+The OLED display has initialized successfully. The MQ-137 currently returns zero analog readings and requires further troubleshooting. Local warning functions, scheduled sampling, hourly average calculations, and complete system integration are still undergoing testing and validation.
