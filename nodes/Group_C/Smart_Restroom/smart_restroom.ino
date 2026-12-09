@@ -1,3 +1,4 @@
+
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <PubSubClient.h>
@@ -6,6 +7,7 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <time.h>
+#include <math.h>
 #include "secrets.h"
 
 // =====================================================
@@ -23,20 +25,31 @@
 #define OLED_ADDRESS  0x3C
 
 // =====================================================
-// SENSOR AND DISPLAY SETTINGS
+// AMMONIA ALERT SETTINGS
 // =====================================================
 
-#define SCREEN_WIDTH  128
-#define SCREEN_HEIGHT 64
-#define OLED_RESET    -1
+// Keep false until the MQ-137 has been calibrated
+// and its ppm conversion has been validated.
+#define MQ137_CALIBRATED false
 
-#define ADC_MAX_VALUE       4095.0
-#define ADC_REFERENCE       3.3
-#define VOLTAGE_DIVIDER     2.0
+#define MQ137_ALERT_THRESHOLD_PPM 25.0
 
-// Keep this at zero until the MQ-137 has been
-// calibrated and a suitable raw threshold is known.
-#define MQ137_ALERT_RAW_THRESHOLD 0
+// =====================================================
+// SAMPLING SETTINGS
+// =====================================================
+
+const unsigned long READING_INTERVAL_MS = 60000UL;
+const unsigned long AVERAGING_INTERVAL_MS = 600000UL;
+const unsigned long MQTT_RECONNECT_INTERVAL_MS = 10000UL;
+const unsigned long WIFI_RECONNECT_INTERVAL_MS = 10000UL;
+
+// =====================================================
+// TIME SETTINGS
+// =====================================================
+
+const char* TIME_ZONE = "PHT-8";
+const char* NTP_SERVER_1 = "pool.ntp.org";
+const char* NTP_SERVER_2 = "time.google.com";
 
 // =====================================================
 // MQTT TOPICS
@@ -48,13 +61,8 @@ const char* TOPIC_TEMPERATURE =
 const char* TOPIC_HUMIDITY =
   "bca188/blockb/test/n03/humidity";
 
-// The existing /gas topic is reserved for calibrated
-// ammonia ppm. Do not publish raw ADC as ppm.
 const char* TOPIC_GAS_RAW =
   "bca188/blockb/test/n03/gas/raw";
-
-const char* TOPIC_GAS_VOLTAGE =
-  "bca188/blockb/test/n03/gas/voltage";
 
 const char* TOPIC_TEMP_AVERAGE =
   "bca188/blockb/test/n03/temperature/average";
@@ -65,84 +73,57 @@ const char* TOPIC_HUMIDITY_AVERAGE =
 const char* TOPIC_GAS_RAW_AVERAGE =
   "bca188/blockb/test/n03/gas/raw/average";
 
-const char* TOPIC_GAS_VOLTAGE_AVERAGE =
-  "bca188/blockb/test/n03/gas/voltage/average";
-
 // =====================================================
 // OBJECTS
 // =====================================================
 
+WiFiClientSecure secureClient;
+PubSubClient mqttClient(secureClient);
+
 DHT dht(DHT_PIN, DHT_TYPE);
 
 Adafruit_SSD1306 display(
-  SCREEN_WIDTH,
-  SCREEN_HEIGHT,
+  128,
+  64,
   &Wire,
-  OLED_RESET
+  -1
 );
 
-WiFiClientSecure secureClient;
-PubSubClient mqtt(secureClient);
-
 // =====================================================
-// TIME SETTINGS
+// GLOBAL VARIABLES
 // =====================================================
 
-const char* TIME_ZONE = "PHT-8";
+unsigned long lastMqttReconnectAttempt = 0;
+unsigned long lastWifiReconnectAttempt = 0;
 
-const char* NTP_SERVER_1 = "pool.ntp.org";
-const char* NTP_SERVER_2 = "time.google.com";
+unsigned long lastReadingTime = 0;
+unsigned long lastAverageTime = 0;
 
-// =====================================================
-// HOURLY AVERAGE VARIABLES
-// =====================================================
+bool samplingStarted = false;
+bool immediateReadingPending = false;
 
+// 10-minute accumulators
 float temperatureTotal = 0;
 float humidityTotal = 0;
 float gasRawTotal = 0;
-float gasVoltageTotal = 0;
 
 int readingCount = 0;
 
-long lastProcessedSlot = -1;
-
-// =====================================================
-// CONNECTION STATUS
-// =====================================================
-
-unsigned long lastMqttAttempt = 0;
-const unsigned long MQTT_RETRY_INTERVAL = 5000;
-
-bool oledReady = false;
-
-// =====================================================
-// HELPER: DISPLAY MESSAGE
-// =====================================================
-
-void showMessage(const char* line1, const char* line2) {
-  if (!oledReady) return;
-
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setTextColor(SSD1306_WHITE);
-  display.setCursor(0, 0);
-
-  display.println(line1);
-  display.println();
-  display.println(line2);
-
-  display.display();
-}
+// Current sensor values
+float currentTemperature = 0;
+float currentHumidity = 0;
+int currentGasRaw = 0;
 
 // =====================================================
 // WIFI CONNECTION
 // =====================================================
 
-void connectToWiFi() {
-  if (WiFi.status() == WL_CONNECTED) return;
+bool connectToWiFi() {
+  if (WiFi.status() == WL_CONNECTED) {
+    return true;
+  }
 
   Serial.println("Connecting to Wi-Fi...");
-  showMessage("Smart Restroom", "Connecting Wi-Fi...");
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
@@ -150,7 +131,7 @@ void connectToWiFi() {
   unsigned long startAttempt = millis();
 
   while (WiFi.status() != WL_CONNECTED &&
-         millis() - startAttempt < 20000) {
+         millis() - startAttempt < 20000UL) {
     delay(500);
     Serial.print(".");
   }
@@ -162,186 +143,298 @@ void connectToWiFi() {
     Serial.print("ESP32 IP: ");
     Serial.println(WiFi.localIP());
 
-    showMessage("Wi-Fi connected", "Synchronizing time...");
-  } else {
-    Serial.println();
-    Serial.println("Wi-Fi connection failed.");
-    showMessage("Wi-Fi failed", "Retrying...");
+    return true;
   }
-}
 
-// =====================================================
-// TIME SYNCHRONIZATION
-// =====================================================
+  Serial.println();
+  Serial.println("Wi-Fi connection failed.");
 
-void initializeTime() {
-  configTzTime(
-    TIME_ZONE,
-    NTP_SERVER_1,
-    NTP_SERVER_2
-  );
-
-  Serial.println("NTP time synchronization requested.");
-}
-
-bool getCurrentTime(struct tm* timeInfo) {
-  return getLocalTime(timeInfo, 100);
+  return false;
 }
 
 // =====================================================
 // MQTT CONNECTION
 // =====================================================
 
-void connectToMQTT() {
-  if (WiFi.status() != WL_CONNECTED) return;
-  if (mqtt.connected()) return;
-
-  if (millis() - lastMqttAttempt < MQTT_RETRY_INTERVAL) {
-    return;
+bool connectToMQTT() {
+  if (mqttClient.connected()) {
+    return true;
   }
 
-  lastMqttAttempt = millis();
+  if (WiFi.status() != WL_CONNECTED) {
+    return false;
+  }
 
   Serial.println("Connecting to MQTT broker...");
 
-  if (mqtt.connect(MQTT_CLIENT_ID,
-                   MQTT_USERNAME,
-                   MQTT_PASSWORD)) {
+  if (mqttClient.connect(
+        MQTT_CLIENT_ID,
+        MQTT_USERNAME,
+        MQTT_PASSWORD
+      )) {
+
     Serial.println("MQTT connected!");
-    showMessage("MQTT connected", "Monitoring ready");
+
+    immediateReadingPending = true;
+
+    return true;
+
   } else {
     Serial.print("MQTT connection failed. State: ");
-    Serial.println(mqtt.state());
+    Serial.println(mqttClient.state());
+
+    return false;
   }
 }
 
 // =====================================================
-// MQTT PUBLISH HELPER
+// TIME INITIALIZATION
 // =====================================================
 
-void publishValue(const char* topic, float value) {
-  if (!mqtt.connected()) return;
+void initializeTime() {
+  Serial.println("NTP time synchronization requested.");
 
-  char payload[24];
-
-  dtostrf(value, 0, 2, payload);
-
-  bool success = mqtt.publish(topic, payload, false);
-
-  Serial.print(success ? "Published: " : "Publish failed: ");
-  Serial.print(topic);
-  Serial.print(" = ");
-  Serial.println(payload);
+  configTzTime(
+    TIME_ZONE,
+    NTP_SERVER_1,
+    NTP_SERVER_2
+  );
 }
 
 // =====================================================
-// READ SENSORS
+// MQTT PUBLISH FUNCTION
 // =====================================================
 
-bool readSensors(float &temperature,
-                 float &humidity,
-                 int &gasRaw,
-                 float &gasVoltage) {
+bool publishValue(const char* topic, float value) {
+  if (!mqttClient.connected()) {
+    return false;
+  }
 
-  temperature = dht.readTemperature();
-  humidity = dht.readHumidity();
+  char payload[24];
+
+  snprintf(
+    payload,
+    sizeof(payload),
+    "%.2f",
+    value
+  );
+
+  bool success = mqttClient.publish(topic, payload);
+
+  if (success) {
+    Serial.print("Published: ");
+    Serial.print(topic);
+    Serial.print(" = ");
+    Serial.println(payload);
+  } else {
+    Serial.print("Publish failed: ");
+    Serial.println(topic);
+  }
+
+  return success;
+}
+
+// =====================================================
+// AMMONIA PPM CONVERSION
+// =====================================================
+
+// PPM is unavailable until the MQ-137 is calibrated.
+// Raw ADC readings alone cannot establish an accurate
+// ammonia concentration.
+
+float calculateAmmoniaPPM(int gasRaw) {
+  if (!MQ137_CALIBRATED) {
+    return NAN;
+  }
+
+  // Add the validated calibration formula here
+  // after determining the sensor's Ro and response curve.
+  return NAN;
+}
+
+// =====================================================
+// SENSOR READING
+// =====================================================
+
+bool readSensors() {
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
 
   if (isnan(temperature) || isnan(humidity)) {
     Serial.println("DHT11 reading failed.");
     return false;
   }
 
-  gasRaw = analogRead(MQ137_PIN);
+  int gasRaw = analogRead(MQ137_PIN);
 
-  float adcVoltage =
-    (gasRaw / ADC_MAX_VALUE) * ADC_REFERENCE;
-
-  gasVoltage = adcVoltage * VOLTAGE_DIVIDER;
+  currentTemperature = temperature;
+  currentHumidity = humidity;
+  currentGasRaw = gasRaw;
 
   return true;
 }
 
 // =====================================================
-// LED AND BUZZER ALERT
+// ALERT OUTPUT SELF-TEST
 // =====================================================
 
-void updateAlert(int gasRaw) {
-  bool gasWarning = false;
+void testAlertOutputs() {
+  Serial.println("Testing warning LED and buzzer...");
 
-  if (MQ137_ALERT_RAW_THRESHOLD > 0) {
-    gasWarning =
-      gasRaw >= MQ137_ALERT_RAW_THRESHOLD;
+  digitalWrite(LED_PIN, HIGH);
+  tone(BUZZER_PIN, 2000);
+
+  delay(1000);
+
+  noTone(BUZZER_PIN);
+  digitalWrite(LED_PIN, LOW);
+
+  Serial.println("Alert output test completed.");
+}
+
+// =====================================================
+// AMMONIA ALERT SYSTEM
+// =====================================================
+
+void updateAlert(float ammoniaPPM) {
+  if (!MQ137_CALIBRATED || isnan(ammoniaPPM)) {
+    digitalWrite(LED_PIN, LOW);
+    noTone(BUZZER_PIN);
+
+    return;
   }
 
-  digitalWrite(LED_PIN, gasWarning ? HIGH : LOW);
+  bool gasWarning =
+    ammoniaPPM >= MQ137_ALERT_THRESHOLD_PPM;
+
+  digitalWrite(
+    LED_PIN,
+    gasWarning ? HIGH : LOW
+  );
 
   if (gasWarning) {
     tone(BUZZER_PIN, 2000);
+
+    Serial.println("WARNING: AMMONIA THRESHOLD REACHED!");
   } else {
     noTone(BUZZER_PIN);
   }
 }
 
 // =====================================================
-// OLED SENSOR DISPLAY
+// OLED DISPLAY
 // =====================================================
 
-void updateDisplay(float temperature,
-                   float humidity,
-                   int gasRaw,
-                   float gasVoltage,
-                   const struct tm &timeInfo) {
-
-  if (!oledReady) return;
-
+void updateDisplay() {
   display.clearDisplay();
+
   display.setTextSize(1);
   display.setTextColor(SSD1306_WHITE);
 
   display.setCursor(0, 0);
   display.println("SMART RESTROOM");
 
-  display.setCursor(0, 12);
-  display.print("Time: ");
-  display.printf("%02d:%02d:%02d",
-                 timeInfo.tm_hour,
-                 timeInfo.tm_min,
-                 timeInfo.tm_sec);
+  display.println("----------------");
 
-  display.setCursor(0, 25);
   display.print("Temp: ");
-  display.print(temperature, 1);
+  display.print(currentTemperature, 1);
   display.println(" C");
 
-  display.setCursor(0, 36);
   display.print("Humidity: ");
-  display.print(humidity, 1);
-  display.println("%");
+  display.print(currentHumidity, 1);
+  display.println(" %");
 
-  display.setCursor(0, 47);
-  display.print("Gas ADC: ");
-  display.println(gasRaw);
+  display.print("MQ137 ADC: ");
+  display.println(currentGasRaw);
 
-  display.setCursor(0, 57);
-  display.print("Gas V: ");
-  display.print(gasVoltage, 2);
+  display.print("NH3: ");
+
+  if (MQ137_CALIBRATED) {
+    display.println("Calibrated");
+  } else {
+    display.println("Not calibrated");
+  }
 
   display.display();
 }
 
 // =====================================================
-// PUBLISH HOURLY AVERAGES
+// TAKE AND PUBLISH SENSOR READING
 // =====================================================
 
-void publishHourlyAverages() {
+void takeScheduledReading() {
   Serial.println();
-  Serial.println("========== HOURLY AVERAGE ==========");
+  Serial.println("========== SENSOR READING ==========");
 
-  Serial.print("Readings collected: ");
+  if (!readSensors()) {
+    Serial.println("Invalid sensor reading. Skipping.");
+    return;
+  }
+
+  Serial.print("Temperature: ");
+  Serial.println(currentTemperature, 2);
+
+  Serial.print("Humidity: ");
+  Serial.println(currentHumidity, 2);
+
+  Serial.print("MQ-137 ADC: ");
+  Serial.println(currentGasRaw);
+
+  float ammoniaPPM = calculateAmmoniaPPM(currentGasRaw);
+
+  if (isnan(ammoniaPPM)) {
+    Serial.println("Ammonia ppm: Not available (calibration required)");
+  } else {
+    Serial.print("Ammonia ppm: ");
+    Serial.println(ammoniaPPM, 2);
+  }
+
+  // Publish current readings.
+  if (mqttClient.connected()) {
+    publishValue(
+      TOPIC_TEMPERATURE,
+      currentTemperature
+    );
+
+    publishValue(
+      TOPIC_HUMIDITY,
+      currentHumidity
+    );
+
+    publishValue(
+      TOPIC_GAS_RAW,
+      currentGasRaw
+    );
+  } else {
+    Serial.println("MQTT offline. Reading retained locally for averaging.");
+  }
+
+  // Add readings to the 10-minute accumulators.
+  temperatureTotal += currentTemperature;
+  humidityTotal += currentHumidity;
+  gasRawTotal += currentGasRaw;
+
+  readingCount++;
+
+  Serial.print("10-minute reading count: ");
   Serial.println(readingCount);
 
+  updateAlert(ammoniaPPM);
+  updateDisplay();
+}
+
+// =====================================================
+// PUBLISH 10-MINUTE AVERAGES
+// =====================================================
+
+void publishTenMinuteAverages() {
   if (readingCount == 0) {
-    Serial.println("No readings available.");
+    Serial.println("No valid readings for this averaging period.");
+    return;
+  }
+
+  if (!mqttClient.connected()) {
+    Serial.println("MQTT offline. Keeping averages for retry.");
     return;
   }
 
@@ -354,8 +447,11 @@ void publishHourlyAverages() {
   float averageGasRaw =
     gasRawTotal / readingCount;
 
-  float averageGasVoltage =
-    gasVoltageTotal / readingCount;
+  Serial.println();
+  Serial.println("========== 10-MINUTE AVERAGES ==========");
+
+  Serial.print("Number of readings: ");
+  Serial.println(readingCount);
 
   Serial.print("Average temperature: ");
   Serial.println(averageTemperature, 2);
@@ -363,150 +459,79 @@ void publishHourlyAverages() {
   Serial.print("Average humidity: ");
   Serial.println(averageHumidity, 2);
 
-  Serial.print("Average gas ADC: ");
+  Serial.print("Average MQ-137 ADC: ");
   Serial.println(averageGasRaw, 2);
 
-  Serial.print("Average gas voltage: ");
-  Serial.println(averageGasVoltage, 2);
+  bool success = true;
 
-  if (mqtt.connected()) {
-    publishValue(
-      TOPIC_TEMP_AVERAGE,
-      averageTemperature
-    );
-
-    publishValue(
-      TOPIC_HUMIDITY_AVERAGE,
-      averageHumidity
-    );
-
-    publishValue(
-      TOPIC_GAS_RAW_AVERAGE,
-      averageGasRaw
-    );
-
-    publishValue(
-      TOPIC_GAS_VOLTAGE_AVERAGE,
-      averageGasVoltage
-    );
-  } else {
-    Serial.println("MQTT offline: average not published.");
-  }
-
-  // Reset the hourly totals after processing.
-  temperatureTotal = 0;
-  humidityTotal = 0;
-  gasRawTotal = 0;
-  gasVoltageTotal = 0;
-
-  readingCount = 0;
-
-  Serial.println("Hourly totals reset.");
-  Serial.println("====================================");
-}
-
-// =====================================================
-// TAKE ONE SCHEDULED READING
-// =====================================================
-
-void takeScheduledReading(const struct tm &timeInfo) {
-  float temperature;
-  float humidity;
-  float gasVoltage;
-  int gasRaw;
-
-  Serial.println();
-  Serial.println("========== SENSOR READING ==========");
-
-  if (!readSensors(
-        temperature,
-        humidity,
-        gasRaw,
-        gasVoltage
-      )) {
-    Serial.println("Reading skipped because DHT11 failed.");
-    return;
-  }
-
-  Serial.print("Temperature: ");
-  Serial.println(temperature, 2);
-
-  Serial.print("Humidity: ");
-  Serial.println(humidity, 2);
-
-  Serial.print("MQ-137 ADC: ");
-  Serial.println(gasRaw);
-
-  Serial.print("MQ-137 voltage: ");
-  Serial.println(gasVoltage, 2);
-
-  // Publish individual readings.
-  publishValue(TOPIC_TEMPERATURE, temperature);
-  publishValue(TOPIC_HUMIDITY, humidity);
-  publishValue(TOPIC_GAS_RAW, gasRaw);
-  publishValue(TOPIC_GAS_VOLTAGE, gasVoltage);
-
-  // Add successful readings to the hourly totals.
-  temperatureTotal += temperature;
-  humidityTotal += humidity;
-  gasRawTotal += gasRaw;
-  gasVoltageTotal += gasVoltage;
-
-  readingCount++;
-
-  Serial.print("Hourly reading count: ");
-  Serial.println(readingCount);
-
-  updateAlert(gasRaw);
-
-  updateDisplay(
-    temperature,
-    humidity,
-    gasRaw,
-    gasVoltage,
-    timeInfo
+  success &= publishValue(
+    TOPIC_TEMP_AVERAGE,
+    averageTemperature
   );
 
-  Serial.println("====================================");
+  success &= publishValue(
+    TOPIC_HUMIDITY_AVERAGE,
+    averageHumidity
+  );
+
+  success &= publishValue(
+    TOPIC_GAS_RAW_AVERAGE,
+    averageGasRaw
+  );
+
+  if (success) {
+    Serial.println("10-minute averages published successfully.");
+
+    temperatureTotal = 0;
+    humidityTotal = 0;
+    gasRawTotal = 0;
+
+    readingCount = 0;
+  } else {
+    Serial.println("Some averages failed to publish. Keeping accumulated data.");
+  }
 }
 
 // =====================================================
-// SCHEDULE: FIXED 10-MINUTE CLOCK INTERVALS
+// SAMPLING AND AVERAGING SCHEDULE
 // =====================================================
 
 void checkReadingSchedule() {
-  struct tm timeInfo;
+  unsigned long currentTime = millis();
 
-  if (!getCurrentTime(&timeInfo)) {
+  // First successful MQTT connection:
+  // immediately take the first sensor reading.
+  if (immediateReadingPending && mqttClient.connected()) {
+    Serial.println("Taking immediate sensor reading...");
+
+    takeScheduledReading();
+
+    lastReadingTime = currentTime;
+    lastAverageTime = currentTime;
+
+    immediateReadingPending = false;
+    samplingStarted = true;
+
     return;
   }
 
-  // Only run at minutes 00, 10, 20, 30, 40, 50.
-  if (timeInfo.tm_min % 10 != 0) {
+  if (!samplingStarted) {
     return;
   }
 
-  // Unique identifier for each 10-minute time slot.
-  time_t now;
-  time(&now);
+  // Check averaging before sampling.
+  if (currentTime - lastAverageTime >= AVERAGING_INTERVAL_MS) {
+    lastAverageTime += AVERAGING_INTERVAL_MS;
 
-  long currentSlot = (long)(now / 600);
-
-  // Prevent multiple readings during the same slot.
-  if (currentSlot == lastProcessedSlot) {
-    return;
+    publishTenMinuteAverages();
   }
 
-  lastProcessedSlot = currentSlot;
+  // Take one reading every minute.
+  if (currentTime - lastReadingTime >= READING_INTERVAL_MS) {
+    lastReadingTime += READING_INTERVAL_MS;
 
-  // At the beginning of a new hour, publish the
-  // previous hour's average BEFORE taking the new
-  // hour's first reading.
-  if (timeInfo.tm_min == 0) {
-    publishHourlyAverages();
+    takeScheduledReading();
   }
-
-  takeScheduledReading(timeInfo);
 }
 
 // =====================================================
@@ -515,54 +540,74 @@ void checkReadingSchedule() {
 
 void setup() {
   Serial.begin(115200);
-  delay(1000);
 
   Serial.println();
+  Serial.println("====================================");
   Serial.println("SMART RESTROOM MONITORING SYSTEM");
-  Serial.println("Starting ESP32...");
+  Serial.println("Group 5 - Node 03");
+  Serial.println("====================================");
 
-  pinMode(LED_PIN, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(LED_PIN, OUTPUT);
 
+  digitalWrite(BUZZER_PIN, LOW);
   digitalWrite(LED_PIN, LOW);
-  noTone(BUZZER_PIN);
 
+  testAlertOutputs();
+
+  // Configure MQ-137 ADC.
   analogReadResolution(12);
+
   analogSetPinAttenuation(
     MQ137_PIN,
     ADC_11db
   );
 
+  // Initialize DHT11.
   dht.begin();
 
+  // Initialize OLED.
   Wire.begin(OLED_SDA, OLED_SCL);
 
-  oledReady = display.begin(
-    SSD1306_SWITCHCAPVCC,
-    OLED_ADDRESS
-  );
+  if (display.begin(
+        SSD1306_SWITCHCAPVCC,
+        OLED_ADDRESS
+      )) {
 
-  if (oledReady) {
-    showMessage(
-      "Smart Restroom",
-      "Starting system..."
-    );
     Serial.println("OLED initialized.");
+
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(0, 0);
+
+    display.println("SMART RESTROOM");
+    display.println("Starting ESP32...");
+
+    display.display();
+
   } else {
     Serial.println("OLED initialization failed.");
   }
 
-  // TLS certificate verification is required.
-// Temporary TLS configuration for school prototype
+  // TLS encryption is enabled, but the broker
+  // certificate is not verified by setInsecure().
   secureClient.setInsecure();
 
-  mqtt.setServer(MQTT_HOST, MQTT_PORT);
-  mqtt.setBufferSize(512);
-  mqtt.setKeepAlive(30);
-  mqtt.setSocketTimeout(5);
+  // Configure MQTT.
+  mqttClient.setServer(
+    MQTT_HOST,
+    MQTT_PORT
+  );
 
-  connectToWiFi();
-  initializeTime();
+  mqttClient.setKeepAlive(30);
+  mqttClient.setSocketTimeout(5);
+  mqttClient.setBufferSize(512);
+
+  // Connect to Wi-Fi.
+  if (connectToWiFi()) {
+    initializeTime();
+  }
 
   Serial.println("Setup complete.");
 }
@@ -572,14 +617,31 @@ void setup() {
 // =====================================================
 
 void loop() {
+  // Maintain Wi-Fi connection.
   if (WiFi.status() != WL_CONNECTED) {
-    connectToWiFi();
+    if (millis() - lastWifiReconnectAttempt >=
+        WIFI_RECONNECT_INTERVAL_MS) {
+
+      lastWifiReconnectAttempt = millis();
+
+      connectToWiFi();
+    }
+
+    delay(100);
+    return;
   }
 
-  connectToMQTT();
+  // Maintain MQTT connection.
+  if (!mqttClient.connected()) {
+    if (millis() - lastMqttReconnectAttempt >=
+        MQTT_RECONNECT_INTERVAL_MS) {
 
-  if (mqtt.connected()) {
-    mqtt.loop();
+      lastMqttReconnectAttempt = millis();
+
+      connectToMQTT();
+    }
+  } else {
+    mqttClient.loop();
   }
 
   checkReadingSchedule();
