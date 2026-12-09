@@ -8,7 +8,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 ## Nodes
 
-### Node 02 
+### Node 02
 
 **Node:** Classroom Temperature and Humidity Monitoring
 
@@ -16,26 +16,34 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 **Data Collected:**
 
-* Classroom temperature (°C)
-* Relative humidity (%)
+- Classroom temperature (°C)
+- Relative humidity (%)
 
 **Purpose:** To monitor classroom temperature and humidity changes and identify conditions that may affect students' thermal comfort.
 
 ### Node 02
 
-**Node:** Classroom Noise and Lighting Monitoring
+**Node:** Classroom Gas and Smoke Monitoring
 
-**Sensors:**
-
-* Sound Level Sensor
-* BH1750 Light Intensity Sensor
+**Sensor:** MQ-2 Gas and Smoke Sensor
 
 **Data Collected:**
 
-* Classroom noise level (dB)
-* Lighting intensity (lux)
+- Gas and smoke concentration (ppm)
 
-**Purpose:** To monitor classroom noise and lighting conditions to identify possible distractions and inadequate lighting that may affect the learning environment.
+**Purpose:** To detect gas leaks or smoke in the classroom and alert users when readings exceed safe thresholds.
+
+### Node 02
+
+**Node:** Classroom Carbon Dioxide Monitoring
+
+**Sensor:** SCD40 CO₂ Sensor
+
+**Data Collected:**
+
+- Carbon dioxide concentration (ppm)
+
+**Purpose:** To monitor classroom air quality and identify poor ventilation that may affect students' concentration and learning experience.
 
 ## Additional Responsibility: System Integration
 
