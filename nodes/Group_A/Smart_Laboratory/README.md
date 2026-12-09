@@ -124,45 +124,47 @@ These classifications are based on sensor readings and configured thresholds. Th
 
 ## System Architecture
 
-```text
-           Node 01 — ESP32
-                  |
-          +-------+-------+
-          |               |
-          v               v
-         MQ-2           DHT22
-          |               |
-          v               v
-     Smoke and Gas    Temperature
-       Readings       and Humidity
-          |               |
-          +-------+-------+
-                  |
-                  v
-          Sensor Processing
-                  |
-          +-------+-------+
-          |               |
-          v               v
-       Buzzer            LEDs
-      (Audible)        (Visual)
-          |
-          v
-       Wi-Fi Connection
-                  |
-                  v
-             MQTT Broker
-                  |
-                  v
-       Smart CCS Central Dashboard
-                  |
-                  v
-         Real-Time Sensor Readings
-                  |
-                  v
-        Environmental and Hazard
-              Indications
+
+## Node 01 — Smart Laboratory
+
+### System Architecture
+
+```mermaid
+flowchart TD
+    NODE["Node 01 — ESP32"]
+
+    NODE --> MQ2["MQ-2"]
+    NODE --> DHT["DHT22"]
+
+    MQ2 --> GAS["Smoke and Gas Readings"]
+    DHT --> TEMP["Temperature and Humidity"]
+
+    GAS --> PROCESS["Sensor Processing"]
+    TEMP --> PROCESS
+
+    PROCESS --> BUZZER["Buzzer (Audible Alert)"]
+    PROCESS --> LED["LEDs (Visual Alert)"]
+
+    PROCESS --> WIFI["Wi-Fi Connection"]
+    WIFI --> MQTT["Instructor MQTT Broker"]
+    MQTT --> DASH["Smart CCS Central Dashboard"]
+
+    DASH --> READINGS["Real-Time Sensor Readings"]
+    READINGS --> INDICATIONS["Environmental and Hazard Indications"]
+
+    classDef node fill:#263f66,color:#ffffff,stroke:#1b2d49,stroke-width:2px;
+    classDef sensor fill:#dce8f7,color:#263f66,stroke:#7898c5,stroke-width:1.5px;
+    classDef data fill:#edf3fa,color:#263f66,stroke:#9bb5d6;
+    classDef alert fill:#fce8d5,color:#7a3e12,stroke:#d99a55;
+    classDef system fill:#d9e6d2,color:#263f66,stroke:#8ba77c;
+
+    class NODE node;
+    class MQ2,DHT sensor;
+    class GAS,TEMP data;
+    class BUZZER,LED alert;
+    class PROCESS,WIFI,MQTT,DASH,READINGS,INDICATIONS system;
 ```
+
 
 Node 01 collects readings from both sensors using a single ESP32 microcontroller.
 
