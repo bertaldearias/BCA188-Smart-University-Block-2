@@ -1,213 +1,380 @@
 
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include <PubSubClient.h>
 #include "secrets.h"
 
-// ========================================
-// SMART CCS - BLOCK 2 MQTT TEST NODE
-// ========================================
+// =====================================================
+// SMART CCS - ALL GROUPS MQTT TESTER
+// Groups A, B, C, D
+// One ESP32 publishing simulated sensor readings
+// =====================================================
 
-// Unique MQTT client ID
-const char* CLIENT_ID = "block2-n16-test";
+// -----------------------------------------------------
+// MQTT CONNECTION
+// -----------------------------------------------------
 
-// IMPORTANT:
-// Replace these with the approved MQTT topics
-// provided by your instructor.
-const char* DATA_TOPIC =
-  "REPLACE_WITH_APPROVED_DATA_TOPIC";
+const char* MQTT_HOST = "parcival.tail9482ee.ts.net";
+const int MQTT_PORT = 8443;
 
-const char* STATUS_TOPIC =
-  "REPLACE_WITH_APPROVED_STATUS_TOPIC";
+WiFiClientSecure secureClient;
+PubSubClient mqttClient(secureClient);
 
-// ========================================
-// TIMING
-// ========================================
+// -----------------------------------------------------
+// PUBLISH INTERVAL
+// -----------------------------------------------------
 
-const unsigned long WIFI_RETRY_MS = 5000;
-const unsigned long MQTT_RETRY_MS = 5000;
-const unsigned long PUBLISH_INTERVAL_MS = 60000;
+unsigned long previousPublish = 0;
+const unsigned long PUBLISH_INTERVAL = 5000;
 
-unsigned long lastWiFiAttempt = 0;
-unsigned long lastMQTTAttempt = 0;
-unsigned long lastPublish = 0;
+// -----------------------------------------------------
+// GROUP A - NODE 01
+// MQ-2 + DHT22
+// -----------------------------------------------------
 
-bool wifiStarted = false;
-bool topicsConfigured = false;
+const char* A_TEMP =
+  "bca188/blockb/test/n01/temperature";
 
-// ========================================
-// MQTT CLIENT
-// ========================================
+const char* A_HUM =
+  "bca188/blockb/test/n01/humidity";
 
-WiFiClient wifiClient;
-PubSubClient mqtt(wifiClient);
+const char* A_SMOKE =
+  "bca188/blockb/test/n01/smoke";
 
-// ========================================
+// -----------------------------------------------------
+// GROUP B - NODE 02
+// DHT11 + MQ-2 + SCD40
+// -----------------------------------------------------
+
+const char* B_TEMP =
+  "bca188/blockb/test/n02/temperature";
+
+const char* B_HUM =
+  "bca188/blockb/test/n02/humidity";
+
+const char* B_GAS =
+  "bca188/blockb/test/n02/gas";
+
+const char* B_CO2 =
+  "bca188/blockb/test/n02/co2";
+
+// -----------------------------------------------------
+// GROUP C - NODE 03
+// DHT11 + MQ-137
+// Based on the uploaded Group C firmware
+// -----------------------------------------------------
+
+const char* C_TEMP =
+  "bca188/blockb/test/n03/temperature";
+
+const char* C_HUM =
+  "bca188/blockb/test/n03/humidity";
+
+const char* C_GAS_RAW =
+  "bca188/blockb/test/n03/gas/raw";
+
+const char* C_GAS_VOLTAGE =
+  "bca188/blockb/test/n03/gas/voltage";
+
+// -----------------------------------------------------
+// GROUP D - NODE 04
+// SHT31 + BH1750
+// -----------------------------------------------------
+
+const char* D_TEMP =
+  "bca188/blockb/test/n04/temperature";
+
+const char* D_HUM =
+  "bca188/blockb/test/n04/humidity";
+
+const char* D_LIGHT =
+  "bca188/blockb/test/n04/light";
+
+// =====================================================
+// HELPER FUNCTIONS
+// =====================================================
+
+// Generate a random floating-point value
+float randomFloat(float minimum, float maximum) {
+  return minimum +
+    ((float)random(0, 10000) / 10000.0) *
+    (maximum - minimum);
+}
+
+// Publish a numerical value
+void publishReading(const char* topic, float value) {
+
+  if (!mqttClient.connected()) {
+    Serial.println("MQTT disconnected. Skipping publish.");
+    return;
+  }
+
+  char payload[24];
+  dtostrf(value, 1, 2, payload);
+
+  bool success = mqttClient.publish(topic, payload, false);
+
+  Serial.print(success ? "[PUBLISHED] " : "[FAILED] ");
+  Serial.print(topic);
+  Serial.print(" = ");
+  Serial.println(payload);
+}
+
+// =====================================================
 // WIFI CONNECTION
-// ========================================
+// =====================================================
 
 void connectWiFi() {
+
   if (WiFi.status() == WL_CONNECTED) {
     return;
   }
-
-  unsigned long now = millis();
-
-  if (!wifiStarted ||
-      now - lastWiFiAttempt >= WIFI_RETRY_MS) {
-
-    lastWiFiAttempt = now;
-    wifiStarted = true;
-
-    Serial.println("[WiFi] Connecting...");
-    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  }
-}
-
-// ========================================
-// MQTT CONNECTION
-// ========================================
-
-void connectMQTT() {
-  if (!topicsConfigured ||
-      WiFi.status() != WL_CONNECTED ||
-      mqtt.connected()) {
-    return;
-  }
-
-  unsigned long now = millis();
-
-  if (lastMQTTAttempt != 0 &&
-      now - lastMQTTAttempt < MQTT_RETRY_MS) {
-    return;
-  }
-
-  lastMQTTAttempt = now;
-
-  Serial.println("[MQTT] Connecting...");
-
-  bool connected = mqtt.connect(
-    CLIENT_ID,
-    MQTT_USERNAME,
-    MQTT_PASSWORD,
-    STATUS_TOPIC,
-    1,
-    true,
-    "offline"
-  );
-
-  if (connected) {
-    Serial.println("[MQTT] Connected!");
-
-    // Retained online status
-    mqtt.publish(
-      STATUS_TOPIC,
-      "online",
-      true
-    );
-
-    // Publish initial reading immediately
-    lastPublish = millis() - PUBLISH_INTERVAL_MS;
-
-  } else {
-    Serial.print("[MQTT] Connection failed. State: ");
-    Serial.println(mqtt.state());
-  }
-}
-
-// ========================================
-// PUBLISH TEST SENSOR DATA
-// ========================================
-
-void publishSensorData() {
-  if (!mqtt.connected()) {
-    return;
-  }
-
-  // Demonstration values only
-  float temperature = 28.5;
-  float humidity = 75.0;
-
-  char payload[160];
-
-  snprintf(
-    payload,
-    sizeof(payload),
-    "{\"node\":\"n16\",\"temperature\":%.1f,\"humidity\":%.1f,\"test\":true}",
-    temperature,
-    humidity
-  );
-
-  bool sent = mqtt.publish(
-    DATA_TOPIC,
-    payload
-  );
-
-  if (sent) {
-    Serial.println("[MQTT] Test data published:");
-    Serial.println(payload);
-  } else {
-    Serial.println("[MQTT] Publish failed.");
-  }
-}
-
-// ========================================
-// SETUP
-// ========================================
-
-void setup() {
-  Serial.begin(115200);
-
-  WiFi.mode(WIFI_STA);
-  WiFi.setAutoReconnect(true);
-
-  mqtt.setServer(MQTT_HOST, MQTT_PORT);
-  mqtt.setBufferSize(256);
-  mqtt.setKeepAlive(30);
-
-  topicsConfigured =
-    strcmp(DATA_TOPIC,
-           "REPLACE_WITH_APPROVED_DATA_TOPIC") != 0 &&
-    strcmp(STATUS_TOPIC,
-           "REPLACE_WITH_APPROVED_STATUS_TOPIC") != 0;
 
   Serial.println();
-  Serial.println("==============================");
-  Serial.println(" SMART CCS - BLOCK 2 MQTT TEST");
-  Serial.println("==============================");
-  Serial.println("Node: n16");
-  Serial.println("Mode: Dummy Sensor Data");
+  Serial.print("Connecting to Wi-Fi: ");
+  Serial.println(WIFI_SSID);
 
-  if (!topicsConfigured) {
-    Serial.println(
-      "[CONFIG] Set approved MQTT topics first."
-    );
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
   }
 
-  connectWiFi();
+  Serial.println();
+  Serial.println("Wi-Fi connected!");
+
+  Serial.print("ESP32 IP Address: ");
+  Serial.println(WiFi.localIP());
 }
 
-// ========================================
-// MAIN LOOP
-// ========================================
+// =====================================================
+// MQTT CONNECTION
+// =====================================================
 
-void loop() {
+void connectMQTT() {
+
+  if (WiFi.status() != WL_CONNECTED) {
+    return;
+  }
+
+  while (!mqttClient.connected()) {
+
+    Serial.println();
+    Serial.println("Connecting to MQTT broker...");
+
+    String clientId = "SmartCCS-AllGroups-";
+    clientId += String((uint32_t)ESP.getEfuseMac(), HEX);
+
+    if (mqttClient.connect(
+          clientId.c_str(),
+          MQTT_USERNAME,
+          MQTT_PASSWORD
+        )) {
+
+      Serial.println("MQTT connected!");
+
+    } else {
+
+      Serial.print("MQTT connection failed. State: ");
+      Serial.println(mqttClient.state());
+
+      Serial.println("Retrying in 3 seconds...");
+      delay(3000);
+    }
+  }
+}
+
+// =====================================================
+// GROUP A - NODE 01
+// MQ-2 + DHT22
+// =====================================================
+
+void publishGroupA() {
+
+  float temperature = randomFloat(26.0, 35.0);
+  float humidity = randomFloat(55.0, 90.0);
+
+  // Simulated smoke indicator only.
+  // Not actual MQ-2 ppm.
+  float smoke = randomFloat(100.0, 700.0);
+
+  Serial.println();
+  Serial.println("========== GROUP A | NODE 01 ==========");
+
+  publishReading(A_TEMP, temperature);
+  publishReading(A_HUM, humidity);
+  publishReading(A_SMOKE, smoke);
+}
+
+// =====================================================
+// GROUP B - NODE 02
+// DHT11 + MQ-2 + SCD40
+// =====================================================
+
+void publishGroupB() {
+
+  float temperature = randomFloat(25.0, 36.0);
+  float humidity = randomFloat(50.0, 90.0);
+
+  // Simulated gas indicator only.
+  // Not actual MQ-2 ppm.
+  float gas = randomFloat(100.0, 800.0);
+
+  // Simulated CO2 concentration.
+  // Not an actual SCD40 reading.
+  float co2 = randomFloat(450.0, 1500.0);
+
+  Serial.println();
+  Serial.println("========== GROUP B | NODE 02 ==========");
+
+  publishReading(B_TEMP, temperature);
+  publishReading(B_HUM, humidity);
+  publishReading(B_GAS, gas);
+  publishReading(B_CO2, co2);
+}
+
+// =====================================================
+// GROUP C - NODE 03
+// DHT11 + MQ-137
+// =====================================================
+
+void publishGroupC() {
+
+  float temperature = randomFloat(25.0, 35.0);
+  float humidity = randomFloat(55.0, 90.0);
+
+  // Simulate a raw 12-bit ADC reading.
+  int gasRaw = random(500, 3000);
+
+  // Same voltage calculation used in Group C firmware:
+  // ADC voltage = (raw / 4095) * 3.3
+  // Sensor voltage = ADC voltage * 2.0
+  float adcVoltage =
+    (gasRaw / 4095.0) * 3.3;
+
+  float gasVoltage = adcVoltage * 2.0;
+
+  Serial.println();
+  Serial.println("========== GROUP C | NODE 03 ==========");
+
+  publishReading(C_TEMP, temperature);
+  publishReading(C_HUM, humidity);
+  publishReading(C_GAS_RAW, gasRaw);
+  publishReading(C_GAS_VOLTAGE, gasVoltage);
+
+  Serial.println("Note: MQ-137 values are simulated.");
+  Serial.println("Raw ADC is not calibrated ammonia ppm.");
+}
+
+// =====================================================
+// GROUP D - NODE 04
+// SHT31 + BH1750
+// =====================================================
+
+void publishGroupD() {
+
+  float temperature = randomFloat(26.0, 35.0);
+  float humidity = randomFloat(60.0, 100.0);
+
+  // Simulated BH1750 light intensity in lux.
+  float light = randomFloat(5000.0, 18000.0);
+
+  Serial.println();
+  Serial.println("========== GROUP D | NODE 04 ==========");
+
+  publishReading(D_TEMP, temperature);
+  publishReading(D_HUM, humidity);
+  publishReading(D_LIGHT, light);
+}
+
+// =====================================================
+// PUBLISH ALL GROUPS
+// =====================================================
+
+void publishAllGroups() {
+
+  Serial.println();
+  Serial.println("========================================");
+  Serial.println("       PUBLISHING ALL GROUPS");
+  Serial.println("========================================");
+
+  publishGroupA();
+  publishGroupB();
+  publishGroupC();
+  publishGroupD();
+
+  Serial.println();
+  Serial.println("========================================");
+  Serial.println("       ALL GROUPS PUBLISHED");
+  Serial.println("========================================");
+}
+
+// =====================================================
+// SETUP
+// =====================================================
+
+void setup() {
+
+  Serial.begin(115200);
+  delay(1000);
+
+  Serial.println();
+  Serial.println("========================================");
+  Serial.println("     SMART CCS MQTT TEST SYSTEM");
+  Serial.println("========================================");
+  Serial.println("Group A - Node 01");
+  Serial.println("Group B - Node 02");
+  Serial.println("Group C - Node 03");
+  Serial.println("Group D - Node 04");
+  Serial.println("========================================");
+
+  randomSeed(esp_random());
+
   connectWiFi();
 
-  if (WiFi.status() == WL_CONNECTED) {
+  // Temporary TLS configuration used in the
+  // existing school prototype.
+  // Certificate verification is disabled.
+  secureClient.setInsecure();
 
+  mqttClient.setServer(MQTT_HOST, MQTT_PORT);
+  mqttClient.setBufferSize(512);
+  mqttClient.setKeepAlive(30);
+  mqttClient.setSocketTimeout(5);
+
+  connectMQTT();
+
+  Serial.println();
+  Serial.println("Setup complete!");
+  Serial.println("Publishing interval: 5 seconds");
+}
+
+// =====================================================
+// MAIN LOOP
+// =====================================================
+
+void loop() {
+
+  if (WiFi.status() != WL_CONNECTED) {
+    connectWiFi();
+  }
+
+  if (!mqttClient.connected()) {
     connectMQTT();
+  }
 
-    if (mqtt.connected()) {
-      mqtt.loop();
+  mqttClient.loop();
 
-      unsigned long now = millis();
+  unsigned long currentMillis = millis();
 
-      if (now - lastPublish >=
-          PUBLISH_INTERVAL_MS) {
+  if (currentMillis - previousPublish >= PUBLISH_INTERVAL) {
 
-        lastPublish = now;
-        publishSensorData();
-      }
+    previousPublish = currentMillis;
+
+    if (mqttClient.connected()) {
+      publishAllGroups();
     }
   }
 }
