@@ -49,30 +49,43 @@ The subsystem aims to support restroom cleanliness, maintenance, and efficient f
 
 ## System Architecture
 
-```text
-ESP32 DevKit V1
-       |
-       +---- DHT11 Temperature and Humidity Sensor
-       |
-       +---- MQ-137 Gas Sensor
-       |
-       +---- OLED Display
-       |
-       +---- Warning LED
-       |
-       +---- Passive Buzzer
-       |
-       v
-  Wi-Fi Connection
-       |
-       v
-Instructor MQTT Broker
-       |
-       v
-Smart CCS Central Dashboard
-       |
-       v
-Real-Time Environmental Readings
+
+## Node 03 — Smart Restroom
+
+### System Architecture
+
+```mermaid
+flowchart TD
+    NODE["ESP32 DevKit V1"]
+
+    NODE --> DHT["DHT11 Temperature and Humidity Sensor"]
+    NODE --> MQ137["MQ-137 Gas Sensor"]
+    NODE --> OLED["OLED Display"]
+    NODE --> LED["Warning LED"]
+    NODE --> BUZZER["Passive Buzzer"]
+
+    DHT --> PROCESS["Sensor Data Processing"]
+    MQ137 --> PROCESS
+
+    PROCESS --> OLED
+    PROCESS --> LED
+    PROCESS --> BUZZER
+
+    PROCESS --> WIFI["Wi-Fi Connection"]
+    WIFI --> MQTT["Instructor MQTT Broker"]
+    MQTT --> DASH["Smart CCS Central Dashboard"]
+
+    DASH --> READINGS["Real-Time Environmental Readings"]
+
+    classDef node fill:#263f66,color:#ffffff,stroke:#1b2d49,stroke-width:2px;
+    classDef sensor fill:#dce8f7,color:#263f66,stroke:#7898c5,stroke-width:1.5px;
+    classDef output fill:#fce8d5,color:#7a3e12,stroke:#d99a55;
+    classDef system fill:#d9e6d2,color:#263f66,stroke:#8ba77c;
+
+    class NODE node;
+    class DHT,MQ137 sensor;
+    class OLED,LED,BUZZER output;
+    class PROCESS,WIFI,MQTT,DASH,READINGS system;
 ```
 
 The ESP32 firmware uses MQTT to publish sensor readings to the authorized Block 2 topics.
