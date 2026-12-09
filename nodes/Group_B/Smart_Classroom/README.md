@@ -12,7 +12,7 @@ To collect, monitor, and analyze classroom environmental data, including noise l
 
 **Node:** Classroom Temperature and Humidity Monitoring
 
-**Sensor:** DHT22 Temperature and Humidity Sensor
+**Sensor:** DHT11 Temperature and Humidity Sensor
 
 **Data Collected:**
 
