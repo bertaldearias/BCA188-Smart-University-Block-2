@@ -128,34 +128,34 @@ The current prototype uses the following MQTT topic structure:
 
 #### Current Sensor Readings
 
-**Temperature**
+##### Temperature
 ```text
 bca188/blockb/test/n03/temperature
 ```
 
-**Humidity**
+##### Humidity
 ```text
 bca188/blockb/test/n03/humidity
 ```
 
-**MQ-137 Raw ADC**
+##### MQ-137 Raw ADC
 ```text
 bca188/blockb/test/n03/gas/raw
 ```
 
 #### 10-Minute Average Topics
 
-**Average Temperature**
+##### Average Temperature
 ```text
 bca188/blockb/test/n03/temperature/average
 ```
 
-**Average Humidity**
+##### Average Humidity
 ```text
 bca188/blockb/test/n03/humidity/average
 ```
 
-**Average MQ-137 Raw ADC**
+##### Average MQ-137 Raw ADC
 ```text
 bca188/blockb/test/n03/gas/raw/average
 ```
