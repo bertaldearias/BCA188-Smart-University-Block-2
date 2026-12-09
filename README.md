@@ -279,11 +279,11 @@ All students are expected to contribute to the project through firmware developm
 
 ### Demo Video
 
-[Watch the Smart CCS Final Demonstration](PASTE-DRIVE-LINK-HERE)
+[Watch the Smart CCS Final Demonstration](https://drive.google.com/drive/folders/1es1HEfNgTeMmCX-sv3RehuSbHDlXgog-?usp=drive_link)
 
 ### Dashboard Screenshots
 
-![Smart CCS Dashboard](screenshots/dashboard.png)
+[View the Smart CCS Dashboard Screenshots](https://drive.google.com/drive/folders/1Boj0fabMXq4zmBzjnFSCnfblWfcsxINA?usp=drive_link)
 
 ### Node Results
 
