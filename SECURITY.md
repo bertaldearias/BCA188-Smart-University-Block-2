@@ -12,6 +12,8 @@ This document records the security, privacy, and ethical practices followed duri
 
 The checklist will be reviewed and updated as the project progresses.
 
+---
+
 ## 2. Security Checklist
 
 | No. | Security Requirement | Yes/No | Notes |
@@ -27,6 +29,8 @@ The checklist will be reviewed and updated as the project progresses.
 | 9 | MQTT messages use the required data format. | Yes | Verify against instructor specifications. |
 | 10 | Sensitive information is not exposed in serial logs. | Yes | Review debugging output. |
 
+---
+
 ## 3. Privacy and Ethics Checklist
 
 | No. | Requirement | Yes/No | Notes |
@@ -39,6 +43,8 @@ The checklist will be reviewed and updated as the project progresses.
 | 6 | Sensor measurements are collected only for their stated educational purposes. | Yes | Compare with the data registry. |
 | 7 | The system does not access another block's MQTT topics or data. | Yes | Verify topic isolation. |
 
+---
+
 ## 4. Security Review Procedure
 
 1. Review firmware and configuration files.
@@ -48,6 +54,8 @@ The checklist will be reviewed and updated as the project progresses.
 5. Review sensor data collection for privacy concerns.
 6. Record findings and corrections.
 7. Update the checklist with verified results.
+
+---
 
 ## 5. Review Status
 
