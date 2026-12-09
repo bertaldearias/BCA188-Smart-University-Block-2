@@ -21,103 +21,118 @@ The project aims to provide useful real-time information, support campus monitor
 
 ## 2. Proposed Subsystems and Campus Problems
 
-### Group A — Smart Laboratory 
+### Group A — Smart Laboratory
 
 **Location:** CCS Embedded Laboratory
 
-**Problem:** Potential fire-related hazards and changing environmental conditions in the laboratory may go unnoticed without continuous monitoring.
+#### Problem
+Potential fire-related hazards and changing environmental conditions in the laboratory may go unnoticed without continuous monitoring.
 
-**Proposed Solution:** Develop an IoT-based laboratory monitoring system that detects smoke and combustible gases while monitoring temperature and humidity in real time. 
+#### Proposed Solution
+Develop an IoT-based laboratory monitoring system that detects smoke and combustible gases while monitoring temperature and humidity in real time.
 
-**Sensors:**
+#### Sensors
 - MQ-2 — Smoke and combustible gas detection
 - DHT22 — Temperature and relative humidity
 
-**Beneficiaries:** Students, instructors, and laboratory personnel.
+#### Beneficiaries
+- Students
+- Instructors
+- Laboratory personnel
 
-# Group B — Smart Classroom
+### Group B — Smart Classroom
 
 **Location:** CCS 3D Classroom
 
-## Problem
+#### Problem
 The classroom environment may affect students' comfort, concentration, and learning experience. However, environmental conditions such as temperature, humidity, air quality, carbon dioxide concentration, and noise levels may not be consistently monitored.
 
-## Proposed Solution
+#### Proposed Solution
 Develop an IoT-based Smart Classroom Monitoring System using ESP32 and environmental sensors to monitor classroom conditions. The system will collect sensor readings, display environmental data through a dashboard, and provide alerts when readings exceed predefined thresholds.
 
-## Sensors
+#### Sensors
 - DHT11 — Temperature and humidity monitoring
 - MQ-2 — Gas and smoke detection
 - SCD40 — Carbon dioxide (CO₂) monitoring
 
-## Beneficiaries
-- Students, teachers, and school administrators
+#### Beneficiaries
+- Students
+- Teachers
+- School administrators
 
 ### Group C — Smart Restroom
 
-**Location:** To be confirmed
+**Location:** CCS Restroom, MSU-IIT
 
-**Problem:** To be confirmed based on the group's proposal.
+#### Problem
+Environmental conditions inside the restroom, such as temperature, humidity, and gas levels, may go unnoticed without continuous monitoring, making it harder to maintain cleanliness and ventilation.
 
-**Proposed Solution:** Monitor selected restroom facility and environmental conditions while respecting users' privacy.
+#### Proposed Solution
+Develop an IoT-based Smart Restroom Monitoring System using an ESP32 DevKit V1 and environmental sensors to monitor temperature, relative humidity, and gas sensor readings while respecting users' privacy. Readings are transmitted through the instructor-managed MQTT broker to the centralized Smart CCS dashboard, with a local OLED display and warning indicators for immediate feedback.
 
-**Sensors:** To be confirmed.
+#### Sensors
+- DHT11 — Temperature and relative humidity
+- MQ-137 — Gas sensor readings (raw analog value and output voltage)
 
-**Beneficiaries:** Students, university personnel, and maintenance staff.
+#### Beneficiaries
+- Students
+- University personnel
+- Maintenance staff
 
-### Group D — Smart Campus Weather 
+### Group D — Smart Campus Weather
 
 **Location:** CCS Hallway
 
-**Problem:** Students and university personnel may lack easily accessible, location-specific information about outdoor environmental conditions near CCS.
+#### Problem
+Students and university personnel may lack easily accessible, location-specific information about outdoor environmental conditions near CCS.
 
-**Proposed Solution:** Develop an outdoor monitoring system that displays real-time light intensity, rain detection status, air temperature, and humidity.
+#### Proposed Solution
+Develop an outdoor monitoring system that displays real-time light intensity, rain detection status, air temperature, and humidity.
 
-**Sensors:**
+#### Sensors
 - BH1750 — Outdoor light intensity
 - YL-83 — Rain sensor wet/dry status
 - SHT31 — Outdoor air temperature and relative humidity
 
-**Beneficiaries:** Students, instructors, university personnel, and other campus users.
+#### Beneficiaries
+- Students
+- Instructors
+- University personnel
+- Other campus users
 
 ---
 
 ## 3. System Architecture
 
-```mermaid
-flowchart TB
-    subgraph SUBSYSTEMS["Smart IoT Subsystems"]
-        direction LR
-
-        LAB["N01<br/>SMART LABORATORY<br/><br/>MQ-2 Gas Sensor<br/>DHT22 Temperature & Humidity"]
-
-        CLASS["N02<br/>SMART CLASSROOM<br/><br/>MQ-2 Gas Sensor<br/>DHT22 Temperature & Humidity"]
-
-        REST["N03<br/>SMART RESTROOM<br/><br/>MQ-135 Air Quality Sensor<br/>DHT11 Temperature & Humidity"]
-
-        WEATHER["N04<br/>SMART WEATHER SYSTEM<br/><br/>BMP175 Pressure Sensor<br/>SHT31 Temperature & Humidity"]
-    end
-
-    LAB --> WIFI
-    CLASS --> WIFI
-    REST --> WIFI
-    WEATHER --> WIFI
-
-    WIFI["Wi-Fi Network"]
-
-    WIFI -->|Publish| BROKER["INSTRUCTOR MQTT BROKER<br/>Authorized Block 2 Topics"]
-
-    BROKER -->|Subscribe via MQTT over WebSockets| DASHBOARD["SMART CCS DASHBOARD<br/>Live Readings, Node Status"]
-
-    classDef subsystem fill:#2d4268,stroke:#dce8f7,color:#ffffff,stroke-width:2px;
-    classDef network fill:#f4f7ed,stroke:#dce8f7,color:#2d4268,stroke-width:2px;
-    classDef broker fill:#a9c1e8,stroke:#dce8f7,color:#2d4268,stroke-width:2px;
-    classDef dashboard fill:#a9c1e8,stroke:#dce8f7,color:#2d4268,stroke-width:2px;
-
-    class LAB,CLASS,REST,WEATHER subsystem;
-    class WIFI network;
-    class BROKER broker;
-    class DASHBOARD dashboard;
+```text
+              SMART CCS — BLOCK 2
+                   18 ESP32 Nodes
+                         |
+          +--------------+--------------+
+          |                             |
+       Group A                       Group B
+         n01                           n02
+          |                             |
+          +--------------+--------------+
+          |                             |
+       Group C                       Group D
+         n03                           n04
+          |                             |
+          +--------------+--------------+
+                         |
+                         v
+                   Wi-Fi Network
+                         |
+                         v
+               Instructor MQTT Broker
+             (Authorized Block 2 Topics)
+                         |
+                         v
+               Smart CCS Dashboard
+                         |
+                         v
+              Real-Time Sensor Data
+               and Node Status
 ```
 
 ### Communication Workflow
@@ -209,15 +224,21 @@ Responsible for coordinating the integration of the ESP32 nodes with the central
 
 ### Dashboard Team
 
-**Members:** To be assigned
+**Developer:** Quitoriano
 
 Responsible for developing and maintaining the centralized dashboard displaying live sensor readings and connection status.
 
-### Testing and Documentation Team
+### Testing Team
 
-**Members:** To be assigned
+**Members:** Martin, Cobrado
 
-Responsible for coordinating tests, recording results and issues, maintaining project documentation, and reviewing security and privacy requirements with node developers.
+Responsible for coordinating tests, recording results and issues, and reviewing security and privacy requirements with node developers.
+
+### Documentation Team
+
+**Members:** Antonio, Guinoo, Estores
+
+Responsible for maintaining project documentation.
 
 ### Subsystem Development Teams
 
