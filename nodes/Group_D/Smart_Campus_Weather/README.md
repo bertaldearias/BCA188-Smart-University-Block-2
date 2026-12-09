@@ -1,9 +1,10 @@
-
 # Group D — Smart Campus Weather Monitoring System
 
 This folder contains the ESP32 firmware and documentation for the Smart Campus Weather Monitoring System.
 
-## Subsystem Overview
+---
+
+## 1. Subsystem Overview
 
 The Smart Campus Weather Monitoring System is an IoT-based subsystem designed to monitor environmental conditions within the MSU-IIT College of Computer Studies (CCS), specifically at the CCS 3rd Floor Hallway.
 
@@ -11,7 +12,9 @@ The system uses one ESP32 node equipped with two environmental sensors: the SHT3
 
 The collected readings are transmitted through the instructor-managed MQTT broker to the centralized Smart CCS dashboard, where real-time sensor measurements and corresponding environmental indications are displayed.
 
-## Implemented Node
+---
+
+## 2. Implemented Node
 
 ### Node 04
 
@@ -21,11 +24,11 @@ The collected readings are transmitted through the instructor-managed MQTT broke
 
 **Installation Location:** CCS 3rd Floor Hallway, MSU-IIT
 
-**Sensors:**
+#### Sensors
 - SHT31 Temperature and Humidity Sensor
 - BH1750 Light Intensity Sensor
 
-**Data Collected:**
+#### Data Collected
 
 **SHT31:**
 - Air temperature (°C)
@@ -34,28 +37,30 @@ The collected readings are transmitted through the instructor-managed MQTT broke
 **BH1750:**
 - Light intensity (lux)
 
-## Sensor Functions and Purpose
+---
 
-### 1. SHT31 — Temperature and Humidity Monitoring
+## 3. Sensor Functions and Purpose
+
+### SHT31 — Temperature and Humidity Monitoring
 
 The SHT31 monitors the air temperature and relative humidity at the CCS 3rd Floor Hallway.
 
-**Temperature Purpose:**
+#### Temperature Purpose
 - Determine how warm or hot the hallway environment is.
 - Monitor temperature changes throughout the day.
 - Help identify possible increases in hallway temperature associated with sunlight exposure.
 - Provide temperature-based environmental indications on the dashboard.
 
-**Proposed Temperature Threshold:**
+#### Proposed Temperature Threshold
 - Below 30°C — Normal Temperature
 - 30°C and above — Igang / Hot Environment
 
-**Humidity Purpose:**
+#### Humidity Purpose
 - Monitor changes in the hallway's relative humidity.
 - Identify high-humidity conditions.
 - Provide possible rain-related indications based on configured humidity thresholds.
 
-**Proposed Humidity Thresholds:**
+#### Proposed Humidity Thresholds
 - Below 80% RH — Normal Humidity
 - 80–89% RH — High Humidity
 - 90–99% RH — Possible Rain
@@ -63,17 +68,19 @@ The SHT31 monitors the air temperature and relative humidity at the CCS 3rd Floo
 
 Note: Humidity readings alone cannot confirm rainfall. These classifications are environmental indications and not actual rain detection.
 
-### 2. BH1750 — Light Intensity Monitoring
+---
+
+### BH1750 — Light Intensity Monitoring
 
 The BH1750 measures the amount of ambient light reaching the CCS 3rd Floor Hallway in lux.
 
-**Purpose:**
+#### Purpose
 - Monitor changes in hallway brightness.
 - Determine whether the hallway is receiving strong daylight.
 - Provide an indication of possible direct sunlight exposure.
 - Help interpret the relationship between light intensity and temperature.
 
-**Proposed Light Intensity Threshold:**
+#### Proposed Light Intensity Threshold
 - Below 12,000 lux — Normal / Bright Surroundings
 - 12,000 lux and above — Strong Daylight / Possible Sunlight Exposure
 
@@ -84,7 +91,9 @@ The initial threshold is based on actual observed readings:
 
 The BH1750 measures brightness, not heat. Temperature changes are monitored separately by the SHT31.
 
-## Combined Environmental Indications
+---
+
+## 4. Combined Environmental Indications
 
 The system uses readings from both sensors to provide a better understanding of the environmental conditions at the CCS 3rd Floor Hallway.
 
@@ -98,14 +107,13 @@ Examples of dashboard indications:
 
 These indications are intended to help users understand environmental changes in the monitored hallway.
 
-## System Architecture
+---
 
+## 5. System Architecture
 
-## Node 04 — Smart Campus Weather
+### Node 04 — Smart Campus Weather
 
-### System Architecture
-
-```mermaid id="w8k2mf"
+```mermaid
 flowchart TD
     NODE["Node 04 — ESP32"]
 
@@ -137,7 +145,9 @@ flowchart TD
 
 Node 04 publishes its sensor readings to the authorized Group D MQTT topics according to the approved project data registry.
 
-## Responsibilities
+---
+
+## 6. Responsibilities
 
 - Develop and program Node 04 using the ESP32 and Arduino IDE.
 - Integrate the SHT31 and BH1750 sensors into one ESP32 node.
@@ -148,7 +158,9 @@ Node 04 publishes its sensor readings to the authorized Group D MQTT topics acco
 - Coordinate with the Integration Team for successful dashboard integration.
 - Test sensor readings and document the results.
 
-## Sensor Installation Considerations
+---
+
+## 7. Sensor Installation Considerations
 
 The Node 04 monitoring system is intended to be installed at the CCS 3rd Floor Hallway, MSU-IIT.
 
@@ -159,7 +171,9 @@ The Node 04 monitoring system is intended to be installed at the CCS 3rd Floor H
 - Avoid placing the sensors near artificial heat sources that may affect readings.
 - Obtain permission before installing the node in the selected campus area.
 
-## Limitations
+---
+
+## 8. Limitations
 
 - The BH1750 measures light intensity and cannot independently confirm direct sunlight exposure or temperature.
 - The SHT31 measures local air temperature and relative humidity at its installation location.
@@ -168,7 +182,9 @@ The Node 04 monitoring system is intended to be installed at the CCS 3rd Floor H
 - Sensor readings may vary depending on installation location, environmental conditions, and sensor calibration.
 - A separate rain sensor is required to confirm actual rainfall.
 
-## Data Registry
+---
+
+## 9. Data Registry
 
 Sensor measurements, MQTT topic assignments, and related configurations are documented in the repository's [DATA_REGISTRY.md](../../DATA_REGISTRY.md).
 
@@ -176,7 +192,9 @@ Node 04 follows the approved data registry and integration requirements.
 
 Final MQTT topics, measurement intervals, and sensor configurations will follow the approved project specifications.
 
-## Development Status
+---
+
+## 10. Development Status
 
 **Status:** Implemented — Pending Final Testing and Validation
 
