@@ -246,7 +246,7 @@ Responsible for developing and maintaining the centralized dashboard displaying 
 
 ### Testing Team
 
-**Members:** Martin, Cobrado
+**Members:** Martin, Cobrado, Gallarde
 
 Responsible for coordinating tests, recording results and issues, and reviewing security and privacy requirements with node developers.
 
