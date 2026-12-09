@@ -168,12 +168,15 @@ Block 1 and Block 2 use separate credentials and restricted MQTT topic trees.
 | Node | Sensor | Purpose |
 |---|---|---|
 | n01 | MQ-2 | Monitor smoke and combustible gas levels to detect potential fire-related hazards |
-| n01 | DHT22 | Monitor laboratory temperature and humidity |
-| n02 | DHT11 | Monitor classroom humidity and thermal comfort |
+| n01 | DHT22 | Monitor laboratory temperature |
+| n01 | DHT22 | Monitor laboratory humidity |
+| n02 | DHT11 | Monitor classroom relative humidity |
+| n02 | DHT11 | Monitor classroom temperature |
 | n02 | SCD40 | Monitor CO2 concentration as an indicator of ventilation conditions |
 | n02 | MQ-2 | Monitor flammable gases and carbon monoxide |
-| n03 | DHT22 | Monitor restroom temperature and identify periods of unusually high temperature |
-| n03 | DHT22 | Monitor restroom humidity and identify periods of unusually high humidity |
+| n03 | DHT11 | Monitor restroom temperature and detect unusually high temperatures |
+| n03 | DHT11 | Monitor restroom humidity and detect high humidity levels |
+| n03 | MQ-137 | Monitor gas sensor readings and output voltage |
 | n04 | BH1750 | Monitor changes in outdoor brightness |
 | n04 | SHT31 | Monitor outdoor air temperature |
 | n04 | SHT31 | Monitor outdoor relative humidity |
