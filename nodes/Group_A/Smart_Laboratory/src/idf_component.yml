@@ -1,2 +1,1 @@
-dependencies:
-  espressif/mqtt: "^1.1.0"
+dependencies: {}

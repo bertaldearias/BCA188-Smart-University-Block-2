@@ -1,7 +1,7 @@
-# This file was automatically generated for projects
-# without default 'CMakeLists.txt' file.
 
-FILE(GLOB_RECURSE app_sources ${CMAKE_SOURCE_DIR}/src/*.*)
+FILE(GLOB_RECURSE app_sources
+    ${CMAKE_CURRENT_LIST_DIR}/*.cpp
+)
 
 idf_component_register(
     SRCS ${app_sources}
@@ -11,7 +11,7 @@ idf_component_register(
         esp_event
         esp_netif
         nvs_flash
-        esp_driver_gpio
+        driver
         esp_adc
         esp_timer
         esp_hw_support
