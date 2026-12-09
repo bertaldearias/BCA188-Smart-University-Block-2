@@ -12,6 +12,8 @@ This document records the testing procedures, expected results, actual results, 
 
 Testing covers the ESP32 sensor nodes, MQTT communication, centralized dashboard, and system reliability.
 
+---
+
 ## 2. Test Records
 
 | Test ID | Component | Test Procedure | Expected Result | Actual Result | Status |
@@ -24,6 +26,8 @@ Testing covers the ESP32 sensor nodes, MQTT communication, centralized dashboard
 | T-006 | Sensor Readings | Test sensor readings under changing conditions | Valid readings update correctly | Tested | Completed |
 | T-007 | Invalid Sensor Data | Simulate an invalid sensor reading | Invalid reading is not published as valid data | Tested | Completed |
 
+---
+
 ## 3. Group Testing Progress
 
 | Group | Subsystem | Testing Status |
@@ -33,6 +37,8 @@ Testing covers the ESP32 sensor nodes, MQTT communication, centralized dashboard
 | C | Smart Restroom | Completed |
 | D | Smart Campus Weather | Completed |
 
+---
+
 ## 4. Testing Notes
 
 - Record actual results only after performing the corresponding tests.
@@ -41,7 +47,22 @@ Testing covers the ESP32 sensor nodes, MQTT communication, centralized dashboard
 - Attach relevant evidence when available.
 - Retest components after applying fixes.
 
-## 5. Final Testing Summary
+---
+
+## 5. Results and Demonstration
+
+Demo videos and dashboard screenshots for each subsystem are organized by group in Google Drive.
+
+| Group | Subsystem | Drive Folder |
+|---|---|---|
+| A | Smart Laboratory | [Group A - CCS Embedded Laboratory](https://drive.google.com/drive/folders/1afuwuBgQ8hWgcy2cnh0lnqgRtjVFrX8C?usp=drive_link) |
+| B | Smart Classroom | [Group B - CCS 3D Classroom](https://drive.google.com/drive/folders/1OdUNQfpw8wAAOgmEPkhyEKJ4x1Pujp1s?usp=drive_link) |
+| C | Smart Restroom | [Group C - CCS Restroom](https://drive.google.com/drive/folders/1POpWpY56jFDyjCNzBiMIUw9jN1O7Go-C?usp=drive_link) |
+| D | Smart Campus Weather | [Group D - CCS Hallway](https://drive.google.com/drive/folders/1G79d7e-i86dXirZVG4RsLHCvOo3KmfYl?usp=drive_link) |
+
+---
+
+## 6. Final Testing Summary
 
 **Status:** Pending Full System Integration and Testing
 
