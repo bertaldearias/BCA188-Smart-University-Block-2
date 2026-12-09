@@ -129,42 +129,43 @@ Examples of possible dashboard indications:
 
 These indications are based on sensor readings and predefined thresholds. They are intended to help users understand classroom environmental conditions and do not independently confirm the presence of a hazardous condition.
 
-## System Architecture
 
-```text
-        Node 02 — ESP32
-                |
-      +---------+---------+
-      |         |         |
-      v         v         v
-    DHT11      MQ-2     SCD40
-      |         |         |
-      v         v         v
- Temperature  Smoke     CO₂
-      and     and Gas  Concentration
-   Humidity   Readings   (ppm)
-      |         |         |
-      +---------+---------+
-                |
-                v
-       Sensor Data Processing
-                |
-                v
-         Wi-Fi Connection
-                |
-                v
-       Instructor MQTT Broker
-                |
-                v
-      Smart CCS Central Dashboard
-                |
-                v
-        Real-Time Sensor Readings
-                |
-                v
-      Classroom Environmental
-             Indications
+## Node 02 — Smart Classroom
+
+### System Architecture
+
+```mermaid
+flowchart TD
+    NODE["Node 02 — ESP32"]
+
+    NODE --> DHT["DHT11"]
+    NODE --> MQ2["MQ-2"]
+    NODE --> SCD["SCD40"]
+
+    DHT --> TEMP["Temperature and Humidity"]
+    MQ2 --> GAS["Smoke and Gas Readings"]
+    SCD --> CO2["CO₂ Concentration (ppm)"]
+
+    TEMP --> PROCESS["Sensor Data Processing"]
+    GAS --> PROCESS
+    CO2 --> PROCESS
+
+    PROCESS --> WIFI["Wi-Fi Connection"]
+    WIFI --> MQTT["Instructor MQTT Broker"]
+    MQTT --> DASH["Smart CCS Central Dashboard"]
+    DASH --> READINGS["Real-Time Sensor Readings"]
+    READINGS --> INDICATIONS["Classroom Environmental Indications"]
+
+    classDef node fill:#263f66,color:#ffffff,stroke:#1b2d49,stroke-width:2px;
+    classDef sensor fill:#dce8f7,color:#263f66,stroke:#7898c5,stroke-width:1.5px;
+    classDef data fill:#edf3fa,color:#263f66,stroke:#9bb5d6;
+    classDef system fill:#d9e6d2,color:#263f66,stroke:#8ba77c;
+    class NODE node;
+    class DHT,MQ2,SCD sensor;
+    class TEMP,GAS,CO2 data;
+    class PROCESS,WIFI,MQTT,DASH,READINGS,INDICATIONS system;
 ```
+
 
 Node 02 collects readings from all three sensors using a single ESP32 microcontroller.
 
