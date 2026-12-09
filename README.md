@@ -40,6 +40,7 @@ Develop an IoT-based laboratory monitoring system that detects smoke and combust
 - Instructors
 - Laboratory personnel
 
+---
 ### Group B — Smart Classroom
 
 **Location:** CCS 3D Classroom
@@ -60,6 +61,7 @@ Develop an IoT-based Smart Classroom Monitoring System using ESP32 and environme
 - Teachers
 - School administrators
 
+---
 ### Group C — Smart Restroom
 
 **Location:** CCS Restroom, MSU-IIT
@@ -79,6 +81,7 @@ Develop an IoT-based Smart Restroom Monitoring System using an ESP32 DevKit V1 a
 - University personnel
 - Maintenance staff
 
+---
 ### Group D — Smart Campus Weather
 
 **Location:** CCS Hallway
