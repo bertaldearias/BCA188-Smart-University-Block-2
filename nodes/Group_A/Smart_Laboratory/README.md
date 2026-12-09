@@ -69,7 +69,7 @@ The MQ-2 sensor monitors changes in gas concentration and smoke-related readings
 - Normal or elevated hazard classification
 - Audible warning through a buzzer
 - Visual warning through LEDs
-- MQTT transmission of sensor readings and alert status
+- MQTT transmission of sensor readings
 
 #### Important Note
 The MQ-2 can detect smoke and various combustible gases but cannot independently confirm the presence of an actual fire. Its readings may vary depending on gas type, sensor calibration, temperature, and humidity.
@@ -176,7 +176,7 @@ flowchart TD
 
 Node 01 collects readings from both sensors using a single ESP32 microcontroller.
 
-The ESP32 processes the sensor measurements, evaluates the configured thresholds, and publishes the corresponding telemetry and alert states through MQTT.
+The ESP32 processes the sensor measurements, evaluates the configured thresholds, and publishes sensor readings as scalar MQTT payloads.
 
 The centralized Smart CCS dashboard receives the published data and displays the sensor measurements and monitoring classifications.
 
@@ -190,7 +190,7 @@ The centralized Smart CCS dashboard receives the published data and displays the
 - Collect and process sensor measurements.
 - Implement threshold-based hazard and environmental classifications.
 - Configure buzzer and LED warning indicators.
-- Publish sensor readings and alert states through MQTT.
+- Publish sensor readings through the registered MQTT topics.
 - Implement Wi-Fi and MQTT connection handling.
 - Coordinate with the Integration Team for dashboard integration.
 - Perform sensor testing and threshold validation.
@@ -240,7 +240,7 @@ Sensor measurements, MQTT topic assignments, and related configurations are docu
 
 Node 01 follows the approved Group A data registry and integration requirements.
 
-Final MQTT topics, measurement intervals, and sensor configurations will follow the approved project specifications.
+Firmware publishes MQ-2 readings to `bca188/blockb/test/n01/gas` and valid DHT readings to `bca188/blockb/test/n01/temperature` and `bca188/blockb/test/n01/humidity`. Each MQTT payload is a plain scalar value, not JSON. Temperature and humidity are not published when the DHT reading is invalid.
 
 ---
 

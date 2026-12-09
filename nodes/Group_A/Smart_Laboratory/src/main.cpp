@@ -17,6 +17,7 @@
 #include "esp_netif.h"
 #include "esp_timer.h"
 #include "esp_err.h"
+#include "esp_crt_bundle.h"
 #include "esp_wifi.h"
 #include "esp_mac.h"
 #include "esp_rom_sys.h"
@@ -80,7 +81,14 @@ static esp_mqtt_client_handle_t mqtt_client = NULL;
 
 static uint8_t device_mac[6];
 
-static char telemetry_topic[160];
+static const char *GAS_TOPIC =
+    "bca188/blockb/test/n01/gas";
+
+static const char *TEMPERATURE_TOPIC =
+    "bca188/blockb/test/n01/temperature";
+
+static const char *HUMIDITY_TOPIC =
+    "bca188/blockb/test/n01/humidity";
 
 // ==========================================
 // MQTT EVENT HANDLER
@@ -110,8 +118,10 @@ static void mqtt_event_handler(
 
             ESP_LOGI(
                 TAG,
-                "Telemetry topic: %s",
-                telemetry_topic
+                "MQTT topics: %s, %s, %s",
+                GAS_TOPIC,
+                TEMPERATURE_TOPIC,
+                HUMIDITY_TOPIC
             );
 
             break;
@@ -154,22 +164,17 @@ static void start_mqtt_client()
         return;
     }
 
-    snprintf(
-        telemetry_topic,
-        sizeof(telemetry_topic),
-        "%s/%02x%02x%02x%02x%02x%02x/telemetry",
-        MQTT_TOPIC_PREFIX,
-        device_mac[0],
-        device_mac[1],
-        device_mac[2],
-        device_mac[3],
-        device_mac[4],
-        device_mac[5]
-    );
-
     esp_mqtt_client_config_t config = {};
 
     config.broker.address.uri = MQTT_BROKER_URI;
+
+    if (
+        strncmp(MQTT_BROKER_URI, "mqtts://", 8) == 0 ||
+        strncmp(MQTT_BROKER_URI, "wss://", 6) == 0
+    ) {
+        config.broker.verification.crt_bundle_attach =
+            esp_crt_bundle_attach;
+    }
 
     if (MQTT_USERNAME[0] != '\0') {
         config.credentials.username = MQTT_USERNAME;
@@ -744,15 +749,45 @@ static void update_alerts(bool alert)
 }
 
 // ==========================================
-// PUBLISH MQTT JSON TELEMETRY
+// PUBLISH MQTT SCALAR READINGS
 // ==========================================
+
+static void publish_scalar(
+    const char *topic,
+    const char *payload
+)
+{
+    int message_id = esp_mqtt_client_publish(
+        mqtt_client,
+        topic,
+        payload,
+        0,
+        1,
+        0
+    );
+
+    if (message_id < 0) {
+        ESP_LOGE(
+            TAG,
+            "MQTT publishing failed for topic: %s",
+            topic
+        );
+        return;
+    }
+
+    ESP_LOGI(
+        TAG,
+        "MQTT published %s: %s",
+        topic,
+        payload
+    );
+}
 
 static void publish_telemetry(
     int gas_value,
     bool dht_valid,
     float temperature,
-    float humidity,
-    bool overall_alert
+    float humidity
 )
 {
     if (mqtt_client == NULL) {
@@ -768,111 +803,24 @@ static void publish_telemetry(
         return;
     }
 
-    char payload[400];
+    char payload[24];
 
-    const char *smoke_status =
-        get_smoke_status(gas_value);
+    snprintf(payload, sizeof(payload), "%d", gas_value);
+    publish_scalar(GAS_TOPIC, payload);
 
-    const char *temperature_status =
-        get_temperature_status(
-            temperature,
-            dht_valid
-        );
-
-    int64_t timestamp_ms =
-        esp_timer_get_time() / 1000;
-
-    if (dht_valid) {
-
-        snprintf(
-            payload,
-            sizeof(payload),
-
-            "{"
-                "\"node\":\"n01\","
-                "\"device_mac\":\"%02x%02x%02x%02x%02x%02x\","
-                "\"gas_raw\":%d,"
-                "\"smoke_status\":\"%s\","
-                "\"temperature\":%.1f,"
-                "\"humidity\":%.1f,"
-                "\"temperature_status\":\"%s\","
-                "\"alert\":%s,"
-                "\"timestamp_ms\":%lld"
-            "}",
-
-            device_mac[0],
-            device_mac[1],
-            device_mac[2],
-            device_mac[3],
-            device_mac[4],
-            device_mac[5],
-
-            gas_value,
-            smoke_status,
-            temperature,
-            humidity,
-            temperature_status,
-
-            overall_alert ? "true" : "false",
-
-            (long long)timestamp_ms
-        );
-
-    } else {
-
-        snprintf(
-            payload,
-            sizeof(payload),
-
-            "{"
-                "\"node\":\"n01\","
-                "\"device_mac\":\"%02x%02x%02x%02x%02x%02x\","
-                "\"gas_raw\":%d,"
-                "\"smoke_status\":\"%s\","
-                "\"temperature\":null,"
-                "\"humidity\":null,"
-                "\"temperature_status\":\"INVALID\","
-                "\"alert\":%s,"
-                "\"timestamp_ms\":%lld"
-            "}",
-
-            device_mac[0],
-            device_mac[1],
-            device_mac[2],
-            device_mac[3],
-            device_mac[4],
-            device_mac[5],
-
-            gas_value,
-            smoke_status,
-
-            overall_alert ? "true" : "false",
-
-            (long long)timestamp_ms
-        );
-    }
-
-    int message_id = esp_mqtt_client_publish(
-        mqtt_client,
-        telemetry_topic,
-        payload,
-        0,
-        1,
-        0
-    );
-
-    if (message_id < 0) {
-
-        ESP_LOGE(TAG, "MQTT publishing failed");
-
-    } else {
-
-        ESP_LOGI(
+    if (!dht_valid) {
+        ESP_LOGW(
             TAG,
-            "MQTT published: %s",
-            payload
+            "DHT reading invalid; skipping temperature and humidity publish"
         );
+        return;
     }
+
+    snprintf(payload, sizeof(payload), "%.1f", temperature);
+    publish_scalar(TEMPERATURE_TOPIC, payload);
+
+    snprintf(payload, sizeof(payload), "%.1f", humidity);
+    publish_scalar(HUMIDITY_TOPIC, payload);
 }
 
 // ==========================================
@@ -1073,8 +1021,7 @@ extern "C" void app_main(void)
             gas_value,
             dht_valid,
             temperature,
-            humidity,
-            overall_alert
+            humidity
         );
 
         // Wait two seconds
