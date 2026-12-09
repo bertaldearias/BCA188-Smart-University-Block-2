@@ -1,4 +1,4 @@
-# Group 5 — Smart Restroom
+# Group C — Smart Restroom
 
 This folder contains the ESP32 Arduino firmware and documentation for the Smart Restroom Monitoring System.
 
