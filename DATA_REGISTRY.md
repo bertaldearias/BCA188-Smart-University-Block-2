@@ -3,7 +3,7 @@
 **Project:** Smart University System — Smart CCS  
 **Institution:** Mindanao State University – Iligan Institute of Technology  
 **Block:** 2  
-**Status:** Draft 
+**Status:** Completed
 
 ---
 
@@ -103,30 +103,20 @@ All measurements must be checked for duplication within Block 2 and against Bloc
 The project uses the instructor-managed MQTT broker.
 
 **MQTT TCP Port:** 8443  
-**Dashboard WebSocket Port:** `TBD`
+**Dashboard WebSocket Port:** 3001
 
 The MQTT broker address, Block 2 username, password, and approved topic format are provided separately by the instructor.
 
 Actual credentials must not be stored in this document or committed to GitHub.
 
-MQTT topics in the registry are temporarily marked `TBD` until the authorized topic structure is finalized.
-
----
-
-## 7. Publishing Intervals
-
-The proposed publishing intervals are shown in the registry.
-
-Nodes are expected to publish meaningful changes and provide an update or heartbeat at least once every 60 seconds, following the instructor's requirements.
-
-Final publishing intervals will be confirmed during implementation and testing.
+MQTT topics in the registry are temporarily marked 3001 until the authorized topic structure is finalized.
 
 ---
 
 ## 8. Registry Status
 
-**Current Status:** Draft 
+**Current Status:** Completed and Finalized
 
-**Registry Freeze:** December 01, 2026
+The registry has been completed and finalized, covering the proposed sensors, locations, data measurements, and MQTT topics for the SMART CCS system.
 
-This document will be updated as the proposed sensors, locations, data measurements, and MQTT topics are finalized.
+It serves as the official reference for the data structure and MQTT communication of all ESP32 nodes and the centralized dashboard.
