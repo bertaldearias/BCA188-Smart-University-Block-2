@@ -1,140 +1,235 @@
-# Smart Laboratory Monitoring System
+# Group A — Smart Laboratory Monitoring System
 
-## Project Overview
+This folder contains the ESP32 firmware and documentation for the Smart Laboratory Monitoring System.
 
-The **Smart Laboratory Monitoring System** is an IoT-based project
-designed to monitor fire-related hazards and environmental conditions
-inside a computer laboratory. It uses sensors to collect real-time data
-about smoke, combustible gases, temperature, and humidity.
+## Subsystem Overview
 
-The system aims to improve laboratory safety by detecting potential fire
-hazards and identifying environmental conditions that may affect
-students, laboratory equipment, and computer operations.
+The Smart Laboratory Monitoring System is an IoT-based subsystem designed to monitor fire-related hazards and environmental conditions inside a computer laboratory.
 
-## Project Objectives
+The system uses one ESP32 node equipped with two sensors: the MQ-2 Smoke and Combustible Gas Sensor and the DHT22 Temperature and Humidity Sensor.
 
--   Detect smoke and combustible gases that may indicate potential fire
-    hazards.
--   Monitor the laboratory's ambient temperature and humidity.
--   Identify abnormal environmental conditions through predefined
-    thresholds.
--   Collect and display real-time sensor readings.
--   Provide audible and visual warnings when potentially hazardous
-    conditions are detected.
--   Help improve laboratory safety through continuous environmental
-    monitoring.
+The collected readings are transmitted through the MQTT broker to the centralized Smart CCS dashboard, where real-time sensor measurements, environmental conditions, and potential hazard indications are displayed.
 
-## System Components and Nodes
+The system aims to improve laboratory safety by helping administrators identify potentially hazardous conditions and monitor the laboratory environment.
 
-### Node 01 -- Fire and Smoke Detection Monitor
+## Implemented Node
 
-**Sensor:** MQ-2 Smoke and Combustible Gas Sensor
+### Node 01
 
-**Data Collected:** - Analog gas sensor readings - Smoke and combustible
-gas detection levels - Fire-related hazard classification - Changes in
-detected gas concentrations
+**Node Name:** Smart Laboratory Environmental and Fire Hazard Monitor
 
-**Purpose:**
+**Microcontroller:** ESP32
 
-To monitor the presence of smoke and combustible gases inside the
-computer laboratory and identify readings that may indicate potential
-fire-related hazards.
+**Sensors:**
+- MQ-2 Smoke and Combustible Gas Sensor
+- DHT22 Temperature and Humidity Sensor
 
-**Conditions Monitored:** - Increased smoke levels - Presence of
-combustible gases - Sudden increases in sensor readings - Readings
-exceeding predefined safety thresholds
+**Data Collected:**
 
-### Node 02 -- Thermal Environment Monitor
+**MQ-2:**
+- Analog gas sensor readings
+- Smoke and combustible gas detection levels
+- Fire-related hazard classification
+- Changes in detected gas sensor readings
 
-**Sensor:** DHT22 Temperature and Humidity Sensor
+**DHT22:**
+- Air temperature (°C)
+- Relative humidity (%RH)
+- Environmental condition classification
+- Temperature and humidity fluctuations
 
-**Data Collected:** - Room temperature (°C) - Relative humidity (%RH) -
-Environmental condition classification - Temperature and humidity
-fluctuations
+## Sensor Functions and Purpose
+
+### 1. MQ-2 — Smoke and Combustible Gas Monitoring
+
+The MQ-2 sensor monitors changes in gas concentration and smoke-related readings inside the computer laboratory.
 
 **Purpose:**
+- Detect changes in smoke-related sensor readings.
+- Monitor combustible gas concentrations.
+- Identify sudden increases in analog sensor values.
+- Provide threshold-based hazard indications.
+- Trigger audible and visual warnings when configured thresholds are exceeded.
 
-To monitor the laboratory's ambient temperature and humidity and
-identify environmental conditions that may affect student comfort and
-the operation of computer equipment.
+**Monitoring Conditions:**
+- Normal sensor readings
+- Elevated smoke-related readings
+- Increased combustible gas sensor readings
+- Sudden changes in detected gas levels
+- Readings exceeding predefined safety thresholds
 
-**Conditions Monitored:** - Excessively high room temperature -
-Uncomfortable room conditions - Temperature fluctuations - Low or high
-humidity levels
+**Expected Outputs:**
+- Real-time MQ-2 analog readings
+- Normal or elevated hazard classification
+- Audible warning through a buzzer
+- Visual warning through LEDs
+- MQTT transmission of sensor readings and alert status
+
+**Important Note:**
+
+The MQ-2 can detect smoke and various combustible gases but cannot independently confirm the presence of an actual fire. Its readings may vary depending on gas type, sensor calibration, temperature, and humidity.
+
+### 2. DHT22 — Temperature and Humidity Monitoring
+
+The DHT22 monitors the ambient temperature and relative humidity inside the computer laboratory.
+
+**Temperature Purpose:**
+- Monitor the laboratory's surrounding air temperature.
+- Identify elevated temperature conditions.
+- Observe temperature fluctuations throughout the day.
+- Provide temperature-based environmental classifications.
+
+**Humidity Purpose:**
+- Monitor indoor relative humidity.
+- Identify low or high humidity conditions.
+- Observe changes in the laboratory's humidity levels.
+- Provide humidity-based environmental classifications.
+
+**Expected Outputs:**
+- Real-time temperature readings (°C)
+- Real-time relative humidity readings (%RH)
+- Environmental condition classifications
+- MQTT transmission of sensor measurements
+
+**Threshold Configuration:**
+
+Temperature and humidity thresholds will be configured based on the agreed project specifications and validated through actual sensor testing.
+
+The DHT22 measures surrounding air conditions and does not directly measure the temperature of individual computers or electronic components.
 
 ## Main Monitoring Parameters
 
-  -----------------------------------------------------------------------
-  Parameter               Sensor                  Main Function
-  ----------------------- ----------------------- -----------------------
-  Smoke and Combustible   MQ-2                    Detects smoke and
-  Gases                                           combustible gas
-                                                  concentrations
+| Parameter | Sensor | Main Function |
+|---|---|---|
+| Smoke and Combustible Gases | MQ-2 | Detects changes in smoke-related and combustible gas sensor readings |
+| Temperature | DHT22 | Monitors ambient laboratory temperature |
+| Relative Humidity | DHT22 | Monitors indoor humidity conditions |
 
-  Temperature             DHT22                   Monitors ambient
-                                                  laboratory temperature
+## Combined Monitoring and Hazard Indications
 
-  Relative Humidity       DHT22                   Monitors indoor
-                                                  humidity conditions
-  -----------------------------------------------------------------------
+Node 01 combines readings from the MQ-2 and DHT22 sensors to provide a better understanding of the laboratory's environmental and safety conditions.
 
-## Expected System Output
+Examples of possible system indications:
 
-The system is expected to provide: - Real-time smoke and combustible gas
-sensor readings. - Fire-related hazard status based on configured
-thresholds. - Real-time laboratory temperature and humidity readings. -
-Environmental condition classifications. - Audible warnings through a
-buzzer when hazardous readings are detected. - Visual warning indicators
-through LEDs. - Notifications or alerts when monitored conditions exceed
-defined thresholds.
+- Normal MQ-2 readings — No elevated gas sensor readings detected.
+- Elevated MQ-2 readings — Potential smoke or combustible gas indication.
+- Sudden increase in MQ-2 readings — Possible abnormal gas sensor activity.
+- Normal temperature — Laboratory temperature is within the configured range.
+- Elevated temperature — Laboratory temperature exceeds the configured threshold.
+- High humidity — Laboratory humidity exceeds the configured threshold.
 
-## Overall Objective
+When potentially hazardous MQ-2 readings are detected, the system can activate the buzzer and LED warning indicators.
 
-To design and develop an IoT-based Smart Laboratory Monitoring System
-capable of detecting potential fire-related hazards and monitoring the
-thermal environment of a computer laboratory. The system aims to improve
-laboratory safety by providing real-time information about smoke,
-combustible gases, temperature, and humidity, allowing administrators to
-identify potentially hazardous conditions and respond accordingly.
+These classifications are based on sensor readings and configured thresholds. They are intended as supplementary monitoring indications and should not be treated as definitive confirmation of a fire or other emergency.
 
-## Sensor Limitations
+## System Architecture
 
--   **MQ-2:** Detects smoke and various combustible gases but cannot
-    independently confirm the presence of fire. Its readings are
-    affected by gas type, sensor calibration, temperature, and humidity.
-    It is not a certified fire alarm detector.
--   **DHT22:** Measures ambient temperature and relative humidity but
-    does not directly measure the temperature of individual computers or
-    electronic components.
--   **MQ-2:** Provides analog sensor readings that require calibration
-    and appropriate threshold configuration. It cannot identify the
-    exact type or source of detected gas.
+```text
+           Node 01 — ESP32
+                  |
+          +-------+-------+
+          |               |
+          v               v
+         MQ-2           DHT22
+          |               |
+          v               v
+     Smoke and Gas    Temperature
+       Readings       and Humidity
+          |               |
+          +-------+-------+
+                  |
+                  v
+          Sensor Processing
+                  |
+          +-------+-------+
+          |               |
+          v               v
+       Buzzer            LEDs
+      (Audible)        (Visual)
+          |
+          v
+       Wi-Fi Connection
+                  |
+                  v
+             MQTT Broker
+                  |
+                  v
+       Smart CCS Central Dashboard
+                  |
+                  v
+         Real-Time Sensor Readings
+                  |
+                  v
+        Environmental and Hazard
+              Indications
+```
 
-## Project Scope
+Node 01 collects readings from both sensors using a single ESP32 microcontroller.
 
-This project focuses on two main monitoring areas: fire-related hazard
-detection and thermal environmental monitoring. It uses the MQ-2 sensor
-to detect smoke and combustible gases and the DHT22 sensor to monitor
-laboratory temperature and humidity.
+The ESP32 processes the sensor measurements, evaluates the configured thresholds, and publishes the corresponding telemetry and alert states through MQTT.
 
-The system does not identify the exact source of smoke or gas,
-independently confirm an actual fire, detect equipment-level
-overheating, or measure other air-quality parameters such as carbon
-dioxide and particulate matter. It serves as an IoT-based supplementary
-laboratory monitoring and warning system and is not a replacement for
-certified fire detection and protection equipment.
+The centralized Smart CCS dashboard receives the published data and displays the sensor measurements and monitoring classifications.
 
-## MQTT Setup
+## Responsibilities
 
-The firmware publishes sensor readings and alert states as JSON over
-MQTT. It reads `include/secrets.h` when present; otherwise, copy
-`include/mqtt_config.example.h` to `include/mqtt_config.local.h`. Set
-`WIFI_SSID`, `WIFI_PASSWORD`, `MQTT_BROKER_URI`, `MQTT_USERNAME`, and
-`MQTT_PASSWORD` in the local config. These files are ignored by Git so
-credentials are not committed.
+- Develop and program Node 01 using the ESP32.
+- Integrate the MQ-2 sensor for smoke and combustible gas monitoring.
+- Integrate the DHT22 sensor for temperature and humidity monitoring.
+- Collect and process sensor measurements.
+- Implement threshold-based hazard and environmental classifications.
+- Configure buzzer and LED warning indicators.
+- Publish sensor readings and alert states through MQTT.
+- Implement Wi-Fi and MQTT connection handling.
+- Coordinate with the Integration Team for dashboard integration.
+- Perform sensor testing and threshold validation.
+- Document implementation results and system limitations.
 
-Use an `mqtts://` URI for TLS connections; the client validates the
-broker certificate against the ESP-IDF certificate bundle. The example
-uses the unauthenticated, unencrypted public Mosquitto test broker, which
-is for testing only. Telemetry is published every two seconds to
-`<topic-prefix>/<device-mac>/telemetry`.
+## Sensor Installation Considerations
+
+Node 01 is intended to be installed inside the selected computer laboratory.
+
+**MQ-2:**
+- Position the sensor where it can monitor the surrounding laboratory air.
+- Avoid placing it near direct sources of contamination that could cause misleading readings.
+- Ensure adequate ventilation around the sensor.
+- Protect the ESP32 board and electrical connections.
+
+**DHT22:**
+- Position the sensor in a ventilated area representative of the laboratory's ambient conditions.
+- Avoid direct exposure to sunlight.
+- Keep it away from artificial heat sources that could affect temperature measurements.
+- Avoid placing it directly against computers or other heat-generating equipment.
+
+Both sensors should be installed in appropriate locations where their readings can represent the environmental conditions of the monitored laboratory.
+
+Obtain permission before installing the monitoring device in the selected campus area.
+
+## Limitations
+
+- **MQ-2:** Detects smoke and various combustible gases but cannot independently confirm an actual fire.
+- **MQ-2:** Sensor readings are affected by gas type, calibration, temperature, and humidity.
+- **MQ-2:** Cannot identify the exact type or source of detected gas.
+- **DHT22:** Measures ambient air temperature and relative humidity but cannot directly measure individual computer or component temperatures.
+- **DHT22:** Does not directly determine whether laboratory equipment is overheating.
+- **System:** Uses configured thresholds to classify sensor readings. These classifications do not guarantee that a hazardous condition is present or absent.
+- **System:** Sensor accuracy and response may vary depending on installation conditions and calibration.
+- **System:** MQTT communication depends on network availability and broker connectivity.
+- **System:** Serves as a supplementary laboratory monitoring and warning system, not a replacement for certified fire detection and protection equipment.
+
+## Data Registry
+
+Sensor measurements, MQTT topic assignments, and related configurations are documented in the repository's [DATA_REGISTRY.md](../../DATA_REGISTRY.md).
+
+Node 01 follows the approved Group A data registry and integration requirements.
+
+Final MQTT topics, measurement intervals, and sensor configurations will follow the approved project specifications.
+
+## Development Status
+
+**Status:** Implemented — Pending Final Testing and Validation
+
+Node 01 integrates the MQ-2 and DHT22 sensors into a single ESP32 monitoring node.
+
+The system collects smoke-related gas readings, temperature, and humidity measurements and provides threshold-based environmental and hazard indications for display on the Smart CCS Central Dashboard.
+
+Sensor thresholds, calibration, alert behavior, and MQTT integration will be validated through actual hardware testing before final deployment.
