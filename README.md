@@ -215,7 +215,7 @@ For detailed measurements, locations, units, and MQTT topics, see [DATA_REGISTRY
 
 ### Dashboard Setup
 
-Dashboard installation and startup instructions will be added after the framework and implementation are finalized.
+The Smart CCS Dashboard is completed and serves as the central monitoring interface for real-time sensor data from the four IoT subsystems. It receives data through the MQTT broker and displays sensor readings and node status in one place.
 
 ### Security Reminder
 
@@ -280,11 +280,11 @@ All students are expected to contribute to the project through firmware developm
 
 ## 8. Results and Demonstration
 
-### Demo Video
+### Demonstration
 
 [Watch the Smart CCS Final Demonstration](https://drive.google.com/drive/folders/1es1HEfNgTeMmCX-sv3RehuSbHDlXgog-?usp=drive_link)
 
-### Dashboard Screenshots
+### Dashboard 
 
 [View the Smart CCS Dashboard Screenshots](https://drive.google.com/drive/folders/1Boj0fabMXq4zmBzjnFSCnfblWfcsxINA?usp=drive_link)
 
