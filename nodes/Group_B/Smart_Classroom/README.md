@@ -1,9 +1,10 @@
-
 # Group B — Smart Classroom Environmental Monitoring System
 
 This folder contains the ESP32 firmware and documentation for the Smart Classroom Environmental Monitoring System.
 
-## Subsystem Overview
+---
+
+## 1. Subsystem Overview
 
 The Smart Classroom Environmental Monitoring System is an IoT-based subsystem designed to monitor classroom environmental conditions that may affect students' comfort, health, and learning experience.
 
@@ -13,7 +14,9 @@ The collected readings are transmitted through the instructor-managed MQTT broke
 
 The system aims to provide information about classroom conditions and help identify environmental factors that may affect the learning environment.
 
-## Implemented Node
+---
+
+## 2. Implemented Node
 
 ### Node 02
 
@@ -21,12 +24,12 @@ The system aims to provide information about classroom conditions and help ident
 
 **Microcontroller:** ESP32
 
-**Sensors:**
+#### Sensors
 - DHT11 Temperature and Humidity Sensor
 - MQ-2 Gas and Smoke Sensor
 - SCD40 CO₂ Sensor
 
-**Data Collected:**
+#### Data Collected
 
 **DHT11:**
 - Classroom temperature (°C)
@@ -41,71 +44,76 @@ The system aims to provide information about classroom conditions and help ident
 **SCD40:**
 - Carbon dioxide concentration (ppm)
 
-## Sensor Functions and Purpose
+---
 
-### 1. DHT11 — Temperature and Humidity Monitoring
+## 3. Sensor Functions and Purpose
+
+### DHT11 — Temperature and Humidity Monitoring
 
 The DHT11 monitors classroom temperature and relative humidity to identify environmental conditions that may affect students' thermal comfort.
 
-**Temperature Purpose:**
+#### Temperature Purpose
 - Monitor classroom temperature.
 - Identify elevated or low temperature conditions.
 - Observe temperature changes throughout the day.
 - Provide temperature-based environmental indications.
 
-**Humidity Purpose:**
+#### Humidity Purpose
 - Monitor classroom relative humidity.
 - Identify low or high humidity conditions.
 - Observe changes in indoor humidity.
 - Provide humidity-based environmental indications.
 
-**Threshold Configuration:**
-
+#### Threshold Configuration
 Temperature and humidity thresholds will follow the agreed project specifications and will be validated through actual sensor testing.
 
-### 2. MQ-2 — Gas and Smoke Monitoring
+---
+
+### MQ-2 — Gas and Smoke Monitoring
 
 The MQ-2 sensor monitors changes in smoke-related and combustible gas readings inside the classroom.
 
-**Purpose:**
+#### Purpose
 - Detect changes in smoke-related sensor readings.
 - Monitor combustible gas concentrations.
 - Identify sudden increases in analog sensor values.
 - Provide threshold-based hazard indications.
 - Support warning notifications when configured thresholds are exceeded.
 
-**Monitoring Conditions:**
+#### Monitoring Conditions
 - Normal sensor readings
 - Elevated smoke-related readings
 - Increased combustible gas sensor readings
 - Sudden changes in detected gas levels
 - Readings exceeding predefined thresholds
 
-**Important Note:**
-
+#### Important Note
 The MQ-2 can detect smoke and various combustible gases but cannot independently confirm an actual fire or identify the exact type and source of detected gas. Its readings require appropriate calibration.
 
-### 3. SCD40 — Carbon Dioxide Monitoring
+---
+
+### SCD40 — Carbon Dioxide Monitoring
 
 The SCD40 measures carbon dioxide concentration inside the classroom to provide information about indoor air conditions and ventilation.
 
-**Purpose:**
+#### Purpose
 - Monitor classroom CO₂ concentration.
 - Identify elevated carbon dioxide levels.
 - Observe changes in classroom air conditions.
 - Provide ventilation-related environmental indications.
 - Help identify conditions associated with insufficient ventilation.
 
-**Data Collected:**
+#### Data Collected
 - Carbon dioxide concentration (ppm)
 
-**Threshold Configuration:**
-
+#### Threshold Configuration
 CO₂ classification thresholds will follow the agreed project specifications and will be validated through actual sensor testing.
 
 The SCD40 measures carbon dioxide concentration and does not directly measure all indoor air pollutants.
 
-## Main Monitoring Parameters
+---
+
+## 4. Main Monitoring Parameters
 
 | Parameter | Sensor | Main Function |
 |---|---|---|
@@ -114,7 +122,9 @@ The SCD40 measures carbon dioxide concentration and does not directly measure al
 | Smoke and Combustible Gases | MQ-2 | Monitors smoke-related and combustible gas readings |
 | Carbon Dioxide | SCD40 | Measures classroom CO₂ concentration |
 
-## Combined Environmental Indications
+---
+
+## 5. Combined Environmental Indications
 
 Node 02 combines readings from the DHT11, MQ-2, and SCD40 sensors to provide a better understanding of classroom environmental conditions.
 
@@ -129,10 +139,11 @@ Examples of possible dashboard indications:
 
 These indications are based on sensor readings and predefined thresholds. They are intended to help users understand classroom environmental conditions and do not independently confirm the presence of a hazardous condition.
 
+---
 
-## Node 02 — Smart Classroom
+## 6. System Architecture
 
-### System Architecture
+### Node 02 — Smart Classroom
 
 ```mermaid
 flowchart TD
@@ -166,14 +177,15 @@ flowchart TD
     class PROCESS,WIFI,MQTT,DASH,READINGS,INDICATIONS system;
 ```
 
-
 Node 02 collects readings from all three sensors using a single ESP32 microcontroller.
 
 The ESP32 processes the sensor measurements and publishes the corresponding telemetry through MQTT.
 
 The centralized Smart CCS dashboard receives the published data and displays the classroom environmental measurements and classifications.
 
-## Responsibilities
+---
+
+## 7. Responsibilities
 
 - Develop and program Node 02 using the ESP32.
 - Integrate the DHT11 sensor for temperature and humidity monitoring.
@@ -188,22 +200,24 @@ The centralized Smart CCS dashboard receives the published data and displays the
 - Test sensor readings and communication reliability.
 - Document implementation results and sensor limitations.
 
-## Sensor Installation Considerations
+---
+
+## 8. Sensor Installation Considerations
 
 Node 02 is intended to be installed inside the selected classroom.
 
-**DHT11:**
+### DHT11
 - Position the sensor in a ventilated area representative of classroom conditions.
 - Avoid direct exposure to sunlight.
 - Keep it away from artificial heat sources that could affect readings.
 
-**MQ-2:**
+### MQ-2
 - Position the sensor where it can monitor the surrounding classroom air.
 - Ensure adequate ventilation around the sensor.
 - Avoid locations that may produce misleading readings.
 - Protect the ESP32 board and electrical connections.
 
-**SCD40:**
+### SCD40
 - Position the sensor where it can measure representative classroom air.
 - Avoid placing it directly near students' faces or other localized sources of exhaled air.
 - Follow the manufacturer's recommended installation and operating conditions.
@@ -213,7 +227,9 @@ All sensors should be installed in appropriate locations where their readings ca
 
 Obtain permission before installing the monitoring device in the selected campus area.
 
-## Limitations
+---
+
+## 9. Limitations
 
 - **DHT11:** Measures ambient temperature and relative humidity but has limited accuracy compared with more advanced environmental sensors.
 - **MQ-2:** Detects smoke and various combustible gases but cannot independently confirm an actual fire.
@@ -223,7 +239,9 @@ Obtain permission before installing the monitoring device in the selected campus
 - **System:** Sensor readings may vary depending on installation location and environmental conditions.
 - **System:** MQTT communication depends on network availability and broker connectivity.
 
-## Data Registry
+---
+
+## 10. Data Registry
 
 Sensor measurements, MQTT topic assignments, and related configurations are documented in the repository's [DATA_REGISTRY.md](../../DATA_REGISTRY.md).
 
@@ -231,7 +249,9 @@ Node 02 follows the approved Group B data registry and integration requirements.
 
 Final MQTT topics, measurement intervals, and sensor configurations will follow the approved project specifications.
 
-## Development Status
+---
+
+## 11. Development Status
 
 **Status:** Development and Integration — Pending Final Testing and Validation
 
