@@ -26,7 +26,8 @@ Data uniqueness is based on the combination of the parameter and the exact subje
 | n01 | MQ-2 | Smoke and Combustible Gas Level | CCS Embedded Laboratory | Monitor smoke and combustible gas levels to detect potential fire-related hazards | `bca188/blockb/test/n01/gas` | ADC value | On change or 60 s |
 | n01 | DHT22 | Temperature | CCS Embedded Laboratory | Monitor laboratory temperature | `bca188/blockb/test/n01/temperature` | °C | On change or 60 s |
 | n01 | DHT22 | Relative Humidity | CCS Embedded Laboratory | Monitor laboratory humidity | `bca188/blockb/test/n01/humidity` | %RH | On change or 60 s |
-| n02 | DHT11 | Relative Humidity | CCS 3D Classroom | Monitor classroom humidity and thermal comfort | `bca188/blockb/test/n02/humidity` | %RH | On change or 60 s |
+| n02 | DHT11 | Temperature | CCS 3D Classroom | Monitor classroom temperature | `bca188/blockb/test/n02/temperature` | %RH | On change or 60 s |
+| n02 | DHT11 | Relative Humidity | CCS 3D Classroom | Monitor classroom relative humidity | `bca188/blockb/test/n02/humidity` | %RH | On change or 60 s |
 | n02 | SCD40 | CO2 Concentration | CCS 3D Classroom | Monitor CO2 concentration as an indicator of ventilation conditions | `bca188/blockb/test/n02/concentration` | ppm | On change or 60 s |
 | n02 | MQ-2 | Gas Detection | CCS 3D Classroom | Monitor flammable gases and carbon monoxide | `bca188/blockb/test/n02/gas` | ppm | On change or 60 s |
 | n03 | DHT22 | Air Temperature | CCS Men's Restroom | Monitor restroom temperature and detect unusually high temperatures | `bca188/blockb/test/n03/temperature` | °C | On change or 60 s |
