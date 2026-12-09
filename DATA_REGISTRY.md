@@ -24,12 +24,14 @@ Data uniqueness is based on the combination of the parameter and the exact subje
 | Node | Sensor | Parameter | Subject / Location | Purpose | MQTT Topic | Unit | Interval |
 |---|---|---|---|---|---|---|---|
 | n01 | MQ-2 | Smoke and Combustible Gas Level | CCS Embedded Laboratory | Monitor smoke and combustible gas levels to detect potential fire-related hazards | `bca188/blockb/test/n01/gas` | ADC value | On change or 60 s |
-| n01 | DHT22 | Temperature and Humidity | CCS Embedded Laboratory | Monitor laboratory temperature and humidity | `bca188/blockb/test/n01/environment` | °C, %RH | On change or 60 s |
+| n01 | DHT22 | Temperature | CCS Embedded Laboratory | Monitor laboratory temperature | `bca188/blockb/test/n01/temperature` | °C | On change or 60 s |
+| n01 | DHT22 | Relative Humidity | CCS Embedded Laboratory | Monitor laboratory humidity | `bca188/blockb/test/n01/humidity` | %RH | On change or 60 s |
 | n02 | DHT11 | Relative Humidity | CCS 3D Classroom | Monitor classroom humidity and thermal comfort | `bca188/blockb/test/n02/humidity` | %RH | On change or 60 s |
 | n02 | SCD40 | CO2 Concentration | CCS 3D Classroom | Monitor CO2 concentration as an indicator of ventilation conditions | `bca188/blockb/test/n02/concentration` | ppm | On change or 60 s |
 | n02 | MQ-2 | Gas Detection | CCS 3D Classroom | Monitor flammable gases and carbon monoxide | `bca188/blockb/test/n02/gas` | ppm | On change or 60 s |
-| n03 | DHT22 | Air Temperature | CCS Men's Restroom | Monitor restroom temperature and identify periods of unusually high temperature | `bca188/blockb/test/n03/temperature` | °C | On change or 60 s |
-| n03 | DHT22 | Relative Humidity | CCS Men's Restroom | Monitor restroom humidity and identify periods of unusually high humidity | `bca188/blockb/test/n03/humidity` | %RH | On change or 60 s |
+| n03 | DHT22 | Air Temperature | CCS Men's Restroom | Monitor restroom temperature and detect unusually high temperatures | `bca188/blockb/test/n03/temperature` | °C | On change or 60 s |
+| n03 | DHT22 | Relative Humidity | CCS Men's Restroom | Monitor restroom humidity and detect high humidity levels | `bca188/blockb/test/n03/humidity` | %RH | On change or 60 s |
+| n03 | MQ-137 | Gas Sensor Readings | CCS Men's Restroom | Monitor gas sensor readings and output voltage | `bca188/blockb/test/n03/gas` | ADC / V | On change or 60 s |
 | n04 | BH1750 | Outdoor Light Intensity | CCS Third Floor Hallway | Monitor changes in outdoor brightness | `bca188/blockb/test/n04/light` | lux | On change or 60 s |
 | n04 | SHT31 | Outdoor Air Temperature | CCS Third Floor Hallway | Monitor outdoor air temperature | `bca188/blockb/test/n04/temperature` | °C | On change or 60 s |
 | n04 | SHT31 | Outdoor Relative Humidity | CCS Third Floor Hallway | Monitor outdoor relative humidity | `bca188/blockb/test/n04/humidity` | %RH | On change or 60 s |
