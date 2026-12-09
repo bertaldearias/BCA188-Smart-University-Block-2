@@ -275,7 +275,30 @@ All students are expected to contribute to the project through firmware developm
 
 ---
 
-## 8. Project Documentation
+## 8. Results and Demonstration
+
+### Demo Video
+
+[Watch the Smart CCS Final Demonstration](PASTE-DRIVE-LINK-HERE)
+
+### Dashboard Screenshots
+
+![Smart CCS Dashboard](screenshots/dashboard.png)
+
+### Node Results
+
+| Node | Subsystem | Measurements | Status |
+|---|---|---|---|
+| n01 | Smart Laboratory | Smoke/gas, temperature, humidity | Pending |
+| n02 | Smart Classroom | Temperature, humidity, gas, CO₂ | Pending |
+| n03 | Smart Restroom | Temperature, humidity, gas | Pending |
+| n04 | Smart Campus Weather | Light, rain, temperature, humidity | Pending |
+
+Detailed test procedures and results are in [TESTING.md](TESTING.md).
+
+---
+
+## 9. Project Documentation
 
 - [DATA_REGISTRY.md](DATA_REGISTRY.md) — Proposed data points and MQTT topics
 - [SECURITY.md](SECURITY.md) — Security and ethics checklist
@@ -286,7 +309,7 @@ All students are expected to contribute to the project through firmware developm
 
 ---
 
-## 9. Security, Privacy, and Ethics
+## 10. Security, Privacy, and Ethics
 
 The system will follow the security and privacy requirements established for the BCA188 Final Project.
 
@@ -304,7 +327,7 @@ Compliance will be reviewed and documented in `SECURITY.md`.
 
 ---
 
-## 10. Credits and References
+## 11. Credits and References
 
 **Developed by:** BCA188 Block 2 Students  
 **Institution:** Mindanao State University – Iligan Institute of Technology
@@ -315,7 +338,7 @@ References for sensor libraries, hardware documentation, and other third-party r
 
 ---
 
-## 11. AI Assistance Disclosure
+## 12. AI Assistance Disclosure
 
 AI tools, including ChatGPT, were used to assist with project planning, GitHub organization, and drafting documentation.
 
@@ -323,7 +346,7 @@ Any AI-assisted source code and technical content must be reviewed, tested, and 
 
 ---
 
-## 12. Current Development Status
+## 13. Current Development Status
 
 **Project Status:** In Development
 
