@@ -73,34 +73,6 @@ All measurements must be checked for duplication within Block 2 and against Bloc
 
 ---
 
-## 5. Important Clarifications
-
-### Group A — Smart Laboratory Monitoring
-
-- Environmental condition classification is derived from temperature and humidity measurements.
-- Activity timestamps may be included as metadata.
-- Noise classifications may be derived from relative sound readings.
-
-### Group B — Smart Classroom
-
-- The sound sensor model and measurement unit must be confirmed.
-- Node n02 proposes both SCD40 and MQ-2 for CO2 concentration.
-- Using both sensors for the same measurement and location may violate the Unique Data Rule. The final selection or a separately approved comparison must be confirmed.
-
-### Group C — Smart Restroom
-
-- Node owners, sensors, measurements, and exact locations are pending submission.
-- Sensor selection and placement must respect restroom users' privacy.
-- No images, voice recordings, or personally identifiable information should be collected.
-
-### Group D — Smart Campus Weather Monitoring
-
-- BH1750 measures light intensity, not exact weather conditions.
-- SHT31 measures temperature and relative humidity at its installation location.
-- Outdoor electronics must be protected from rain and environmental exposure.
-
----
-
 ## 6. MQTT Configuration
 
 The project uses the instructor-managed MQTT broker.
