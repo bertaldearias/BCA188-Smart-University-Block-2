@@ -292,10 +292,10 @@ All students are expected to contribute to the project through firmware developm
 
 | Node | Subsystem | Measurements | Status |
 |---|---|---|---|
-| n01 | Smart Laboratory | Smoke/gas, temperature, humidity | Pending |
-| n02 | Smart Classroom | Temperature, humidity, gas, CO₂ | Pending |
-| n03 | Smart Restroom | Temperature, humidity, gas | Pending |
-| n04 | Smart Campus Weather | Light, rain, temperature, humidity | Pending |
+| n01 | Smart Laboratory | Smoke/gas, temperature, humidity | Completed |
+| n02 | Smart Classroom | Temperature, humidity, gas, CO₂ | Completed |
+| n03 | Smart Restroom | Temperature, humidity, gas | Completed |
+| n04 | Smart Campus Weather | Light, rain, temperature, humidity | Completed |
 
 Detailed test procedures and results are in [TESTING.md](TESTING.md).
 
