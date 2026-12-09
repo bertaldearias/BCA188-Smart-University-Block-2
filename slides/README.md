@@ -1,15 +1,18 @@
-
 # Smart CCS — Presentation Materials
 
 **Course:** BCA188  
 **Project:** Smart University System — Smart CCS  
 **Block:** 2
 
-## Overview
+---
+
+## 1. Overview
 
 This folder contains the presentation materials for the BCA188 Smart CCS Final Project.
 
-## Presentation Schedule
+---
+
+## 2. Presentation Schedule
 
 | Date | Milestone | Status |
 |---|---|---|
@@ -18,11 +21,15 @@ This folder contains the presentation materials for the BCA188 Smart CCS Final P
 | December 1, 2026 | System Integration and Testing | Completed |
 | December 8, 2026 | Final Presentation and Live Demonstration | Pending |
 
-## Planned Files
+---
 
-- `project-pitch.pdf` — Initial project proposal presentation
-- `final-presentation.pdf` — Final system presentation
+## 3. Planned Files
 
-## Development Status
+- [`project-pitch.pdf`](https://drive.google.com/drive/folders/1NsTI1pyasWSj4DzpKO-dyB77HKYl-ioF?usp=drive_link) — Initial project proposal presentation
+- [`final-presentation.pdf`](https://drive.google.com/drive/folders/1DCOLvjfqXWU25MlxmHx7kIh5EcO63aAI?usp=drive_link) — Final system presentation
+
+---
+
+## 4. Development Status
 
 **Status:** Presentation materials pending upload.
