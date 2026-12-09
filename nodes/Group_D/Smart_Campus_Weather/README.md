@@ -100,35 +100,39 @@ These indications are intended to help users understand environmental changes in
 
 ## System Architecture
 
-```text
-             Node 04 — ESP32
-                    |
-          +---------+---------+
-          |                   |
-          v                   v
-       SHT31                BH1750
-          |                   |
-     Temperature          Light Intensity
-      Humidity                (lux)
-          |                   |
-          +---------+---------+
-                    |
-                    v
-             Wi-Fi Connection
-                    |
-                    v
-          Instructor MQTT Broker
-                    |
-                    v
-         Smart CCS Central Dashboard
-                    |
-                    v
-          Real-Time Sensor Readings
-                    |
-                    v
-          Environmental Indications
-       (Temperature, Humidity, and
-        Possible Sunlight Exposure)
+
+## Node 04 — Smart Campus Weather
+
+### System Architecture
+
+```mermaid id="w8k2mf"
+flowchart TD
+    NODE["Node 04 — ESP32"]
+
+    NODE --> SHT["SHT31"]
+    NODE --> BH["BH1750"]
+
+    SHT --> TEMP["Temperature and Humidity"]
+    BH --> LIGHT["Light Intensity (lux)"]
+
+    TEMP --> WIFI["Wi-Fi Connection"]
+    LIGHT --> WIFI
+
+    WIFI --> MQTT["Instructor MQTT Broker"]
+    MQTT --> DASH["Smart CCS Central Dashboard"]
+
+    DASH --> READINGS["Real-Time Sensor Readings"]
+    READINGS --> INDICATIONS["Environmental Indications<br/>Temperature, Humidity, and<br/>Possible Sunlight Exposure"]
+
+    classDef node fill:#263f66,color:#ffffff,stroke:#1b2d49,stroke-width:2px;
+    classDef sensor fill:#dce8f7,color:#263f66,stroke:#7898c5,stroke-width:1.5px;
+    classDef data fill:#edf3fa,color:#263f66,stroke:#9bb5d6;
+    classDef system fill:#d9e6d2,color:#263f66,stroke:#8ba77c;
+
+    class NODE node;
+    class SHT,BH sensor;
+    class TEMP,LIGHT data;
+    class WIFI,MQTT,DASH,READINGS,INDICATIONS system;
 ```
 
 Node 04 publishes its sensor readings to the authorized Group D MQTT topics according to the approved project data registry.
