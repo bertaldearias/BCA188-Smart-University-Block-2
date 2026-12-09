@@ -2,17 +2,9 @@
 
 This folder contains the ESP32 Arduino firmware and documentation for the Smart Restroom Monitoring System.
 
-## Implemented Node
+---
 
-### Node 03
-
-**Node Name:** Smart Restroom Environmental Monitoring System
-
-**Microcontroller:** ESP32 DevKit V1
-
-**Installation Location:** CCS Restroom, MSU-IIT
-
-## Subsystem Overview
+## 1. Subsystem Overview
 
 The Smart Restroom Monitoring System is an IoT-based subsystem designed to monitor selected environmental conditions inside the comfort rooms of the MSU-IIT College of Computer Studies.
 
@@ -22,18 +14,15 @@ The system also includes a local OLED display and warning indicators to provide 
 
 ### Monitored Environmental Parameters
 
-**Temperature**
-
+#### Temperature
 - Sensor: DHT11 Temperature and Humidity Sensor
 - Measurement: Air temperature (°C)
 
-**Relative Humidity**
-
+#### Relative Humidity
 - Sensor: DHT11 Temperature and Humidity Sensor
 - Measurement: Relative humidity (%RH)
 
-**Gas Sensor Readings**
-
+#### Gas Sensor Readings
 - Sensor: MQ-137 Gas Sensor
 - Measurements:
   - Raw analog sensor readings
@@ -41,18 +30,31 @@ The system also includes a local OLED display and warning indicators to provide 
 
 These measurements provide information about indoor environmental conditions and changes that may require further inspection or improved ventilation.
 
-## Overall Objective
+---
+
+## 2. Implemented Node
+
+### Node 03
+
+**Node Name:** Smart Restroom Environmental Monitoring System
+
+**Microcontroller:** ESP32 DevKit V1
+
+**Installation Location:** CCS Restroom, MSU-IIT
+
+---
+
+## 3. Overall Objective
 
 To design and develop an IoT-based Smart Restroom Monitoring System that collects and displays real-time environmental information, including temperature, relative humidity, and gas sensor readings, within the College of Computer Studies.
 
 The subsystem aims to support restroom cleanliness, maintenance, and efficient facility management while protecting the privacy and safety of restroom users.
 
-## System Architecture
+---
 
+## 4. System Architecture
 
-## Node 03 — Smart Restroom
-
-### System Architecture
+### Node 03 — Smart Restroom
 
 ```mermaid
 flowchart TD
@@ -92,7 +94,9 @@ The ESP32 firmware uses MQTT to publish sensor readings to the authorized Block 
 
 The prototype also integrates an OLED display, warning LED, and buzzer for local monitoring and alerts.
 
-## Data Collection and MQTT Communication
+---
+
+## 5. Data Collection and MQTT Communication
 
 - Temperature readings are published in degrees Celsius (°C).
 - Humidity readings are published as relative humidity (%RH).
@@ -107,26 +111,26 @@ The prototype also integrates an OLED display, warning LED, and buzzer for local
 
 The current prototype uses the following MQTT topic structure:
 
-**Temperature**
+#### Temperature
 
 ```text
 bca188/blockb/test/n03/temperature
 ```
 
-**Humidity**
+#### Humidity
 
 ```text
 bca188/blockb/test/n03/humidity
 ```
 
-**Gas Sensor**
+#### Gas Sensor
 
 ```text
 bca188/blockb/test/n03/gas/raw
 bca188/blockb/test/n03/gas/voltage
 ```
 
-**Hourly Average Topics**
+#### Hourly Average Topics
 
 ```text
 bca188/blockb/test/n03/temperature/average
@@ -136,7 +140,9 @@ bca188/blockb/test/n03/gas/average
 
 The MQTT topics follow the current prototype configuration. Final topic assignments will follow the approved project data registry.
 
-## Hardware Components
+---
+
+## 6. Hardware Components
 
 - ESP32 DevKit V1
 - DHT11 Temperature and Humidity Sensor
@@ -149,7 +155,9 @@ The MQTT topics follow the current prototype configuration. Final topic assignme
 - 10kΩ Resistors
 - Connecting wires
 
-## Local Monitoring and Alert System
+---
+
+## 7. Local Monitoring and Alert System
 
 The prototype includes local components that provide feedback inside the monitored area.
 
@@ -159,7 +167,9 @@ The prototype includes local components that provide feedback inside the monitor
 
 Alert thresholds will be configured and validated through sensor testing.
 
-## Sensor Installation Considerations
+---
+
+## 8. Sensor Installation Considerations
 
 - Install the DHT11 in an appropriate indoor location with sufficient airflow and protection from direct water contact.
 - Position the MQ-137 where it can sample restroom air without direct exposure to water or excessive moisture.
@@ -170,7 +180,9 @@ Alert thresholds will be configured and validated through sensor testing.
 - Secure the ESP32, wiring, and other electronic components inside an appropriate protective enclosure.
 - Obtain permission before installing the monitoring hardware in the selected restroom area.
 
-## Limitations
+---
+
+## 9. Limitations
 
 - The DHT11 provides basic temperature and humidity measurements and has limited accuracy compared with more advanced environmental sensors.
 - The MQ-137 raw analog reading is not a direct ammonia concentration measurement. Calibration is required before converting sensor readings into meaningful gas concentration values.
@@ -178,13 +190,17 @@ Alert thresholds will be configured and validated through sensor testing.
 - The system monitors selected environmental conditions and does not independently determine overall restroom cleanliness.
 - The subsystem is intended for educational monitoring and is not a certified environmental safety or gas detection system.
 
-## Data Registry
+---
+
+## 10. Data Registry
 
 Monitored measurements are recorded in the repository's [data_registry.csv](../../data_registry.csv).
 
 Final sensor assignments, installation locations, MQTT topics, and measurement intervals will follow the approved project requirements.
 
-## Responsibilities
+---
+
+## 11. Responsibilities
 
 - Develop and program ESP32 nodes using Arduino IDE.
 - Collect environmental measurements according to the approved data registry.
@@ -195,7 +211,9 @@ Final sensor assignments, installation locations, MQTT topics, and measurement i
 - Coordinate with the Integration Team to ensure successful dashboard integration.
 - Test sensor readings, verify MQTT communication, and document the results.
 
-## Privacy and Security
+---
+
+## 12. Privacy and Security
 
 - Do not collect photographs, video, voice recordings, or personal information from restroom users.
 - Do not install sensors that could monitor private activities.
@@ -203,7 +221,9 @@ Final sensor assignments, installation locations, MQTT topics, and measurement i
 - Protect MQTT credentials and Wi-Fi passwords from public exposure.
 - Follow the security, privacy, and ethical requirements of the BCA188 Final Project.
 
-## Development Status
+---
+
+## 13. Development Status
 
 **Status:** Prototype Implementation and Testing
 
