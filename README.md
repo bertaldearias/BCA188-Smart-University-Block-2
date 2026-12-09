@@ -67,7 +67,7 @@ Develop an IoT-based Smart Classroom Monitoring System using ESP32 and environme
 
 ### Group D — Smart Campus Weather 
 
-**Location:** Selected outdoor area near CCS (exact location to be confirmed)
+**Location:** CCS Hallway
 
 **Problem:** Students and university personnel may lack easily accessible, location-specific information about outdoor environmental conditions near CCS.
 
