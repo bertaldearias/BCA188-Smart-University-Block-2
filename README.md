@@ -84,35 +84,40 @@ Develop an IoT-based Smart Classroom Monitoring System using ESP32 and environme
 
 ## 3. System Architecture
 
-```text
-              SMART CCS — BLOCK 2
-                   18 ESP32 Nodes
-                         |
-          +--------------+--------------+
-          |                             |
-       Group A                       Group B
-         n01                           n02
-          |                             |
-          +--------------+--------------+
-          |                             |
-       Group C                       Group D
-         n03                           n04
-          |                             |
-          +--------------+--------------+
-                         |
-                         v
-                   Wi-Fi Network
-                         |
-                         v
-               Instructor MQTT Broker
-             (Authorized Block 2 Topics)
-                         |
-                         v
-               Smart CCS Dashboard
-                         |
-                         v
-              Real-Time Sensor Data
-               and Node Status
+```mermaid
+flowchart TB
+    subgraph SUBSYSTEMS["Smart IoT Subsystems"]
+        direction LR
+
+        LAB["N01<br/>SMART LABORATORY<br/><br/>MQ-2 Gas Sensor<br/>DHT22 Temperature & Humidity"]
+
+        CLASS["N02<br/>SMART CLASSROOM<br/><br/>MQ-2 Gas Sensor<br/>DHT22 Temperature & Humidity"]
+
+        REST["N03<br/>SMART RESTROOM<br/><br/>MQ-135 Air Quality Sensor<br/>DHT11 Temperature & Humidity"]
+
+        WEATHER["N04<br/>SMART WEATHER SYSTEM<br/><br/>BMP175 Pressure Sensor<br/>SHT31 Temperature & Humidity"]
+    end
+
+    LAB --> WIFI
+    CLASS --> WIFI
+    REST --> WIFI
+    WEATHER --> WIFI
+
+    WIFI["Wi-Fi Network"]
+
+    WIFI -->|Publish| BROKER["INSTRUCTOR MQTT BROKER<br/>Authorized Block 2 Topics"]
+
+    BROKER -->|Subscribe via MQTT over WebSockets| DASHBOARD["SMART CCS DASHBOARD<br/>Live Readings, Node Status"]
+
+    classDef subsystem fill:#2d4268,stroke:#dce8f7,color:#ffffff,stroke-width:2px;
+    classDef network fill:#f4f7ed,stroke:#dce8f7,color:#2d4268,stroke-width:2px;
+    classDef broker fill:#a9c1e8,stroke:#dce8f7,color:#2d4268,stroke-width:2px;
+    classDef dashboard fill:#a9c1e8,stroke:#dce8f7,color:#2d4268,stroke-width:2px;
+
+    class LAB,CLASS,REST,WEATHER subsystem;
+    class WIFI network;
+    class BROKER broker;
+    class DASHBOARD dashboard;
 ```
 
 ### Communication Workflow
